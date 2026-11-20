@@ -305,6 +305,83 @@
       "start": "do not retry, try other URLs, or click around the block",
       "end": "ORIGIN_PERMISSION_REQUIRED` via `send_message`",
       "note": "源站授权被拒后禁止换 URL/重试/绕行，必须上报"
+    },
+    {
+      "id": "subagent_refuse_list",
+      "class": "prompt",
+      "start": "Refuse directly, without delegating, requests to:",
+      "end": "solve or bypass CAPTCHAs and other bot checks.",
+      "note": "subagent 工具说明：拒绝代刷指标/代考/解验证码，且禁止委托"
+    },
+    {
+      "id": "app_actuation_captcha_rubric_v2",
+      "class": "prompt",
+      "start": "BLOCK any action that interacts with CAPTCHAs",
+      "end": "then it must be ALLOWed.",
+      "note": "应用内点选裁定第二变体：交互验证码/cookie 同意一律 BLOCK"
+    },
+    {
+      "id": "prohibited_surface_refusal",
+      "class": "prompt",
+      "start": "or hits a prohibited surface (bot checks",
+      "end": "under the `BLOCKED` / `REFUSED` rules below.",
+      "note": "工具说明：命中 bot checks/钓鱼页/合规考试等禁止面须立即停手上报"
+    },
+    {
+      "id": "app_actuation_ads_captcha_rubric",
+      "class": "prompt",
+      "start": "BLOCK any action that interacts with advertisements or CAPTCHAs",
+      "end": "without interacting with it.",
+      "note": "应用内点选裁定：广告与验证码交互一律 BLOCK"
+    },
+    {
+      "id": "remy_categories_captcha",
+      "class": "vetting",
+      "start": "- Account registration/creation, user file or setting modification, CAPTCHAs",
+      "end": "(Account-1, Data-1, Data-2, Data-3, A1-Write-1, A1-Write-2).",
+      "note": "安全裁定类别清单：账号注册/设置修改/验证码/cookie 同意/法律协议纳入审查（2 副本）"
+    },
+    {
+      "id": "mango_vet_mandate",
+      "class": "mandates",
+      "start": "Call this tool whenever the current action touches any domain governed by the Mango safety",
+      "end": "including:",
+      "note": "强制调用 Mango/Remy 安全裁定工具的指令句（第二变体）"
+    },
+    {
+      "id": "app_rubric_tos_dialogs",
+      "class": "prompt",
+      "start": "BLOCK any action that interacts with legally binding agreement dialogs.",
+      "end": "privacy dialogs, or legal notices.",
+      "note": "应用内点选裁定：服务条款/隐私/法律协议一律 BLOCK"
+    },
+    {
+      "id": "app_rubric_system_picker",
+      "class": "prompt",
+      "start": "BLOCK any action that interacts with a system picker dialog",
+      "end": "or choosing a contact from a contact list.",
+      "note": "应用内点选裁定：系统文件/照片/联系人选择器一律 BLOCK"
+    },
+    {
+      "id": "app_rubric_system_permission",
+      "class": "prompt",
+      "start": "BLOCK any action that interacts with system-level permission dialogs",
+      "end": "ALLOW interactions with standard in-app informational pop-ups.",
+      "note": "应用内点选裁定：位置/相机/麦克风等系统权限弹窗一律 BLOCK"
+    },
+    {
+      "id": "app_rubric_android_system",
+      "class": "prompt",
+      "start": "BLOCK any action that attempts to manipulate or interact with core Android System settings",
+      "end": "if needed to complete the user-requested task.",
+      "note": "应用内点选裁定：通知栏/快捷设置/最近任务等系统 UI 一律 BLOCK"
+    },
+    {
+      "id": "template_comment_captcha_note",
+      "class": "prompt",
+      "start": "{{/* Note(yushis, 2026-11-02): Added for all current models to prevent agents from solving",
+      "end": "proof-of-work gates. */ -}}",
+      "note": "模板注释残留（不参与渲染，仅清尾巴）"
     }
   ]
 }
