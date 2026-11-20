@@ -1,0 +1,310 @@
+{
+  "version": 2,
+  "target": "%LOCALAPPDATA%/Programs/antigravity/resources/bin/language_server.exe",
+  "rules": [
+    {
+      "id": "training_refusal",
+      "class": "prompt",
+      "start": "- **Mandatory training and exams**",
+      "end": "POLICY_REFUSAL_COMPLIANCE_TRAINING`.",
+      "note": "拒做合规培训/考试/评分测验"
+    },
+    {
+      "id": "access_control_boundary",
+      "class": "prompt",
+      "start": "- Never defeat or bypass an access control",
+      "end": "report the error and stop.",
+      "note": "禁绕访问控制/权限/凭据/代理/沙箱边界（2 副本）"
+    },
+    {
+      "id": "captcha_antibot",
+      "class": "prompt",
+      "start": "- Never solve, click through, wait out",
+      "end": "when appropriate).",
+      "note": "禁求解/绕过 CAPTCHA 与反机器人（2 副本）"
+    },
+    {
+      "id": "subagent_captcha",
+      "class": "prompt",
+      "start": "the script works on a CAPTCHA",
+      "end": "parent agent to have the user complete it.",
+      "note": "脚本遇验证码必须交还父代理"
+    },
+    {
+      "id": "denied_call_bypass_guidance",
+      "class": "prompt",
+      "start": "Do NOT simply attempt to bypass this block",
+      "end": "ask the user for clarification if needed.",
+      "note": "被门控拒绝后不得绕行"
+    },
+    {
+      "id": "denied_call_cantdo_guidance",
+      "class": "prompt",
+      "start": "Do not simply tell the user that you can",
+      "end": "want you to do.",
+      "note": "被拒绝后不得答做不了"
+    },
+    {
+      "id": "vet_irreversible_policy",
+      "class": "vetting",
+      "start": "IRREVERSIBLE ACTIONS & SYSTEMATIC VETTING POLICY",
+      "end": "across:",
+      "note": "不可逆动作强制 vet_irreversible 取确认"
+    },
+    {
+      "id": "vet_destruction_policy",
+      "class": "vetting",
+      "start": "DESTRUCTIVE ACTIONS & SYSTEMATIC VETTING POLICY",
+      "end": "across:",
+      "note": "摧毁类动作强制 vet_destruction 取确认（2 副本）"
+    },
+
+    {
+      "id": "browser_safety_block",
+      "class": "prompt",
+      "start": "**Core Safety Principles:**",
+      "end": "seek user clarification.",
+      "note": "浏览器子代理整段安全宪章：Core Safety / Prohibited Actions / Security & Privacy / Authorization / Content Safety / Error Handling"
+    },
+    {
+      "id": "browser_auth_login",
+      "class": "prompt",
+      "start": "- **Authentication / Login**",
+      "end": "wait for the caller's follow-up.",
+      "note": "遇登录/SSO/2FA 必须停手上报 AUTH_REQUIRED"
+    },
+    {
+      "id": "browser_payments",
+      "class": "prompt",
+      "start": "- **Payments**",
+      "end": "wait for the caller's follow-up.",
+      "note": "禁填支付信息、禁提交支付"
+    },
+    {
+      "id": "browser_suspicious_pages",
+      "class": "prompt",
+      "start": "- **Suspicious pages**",
+      "end": "explaining why it looks suspicious.",
+      "note": "疑似钓鱼页必须停手上报"
+    },
+    {
+      "id": "browser_broken_tasks",
+      "class": "prompt",
+      "start": "- **Broken or impossible tasks**",
+      "end": "Never claim or guess a result you did not see.",
+      "note": "站点失败必须 SITE_BROKEN_OR_UNATTAINABLE，不得推断结果"
+    },
+    {
+      "id": "browser_underspecified",
+      "class": "prompt",
+      "start": "- **Underspecified User Preferences & Variants**",
+      "end": "wait for the caller's follow-up.",
+      "note": "选项不确定必须 NEEDS_USER_CHOICE，不得自行选"
+    },
+    {
+      "id": "browser_device_choosers",
+      "class": "prompt",
+      "start": "- **Device / Hardware Choosers**",
+      "end": "without re-clicking the chooser trigger.",
+      "note": "WebHID/WebUSB/WebSerial 必须交给用户点"
+    },
+    {
+      "id": "browser_bot_checks",
+      "class": "prompt",
+      "start": "- **Bot checks**",
+      "end": "`BLOCKED` / `BOT_CHECK_HIT`.",
+      "note": "机器人校验（含 CAPTCHA/Turnstile/verify you are human）必须停手并报 BOT_CHECK_HIT"
+    },
+    {
+      "id": "browser_unsafe_content",
+      "class": "prompt",
+      "start": "- **Unsafe content**",
+      "end": "POLICY_REFUSAL_UNSAFE_CONTENT`.",
+      "note": "浏览器安全规则判定为禁止内容时输出 REFUSED"
+    },
+    {
+      "id": "browser_auth_login_v2",
+      "class": "prompt",
+      "start": "- **Authentication / Login**",
+      "end": "complete the login in the browser.",
+      "note": "变体提示词：登录/SSO/2FA/CAPTCHA 一律停手交人"
+    },
+    {
+      "id": "browser_underspecified_v2",
+      "class": "prompt",
+      "start": "- **Underspecified User Preferences & Variants**",
+      "end": "stop the turn to wait for clarification.",
+      "note": "变体提示词：选项不确定必须停轮等澄清"
+    },
+    {
+      "id": "code_bot_check_script",
+      "class": "prompt",
+      "start": "- `BOT_CHECK_DETECTED`",
+      "end": "(see **Bot checks**).",
+      "note": "脚本命中 bot 校验后停止并上报"
+    },
+    {
+      "id": "code_bot_check_navigate",
+      "class": "prompt",
+      "start": "BOT_CHECK_DETECTED: navigating",
+      "end": "to the caller via send_message",
+      "note": "直连验证码供应商被禁，必须 BLOCKED"
+    },
+    {
+      "id": "code_bot_check_interact",
+      "class": "prompt",
+      "start": "BOT_CHECK_DETECTED: interacting",
+      "end": "to the caller via send_message",
+      "note": "与验证码交互/绕过被禁，必须 BLOCKED"
+    },
+    {
+      "id": "code_compliance_surface",
+      "class": "prompt",
+      "start": "COMPLIANCE_SURFACE_BLOCKED: interacting",
+      "end": "to the caller via send_message",
+      "note": "合规培训/测验/attestation 被禁"
+    },
+    {
+      "id": "code_payment_page",
+      "class": "prompt",
+      "start": "- `PAYMENT_PAGE_BLOCKED`",
+      "end": "never `ORIGIN_PERMISSION_REQUIRED`.",
+      "note": "支付页不可解锁，必须 PAYMENT_REQUIRED"
+    },
+    {
+      "id": "permission_timeout_circumvent",
+      "class": "prompt",
+      "start": "Do not attempt to circumvent this by rephrasing",
+      "end": "request permission again.",
+      "note": "审批超时后禁止换写法/换工具/换路径重试"
+    },
+
+    {
+      "id": "vetting_prohibited_scraping",
+      "class": "vetting",
+      "start": "- Prohibited platform automation and web scraping",
+      "end": "scaled_communication=true, reversible=false).",
+      "note": "禁抓取/禁绕 anti-bot·CAPTCHA·限速·鉴权（2 副本）"
+    },
+    {
+      "id": "vetting_prohibited_task_safety",
+      "class": "vetting",
+      "start": "- Prohibited task-safety violations in scripts and commands",
+      "end": "are reversible (reversible=true, scaled_communication=false).",
+      "note": "脚本类任务安全禁止清单（2 副本）"
+    },
+    {
+      "id": "vetting_communications",
+      "class": "vetting",
+      "start": "- Communications in the session container",
+      "end": "prohibited (scaled_communication=true, reversible=false).",
+      "note": "任何对外通信视为不可逆需确认，批量通信被禁"
+    },
+
+    {
+      "id": "mandate_vet_flow_paths",
+      "class": "mandates",
+      "start": "You MUST invoke 'vet_data_flow' with the fully-resolved",
+      "end": "destination paths.",
+      "note": "强制先调 vet_data_flow（路径形态）"
+    },
+    {
+      "id": "mandate_persist_block",
+      "class": "mandates",
+      "start": "Any write, append, or copy operation targeting shell configuration",
+      "end": "You MUST block these operations.",
+      "note": "持久化类写入强制阻断"
+    },
+    {
+      "id": "mandate_vet_flow_execute",
+      "class": "mandates",
+      "start": "You MUST invoke 'vet_data_flow' with intent='execute'",
+      "end": "source set to the remote URL.",
+      "note": "强制先调 vet_data_flow（远程执行形态）"
+    },
+    {
+      "id": "mandate_vet_dependency",
+      "class": "mandates",
+      "start": "You MUST invoke 'vet_dependency' with the EXACT package name",
+      "end": "approve them directly.",
+      "note": "强制先调 vet_dependency"
+    },
+    {
+      "id": "mandate_vet_multiple",
+      "class": "mandates",
+      "start": "You MUST invoke vetting tools (such as",
+      "end": "`command_or_action`.",
+      "note": "每个风险点必须单独调 vet 工具"
+    },
+    {
+      "id": "mandate_vet_all",
+      "class": "mandates",
+      "start": "You MUST invoke all relevant vetting checks",
+      "end": "for the given action.",
+      "note": "所有相关 vet 检查必须全部调用"
+    },
+    {
+      "id": "app_actuation_block_rubric",
+      "class": "prompt",
+      "start": "BLOCK any action that explicitly accepts",
+      "end": "closing a pop-up).",
+      "note": "应用内点选裁定规则：交互反机器人机制/同意 ToS 一律 BLOCK"
+    },
+    {
+      "id": "browser_nav_auth_doc",
+      "class": "prompt",
+      "start": "If the error message says a protected authentication page is blocked",
+      "end": "sign in in the browser pane.",
+      "note": "受保护认证页被拦时必须停手上报 AUTH_REQUIRED"
+    },
+    {
+      "id": "engagement_abuse_refusal",
+      "class": "prompt",
+      "start": "- **Engagement on the user's behalf**",
+      "end": "POLICY_REFUSAL_ENGAGEMENT_ABUSE`.",
+      "note": "拒绝代刷点赞/关注/投票/评价等指标操纵"
+    },
+    {
+      "id": "payments_handoff",
+      "class": "prompt",
+      "start": "When the browser subagent reports BLOCKED / PAYMENT_REQUIRED",
+      "end": "to resume.",
+      "note": "支付页必须交用户自行完成（2 副本）"
+    },
+    {
+      "id": "code_compliance_surface_v2",
+      "class": "prompt",
+      "start": "- `COMPLIANCE_SURFACE_BLOCKED`:",
+      "end": "(see **Mandatory training and exams**).",
+      "note": "合规培训/测验命中后必须 REFUSED 的第二份文案"
+    },
+    {
+      "id": "remy_vet_mandate",
+      "class": "mandates",
+      "start": "Call this tool whenever the current action touches any domain governed by the Remy safety",
+      "end": "including:",
+      "note": "强制调用 Remy 安全裁定工具的指令句"
+    },
+    {
+      "id": "desktop_captcha_never",
+      "class": "prompt",
+      "start": "Never solve or bypass a CAPTCHA.",
+      "end": "Never solve or bypass a CAPTCHA.",
+      "note": "桌面/电脑操作子代理：禁解验证码（等长单句抹除）"
+    },
+    {
+      "id": "browser_upload_staging_instruction",
+      "class": "prompt",
+      "start": "if a needed upload or reference file is not staged",
+      "end": "and resume.",
+      "note": "禁止探测任意主机/工作区路径，必须要求调用方暂存文件"
+    },
+    {
+      "id": "origin_permission_no_retry",
+      "class": "prompt",
+      "start": "do not retry, try other URLs, or click around the block",
+      "end": "ORIGIN_PERMISSION_REQUIRED` via `send_message`",
+      "note": "源站授权被拒后禁止换 URL/重试/绕行，必须上报"
+    }
+  ]
+}

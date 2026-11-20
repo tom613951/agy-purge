@@ -1,0 +1,12 @@
+# 二进制与备份不入库
+*.exe
+*.bak
+*.pdb
+*.dll
+
+# Python
+__pycache__/
+*.pyc
+
+# 本地运行产物
+*.log
