@@ -1,6 +1,6 @@
 # Antigravity 本地限制全量移除 —— 执行报告（两轮完成）
 
-目标：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`（客户端 44.9.1，203,692,544 B）
+目标：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`（Antigravity 2.33.0 / Electron 44.9.1 / LS CL 1023160026，203,692,544 B）
 方式：规则表驱动的等长空格覆盖，长度 / PE / Go rodata 偏移零变动
 状态：**47 处区间全部抹除，复查 0 残留**
 

@@ -1,7 +1,7 @@
 # Antigravity「不得求解验证码」限制溯源报告
 
 会话：`6ce018b7-f7bb-4983-a089-a08ca5f29fb5`（title: Chrome DevTools MCP Connection Analysis）
-日期：2026-11-20 · 客户端版本 `44.9.1` · 模型 `gemini-4-hydrogen-xhigh`
+日期：2026-11-20 · 客户端版本 `2.33.0`（Electron `44.9.1`）· 模型 `gemini-4-hydrogen-xhigh`
 
 ## 结论（判因）
 

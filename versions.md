@@ -2,9 +2,21 @@
 
 用于应对 Antigravity 客户端升级：每次升级后跑 `--scan`，命中数变化时按需更新规则表并在此追加一行。
 
-| 日期 | Antigravity 版本 | 原始 exe sha256 | 打补丁后 sha256 | 规则数 | 命中区间 | 结果 |
-|---|---|---|---:|---:|---:|---|
-| 2026-11-20 | 44.9.1 | `eb6d986dfc5a859c6e9b1b36a0601f5c362993cc16eb8962ad554c9141defc9c` | `7de7d997a66b845403734e04ca5761252fae69bb4feb2341bc631562260aee16` | 41 | 47 | 复查 0 残留，PE 完好，`--help` 烟测通过 |
+## 版本口径（重要）
+
+安装目录里有三个互不相同的版本号，登记时必须用第 1 项：
+
+| 字段 | 值 | 来源 | 说明 |
+|---|---|---|---|
+| **Antigravity 版本** | **2.33.0** | `Antigravity.exe` 的 FileVersion / ProductVersion；`%APPDATA%\Antigravity\logs\main.log` 的 `Update for version 2.33.0` | 应用版本，升级迭代以此为准 |
+| Electron 运行时 | 44.9.1 | `%LOCALAPPDATA%\Programs\antigravity\version` | **不是**应用版本，易误读 |
+| language_server 构建 | CL 1023160026（baseline 1022452901） | `language_server.exe -stamp` | 补丁目标二进制的构建号；built 2026-11-17 07:21 +0800 CST |
+
+## 台账
+
+| 日期 | Antigravity | LS 构建 CL | 原始 exe sha256 | 打补丁后 sha256 | 规则数 | 命中区间 | 结果 |
+|---|---|---|---|---:|---:|---:|---|
+| 2026-11-20 | 2.33.0（Electron 44.9.1） | 1023160026 | `eb6d986dfc5a859c6e9b1b36a0601f5c362993cc16eb8962ad554c9141defc9c` | `7de7d997a66b845403734e04ca5761252fae69bb4feb2341bc631562260aee16` | 41 | 47 | 复查 0 残留，PE 完好，`--help` 烟测通过 |
 
 ## 目标文件
 
@@ -18,13 +30,17 @@
 # 1) 彻底退出 Antigravity
 Get-Process | Where-Object { $_.Path -like '*antigravity*' } | Stop-Process -Force
 
-# 2) 预检（看命中数与新增未覆盖条款）
+# 2) 记录新版本与构建号（升级后先存档，便于回溯）
+(Get-Item "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe").VersionInfo.ProductVersion
+& "$env:LOCALAPPDATA\Programs\antigravity\resources\bin\language_server.exe" -stamp
+
+# 3) 预检（看命中数与新增未覆盖条款）
 python agy_remove_local_restrictions.py --scan
 
-# 3) 打补丁（已抹除区间自动跳过，可重复执行）
+# 4) 打补丁（已抹除区间自动跳过，可重复执行）
 python agy_remove_local_restrictions.py --apply
 
-# 4) 复核
+# 5) 复核
 python agy_remove_local_restrictions.py --verify
 ```
 
