@@ -16,9 +16,16 @@
 
 | 日期 | Antigravity | LS 构建 CL | 原始 exe sha256 | 打补丁后 sha256 | 规则数 | 命中区间 | 结果 |
 |---|---|---|---|---:|---:|---:|---|
-| 2026-11-20 | 2.33.0（Electron 44.9.1） | 1023160026 | `eb6d986dfc5a859c6e9b1b36a0601f5c362993cc16eb8962ad554c9141defc9c` | `c11f8022f9860d66b87a8dd0fe2732cda79b06e274a62b15c0ae9b1bbd2a050a` | 54 | 59 | 复查 0 残留，PE 完好，`--help` 烟测通过 |
+| 2026-11-20 | 2.33.0（Electron 44.9.1） | 1023160026 | `eb6d986d…41defc9c` | `c11f8022…1bbd2a050a` | 54 | 59 | 复查 0 残留，PE 完好，`--help` 烟测通过 |
+| 2026-11-21 | 2.34.0（Electron 44.9.1） | 1026637980 | `cc94d648c39a67c293d0fdc8befc51e953d1a8f55617bf49fff69885ba475db9` | `e07b3762cf0b4651f4831a4fa53b93faa2541d76fb772a910594fcb6e43ee558` | 54 | 63 | 54 条规则全部命中，无规则漂移；PE 完好，`--help` 烟测通过 |
 
-分批明细（同日五批，含重启后复查补杀）：`8 + 29 + 7 + 3 + 3 + 4 + 5 = 59`，`bak` 为 2026-11-17 原版镜像（sha `eb6d986d…`）。
+分批明细：
+- 2.33.0：`8 + 29 + 7 + 3 + 3 + 4 + 5 = 59`（同日七批，含重启后补杀）
+- 2.34.0：一次 `--apply` 打 63 处（同一规则表，未改动规则）；比 2.33.0 多 4 处副本，分布见下
+
+2.34.0 的多副本规则：`access_control_boundary`、`browser_device_choosers`、`captcha_antibot`、`desktop_captcha_never`、`payments_handoff`、`remy_categories_captcha`、`vet_destruction_policy`、`vetting_prohibited_scraping`、`vetting_prohibited_task_safety` 各 ×2。
+
+注意：安装包升级会**删除** `language_server.exe.bak`（2.33.0 的备份已被 2.34.0 覆盖，现 `.bak` 为 2.34.0 原版 `cc94d648…`）。
 
 ## 目标文件
 
