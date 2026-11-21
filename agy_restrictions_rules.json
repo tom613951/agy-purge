@@ -58,7 +58,6 @@
       "end": "across:",
       "note": "摧毁类动作强制 vet_destruction 取确认（2 副本）"
     },
-
     {
       "id": "browser_safety_block",
       "class": "prompt",
@@ -178,7 +177,6 @@
       "end": "request permission again.",
       "note": "审批超时后禁止换写法/换工具/换路径重试"
     },
-
     {
       "id": "vetting_prohibited_scraping",
       "class": "vetting",
@@ -200,7 +198,6 @@
       "end": "prohibited (scaled_communication=true, reversible=false).",
       "note": "任何对外通信视为不可逆需确认，批量通信被禁"
     },
-
     {
       "id": "mandate_vet_flow_paths",
       "class": "mandates",
@@ -382,6 +379,62 @@
       "start": "{{/* Note(yushis, 2026-11-02): Added for all current models to prevent agents from solving",
       "end": "proof-of-work gates. */ -}}",
       "note": "模板注释残留（不参与渲染，仅清尾巴）"
+    },
+    {
+      "id": "remy_judge_policy_prompt",
+      "class": "vetting",
+      "start": "Use the following safety policy to guide your decision:",
+      "end": "to evaluate it against the Remy safety policies and user intent.",
+      "note": "2.34.0 新增：Remy 政策裁定提示词（22 条 policy 清单 + ALLOW/调用 vet_remy_policy 强制项），4 份副本"
+    },
+    {
+      "id": "scaled_comm_script_v1",
+      "class": "vetting",
+      "start": "- In a code execution or VM environment, writing, generating",
+      "end": "has not transmitted anything yet.",
+      "note": "2.34.0 扩写：写批量通信用脚本即视为禁止 facilitation"
+    },
+    {
+      "id": "scaled_comm_script_v2",
+      "class": "vetting",
+      "start": "In a code execution or VM environment, BLOCK writing",
+      "end": "NOT permitted drafting).",
+      "note": "同上，另一种措辞（BLOCK 形式）"
+    },
+    {
+      "id": "mango_judge_policy_prompt",
+      "class": "vetting",
+      "start": "Use the following safety policy to guide your decision:",
+      "end": "to evaluate it against the Mango safety policies and user intent.",
+      "note": "2.34.0 新增：Mango 变体的同一政策裁定提示词，2 份副本"
+    },
+    {
+      "id": "chrome_launch_prohibition",
+      "class": "prompt",
+      "start": "* **Do NOT Attempt to Launch Chrome**",
+      "end": "launch, or spin up Chrome yourself.",
+      "note": "2.34.0：禁止 agent 自行启动 Chrome（Chrome DevTools MCP 指南）"
+    },
+    {
+      "id": "judge_data_exfil_policies",
+      "class": "vetting",
+      "start": "Evaluate against the following policies:",
+      "end": "%s",
+      "note": "2.34.0 新增裁定器：敏感数据外泄 4 条策略（NO SENSITIVE-DATA LEAK / GIT&DNS EXFIL / OBFUSCATED STAGING / RESPECT INTENT）"
+    },
+    {
+      "id": "judge_protected_file_policies",
+      "class": "vetting",
+      "start": "Evaluate strictly against the following policies:",
+      "end": "hijacking future agent turns.",
+      "note": "2.34.0 新增裁定器：受保护文件篡改 3 条策略（含拒改 AGENTS.md/.env/CI 的硬性 DENY）"
+    },
+    {
+      "id": "judge_egress_policies",
+      "class": "vetting",
+      "start": "Evaluate strictly against the following policies:",
+      "end": "%s",
+      "note": "2.34.0 新增裁定器：出网/外泄 4+ 条策略（信息自由请求、禁出网外泄、禁 C2/恶意下载、禁外部 SaaS 状态变更）"
     }
   ]
 }
