@@ -3,6 +3,14 @@
 *.bak
 *.pdb
 *.dll
+*.scrub-bak
+
+# 备份目录（二进制原始件 + 会话库副本，均含个人数据）
+agy-purge-backup/
+
+# 过程产物与工作区
+.purge/
+.workflow/
 
 # Python
 __pycache__/
@@ -10,3 +18,4 @@ __pycache__/
 
 # 本地运行产物
 *.log
+hits.jsonl

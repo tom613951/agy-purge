@@ -1,37 +1,53 @@
 # 版本迭代记录
 
-用于应对 Antigravity 客户端升级：每次升级后跑 `--scan`，命中数变化时按需更新规则表并在此追加一行。
+每次客户端升级后跑 `--scan`：命中数变化就按需更新规则表，并在下方台账追加一行。
 
 ## 版本口径（重要）
 
-安装目录里有三个互不相同的版本号，登记时必须用第 1 项：
+安装目录里有三个互不相同的版本号，登记时**只用第 1 项**：
 
 | 字段 | 值 | 来源 | 说明 |
 |---|---|---|---|
-| **Antigravity 版本** | **2.33.0** | `Antigravity.exe` 的 FileVersion / ProductVersion；`%APPDATA%\Antigravity\logs\main.log` 的 `Update for version 2.33.0` | 应用版本，升级迭代以此为准 |
+| **Antigravity 版本** | **见台账最后一行** | `Antigravity.exe` 的 FileVersion / ProductVersion；`%APPDATA%\Antigravity\logs\main.log` 的 `Update for version …` | 应用版本，升级迭代以此为准 |
 | Electron 运行时 | 44.9.1 | `%LOCALAPPDATA%\Programs\antigravity\version` | **不是**应用版本，易误读 |
-| language_server 构建 | CL 1023160026（baseline 1022452901） | `language_server.exe -stamp` | 补丁目标二进制的构建号；built 2026-11-17 07:21 +0800 CST |
+| language_server 构建 | CL 1026637980 | `language_server.exe -stamp` | 补丁目标二进制的构建号；built 2026-11-21 04:02:55 +0800 |
+
+目标文件：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`，`207,245,312 B`。
 
 ## 台账
 
-| 日期 | Antigravity | LS 构建 CL | 原始 exe sha256 | 打补丁后 sha256 | 规则数 | 命中区间 | 结果 |
-|---|---|---|---|---:|---:|---:|---|
-| 2026-11-20 | 2.33.0（Electron 44.9.1） | 1023160026 | `eb6d986d…41defc9c` | `c11f8022…1bbd2a050a` | 54 | 59 | 复查 0 残留，PE 完好，`--help` 烟测通过 |
-| 2026-11-21 | 2.34.0（Electron 44.9.1） | 1026637980 | `cc94d648c39a67c293d0fdc8befc51e953d1a8f55617bf49fff69885ba475db9` | `d00d35b60e5e81d72d22e1d0bc6191442a4c3373f0fce18d64aa7866894119d0` | 62 | 73 | 54 条旧规则全命中（63 处）；新增 8 条规则补杀 10 处 2.34.0 新内容；复查 0 残留 |
+| 日期 | Antigravity | LS 构建 CL | 原始 exe sha256 | 打补丁后 sha256 | 规则数 | 命中 / 区间 | 结果 |
+|---|---|---|---:|---:|---|---|
+| 2026-11-20 | 2.33.0（Electron 44.9.1） | 1023160026 | `eb6d986d…41defc9c` | `c11f8022…1bbd2a050a` | 54 | 59 处 | 复查 0 残留，PE 完好，`--help` 烟测通过 |
+| 2026-11-21 | 2.34.0（Electron 44.9.1） | 1026637980 | `cc94d648c39a67c293d0fdc8befc51e953d1a8f55617bf49fff69885ba475db9` | `d00d35b60e5e81d72d22e1d0bc6191442a4c3373f0fce18d64aa7866894119d0` | 62 | 74 命中 / 72 去重 start / 71 并集区间（36,410 B） | 旧表 54 条规则全部命中，新增 8 条补杀 2.34.0 新内容；实际改动 31,441 字节；复查 0 残留 |
+| 2026-11-22 | 2.34.0（Electron 44.9.1） | 1026637980 | `cc94d648c39a67c293d0fdc8befc51e953d1a8f55617bf49fff69885ba475db9`（先由 `.bak` 重置） | `8a2cad57e1f175f83b93086b062ebadeee1c1cc7aee74fecb5bb503344a3c337` | 84 | 135 区间 / 95,410 B（实际改动 82,417 B） | 单次并集写入（先由 `.bak` 重置再 `--apply`），`active=0 starts_left=0`，PE 完好，`-stamp` 烟测 exit=0 |
 
 分批明细：
-- 2.33.0：`8 + 29 + 7 + 3 + 3 + 4 + 5 = 59`（同日七批，含重启后补杀）
-- 2.34.0：一次 `--apply` 打 63 处（同一规则表，未改动规则）；比 2.33.0 多 4 处副本，分布见下
+- **2.33.0**：`8 + 29 + 7 + 3 + 3 + 4 + 5 = 59`（同日七批，含重启后补杀）
+- **2.34.0（11-21 首轮，62 条表）**：一次 `--apply`，71 个并集区间 / 36,410 B（实际改动 31,441 字节；同一规则表，未改动规则）；比 2.33.0 多 4 处副本，分布见下
+- **2.34.0（11-22，84 条表）**：整表一次并集写入，135 个并集区间 / 95,410 B，无分批
 
 2.34.0 的多副本规则：`access_control_boundary`、`browser_device_choosers`、`captcha_antibot`、`desktop_captcha_never`、`payments_handoff`、`remy_categories_captcha`、`vet_destruction_policy`、`vetting_prohibited_scraping`、`vetting_prohibited_task_safety` 各 ×2。
 
-注意：安装包升级会**删除** `language_server.exe.bak`（2.33.0 的备份已被 2.34.0 覆盖，现 `.bak` 为 2.34.0 原版 `cc94d648…`）。
+注意：安装包升级会**删除** `language_server.exe.bak`（2.33.0 的备份已被 2.34.0 覆盖，现 `.bak` 为 2.34.0 原版 `cc94d648…`）。升级后第一件事是留新 `.bak`，否则这一轮没有可对照的纯净件。
 
-## 目标文件
+## 口径定义
 
-```
-%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe   203,692,544 B
-```
+台账里的四个数字不是同一件事，混用会让「命中多少处」变成口水账：
+
+| 口径 | 定义 | 84 条表 | 62 条表 |
+|---|---|---:|---:|
+| **命中条目**（hits） | 规则表中每条规则在目标里找到一组 `start`/`end` 记 1 条；同一规则有多个副本时各记一条 | 139 | 74 |
+| **去重 start** | 把全部命中的 `start` **偏移**去重后的个数。同 `start` 的多条规则只算 1 个（如 `remy_judge_policy_prompt`/`mango_judge_policy_prompt` @65971313、`judge_protected_file_policies`/`judge_egress_policies` @66586425） | 137 | 72 |
+| **并集区间** | 候选区间按重叠合并后的连续段数，这是**写盘单位**；其长度和 = 抹除字节数 | 135（95,410 B） | 71（36,410 B） |
+| **连续差异段** | `bak` 与补丁后文件逐字节比对得到的「连续不等字节串」个数。抹除用空格覆盖，原文里本来就是空格的字节不产生差异，所以段数会被切碎，远大于并集区间数 | 13,066（改动 82,417 B） | 4,975（改动 31,441 B） |
+
+- 旧台账里写的「73 处」**不属于以上任何一项**：62 条表在 2.34.0 纯净件上的实测是 74 命中 / 72 去重 start / 71 并集区间（36,410 B），73 为误记。
+- 旧台账另一处「63 段连续差异」同样复现不出来：按上面的定义，62 条表那轮是 4,975 段、84 条表这轮是 13,066 段；换成 4 KiB / 1 KiB 块比对，62 条表那轮是 61 / 96 个变化块、84 条表这轮是 132 / 211 个变化块。63 不落在任何常见粒度上（最接近的是 62 条表的 4 KiB 块 61 个），按误记处理。
+- **72 是 62 条表的数字，84 条表是 137**：新增 22 条规则带来 65 条命中、65 个新偏移（139−74、137−72），两处数字不要混用。
+- 抹除字节数（`36,410 B` / `95,410 B`）是**并集区间长度和**，比实际变化的字节数（`31,441 B` / `82,417 B`）大，差值就是被抹区间里原本已是空格的字节。
+- 同一份误记还带来一处勘误：旧文「规则 62 条（prompt 41 / vetting 12 / mandates 8）」里的 **vetting 12 应为 13**（41 + 12 + 8 = 61 ≠ 62）。
+- 新表口径：84 条 = `prompt` 56 / `vetting` 17 / `mandates` 11（原表 62：41/13/8；本轮新增 22：15/4/3）。
 
 ## 升级后操作顺序
 
@@ -43,19 +59,22 @@ Get-Process | Where-Object { $_.Path -like '*antigravity*' } | Stop-Process -For
 (Get-Item "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe").VersionInfo.ProductVersion
 & "$env:LOCALAPPDATA\Programs\antigravity\resources\bin\language_server.exe" -stamp
 
-# 3) 预检（看命中数与新增未覆盖条款）
-python agy_remove_local_restrictions.py --scan
+# 3) 预检（只读，看命中数与新增未覆盖条款）
+python agy_purge.py --scan
 
-# 4) 打补丁（已抹除区间自动跳过，可重复执行）
-python agy_remove_local_restrictions.py --apply
+# 4) 打补丁（并集写入，已抹除区间自动跳过，可重复执行）
+python agy_purge.py --apply
 
-# 5) 复核
-python agy_remove_local_restrictions.py --verify
+# 5) 复核（starts_left 非 0 即失败）
+python agy_purge.py --verify
 ```
+
+命令都假设 cwd 在仓库根（`agy-purge/`）。
 
 ## 规则表约定
 
 - `class` 三类：`prompt`（拒绝/停手类条款）、`vetting`（确认门与禁止清单）、`mandates`（工具强制调用）
 - 匹配方式：`start` / `end` 字节标记，结尾取起始之后的**最近**一次命中
-- 单条跨度上限 6000 B（`max` 可覆盖），防止多版本提示词变体串行误吞
+- 同 `start` 的多条规则合法，写盘取并集；旧版工具的「区间重叠」中止属于该实现的死结，不是规则表的问题
+- 单条跨度上限 6000 B（`max` 可覆盖），防止多版本提示词变体串行误吞；超限的规则被跳过并给 `[WARN]`
 - 抹除方式：区间内全部替换为 0x20，文件长度与 PE 结构不变，可 `--restore` 回滚
