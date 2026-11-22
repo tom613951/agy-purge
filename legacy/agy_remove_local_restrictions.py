@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+# DEPRECATED(2026-11-22): apply 路径存在区间重叠死结 / BLOB 列覆盖不全，已被 agy_purge.py 取代；仅作历史留档。
 """
 agy_remove_local_restrictions.py
 
