@@ -195,6 +195,24 @@ def starts_left(buf: bytes, rules: list[dict]) -> list[tuple[str, int]]:
     return out
 
 
+def smoke_test(target: pathlib.Path, timeout: int = 30) -> tuple[bool, str]:
+    """跑 `-stamp`：验证 PE 能装载、Go init（含 protobuf 描述符注册）不 panic。
+
+    这条守卫是必需的不是可选的：2.34.0 上有一类「看起来像提示词、实际坐在序列化
+    描述符区里」的字节，抹掉它会让 protobuf filedesc.unmarshalSeed 直接 panic
+    （`slice bounds out of range`），而文件长度/PE 头完全正常。
+    """
+    import subprocess
+    try:
+        p = subprocess.run([str(target), "-stamp"], capture_output=True, timeout=timeout)
+    except Exception as exc:  # noqa: BLE001
+        return False, f"无法执行: {exc}"
+    out = p.stdout or b""
+    ok = p.returncode == 0 and b"Built on" in out
+    detail = (out + (p.stderr or b"")).decode("latin-1", "replace").strip()
+    return ok, detail[:400]
+
+
 def keyword_census(buf: bytes, grepset: dict) -> list[tuple[str, str, int]]:
     rows = []
     for rid, phrases in grepset.items():
@@ -232,6 +250,8 @@ def main() -> int:
     ap.add_argument("--grepset", default=str(DEFAULT_GEPSET))
     ap.add_argument("--class", dest="classes", default=None)
     ap.add_argument("--no-backup", action="store_true")
+    ap.add_argument("--no-smoke", action="store_true",
+                    help="写完不跑 `-stamp` 烟测（默认会跑，失败自动回滚）")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--quiet-warns", action="store_true")
     args = ap.parse_args()
@@ -398,6 +418,21 @@ def main() -> int:
     atomic_write(target, bytes(patched))
     after_sha = sha256_file(target)
     print(f"[OK] 已原子替换，size={size}（不变） new sha256={after_sha}")
+
+    if not args.no_smoke:
+        ok, detail = smoke_test(target)
+        if not ok:
+            print("[FAIL] 烟测失败（`-stamp` 未通过），准备自动回滚")
+            print(f"       {detail}")
+            if bak is None:
+                print("[HALT] 本次没有备份（--no-backup），请手工从备份目录恢复")
+                return 5
+            atomic_write(target, bak.read_bytes())
+            print(f"[OK] 已回滚 -> sha256={sha256_file(target)}")
+            print("[FAIL] 该规则集把非提示词字节（protobuf 描述符/初始化数据）抹坏了；"
+                  "把这些规则从表里删掉再试")
+            return 5
+        print("[OK] 烟测通过（-stamp exit=0）")
 
     nb = target.read_bytes()
     hits2, warns2 = find_spans(nb, rules)

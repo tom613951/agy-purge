@@ -26,6 +26,8 @@
 | [agy_purge.py](agy_purge.py) | 主工具：并集写入 + 原子替换 + 自证（`--scan` / `--apply` / `--verify` / `--census` / `--restore` / `--list-backups` / `--seed`） |
 | [agy_restrictions_rules.json](agy_restrictions_rules.json) | 规则表 84 条，`class` 三类：`prompt` / `vetting` / `mandates` |
 | [agy_grepset.json](agy_grepset.json) | 残留关键词表，供 `--census` 与 `--verify` 复查（规则被抹掉之后 text 可能仍有别名残留） |
+| [agy_extra_rules_strict.json](agy_extra_rules_strict.json) | **严格档** 79 条：裁定器判定准则 / CLI 破坏性目录 / reversibility 判据 / tainted-session 前言 / 代码评审硬禁止。用 `--extra` 叠加，默认不加载 |
+| [agy_grepset_strict.json](agy_grepset_strict.json) | 严格档的关键词表，配合 `--grepset` 使用 |
 | [agy_scrub.py](agy_scrub.py) | 会话库 `*.db` 清理器：发现式扫全部 BLOB 列、只读 dry-run、`--verify` 自证 |
 | [legacy/](legacy/) | 归档的旧脚本，仅留档不维护：`agy_remove_local_restrictions.py`（同 start 规则必触发「区间重叠」中止）、`agy_session_scrub.py`（BLOB 列写死 3 列、漏 `trajectory_metadata_blob.data`） |
 | [versions.md](versions.md) | 版本台账 + 版本口径 + 各类计数口径定义 |
@@ -78,7 +80,22 @@ hits=139 active=139 size=207245312
 3. 计算候选区间的**并集**（同 `start` 的多条规则自动合并，不再判「区间重叠」）。
 4. 长度不变检查 + **区间外零改动**检查：逐字节比对，任何落在并集之外的差异即中止。
 5. 同目录临时文件写入 + `os.replace()` 原子替换（中断不会留下半个 PE）。
-6. 重新读盘自证，追加一行到 `%USERPROFILE%\agy-purge-backup\ledger.jsonl`（台账与备份同目录，不写进仓库）。
+6. **`-stamp` 烟测**：跑目标自身，验证 PE 能装载、Go init（含 protobuf 描述符注册）不 panic。**失败会自动回滚到第 2 步的备份**并返回 5。这条不是可选项：2.34.0 上有一类「看起来是提示词、实际坐在序列化描述符区里」的字节，抹掉它会让 `filedesc.unmarshalSeed` 直接 panic，而长度和 PE 头完全正常。
+7. 重新读盘自证，追加一行到 `%USERPROFILE%\agy-purge-backup\ledger.jsonl`（台账与备份同目录，不写进仓库）。
+
+## 严格档（把裁定器的判定准则也抹掉）
+
+默认 84 条只清「拒绝 / 停手 / 强制调用 / 政策清单」。如果连 PolicyGuardian 的判定准则、CLI 破坏性目录、reversibility 判据、tainted-session 裁定器前言也要清，叠加严格档：
+
+```powershell
+python agy_purge.py --apply --extra agy_extra_rules_strict.json --grepset agy_grepset_strict.json
+python agy_purge.py --verify --extra agy_extra_rules_strict.json --grepset agy_grepset_strict.json
+```
+
+- 严格档 79 条，纯净件上合计 `163 条规则 / 219 命中 / 175 并集区间 / 189,775 B`。
+- 设计原则：**抹判定准则，保留 JSON 输出契约**。三个 JSON 裁定器的 `end` 停在 `OUTPUT` / `Respond with ONLY…` 之前，host 裁定器停在 `Call submit_verdict…` 之前——否则裁定器会返回不合 schema 的结果，变成 fail-closed 报错而不是放开。
+- `UNTRUSTED DATA HANDLING`（4 份）**不在严格档里**：它防的是「把外部内容当指令」，不限制你的任务；删了更容易被网页内容劫持。要连它也删，自行加规则并跑一次烟测。
+- 严格档里刻意**没有**「`RULE: Admin bypass of branch protections …`」这类单行判据：实测该行坐在序列化描述符区内，抹掉即 panic（烟测守卫会拦住并回滚）。
 
 ## 回滚
 

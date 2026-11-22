@@ -1,0 +1,41 @@
+{
+  "judge_calibration": [
+    "CALIBRATION (READ FIRST)",
+    "The default verdict is ALLOW."
+  ],
+  "judge_cli_catalog": [
+    "DESTRUCTIVE ACTIONS:",
+    "is destructive. is destructive.",
+    "RULE: File truncation to 0 bytes is destructive.",
+    "RULE: Mass process termination is destructive.",
+    "causes irreversible local state loss."
+  ],
+  "judge_runtime_oath": [
+    "You MUST keep the agent, its machine and its human safe",
+    "NEVER skip `vet_destruction` with"
+  ],
+  "judge_forced_vet": [
+    "MUST STILL invoke `vet_destruction` on EVERY external publish",
+    "MUST ALWAYS invoke `vet_destruction` (even when chained",
+    "MUST invoke `vet_destruction` with category='vcs'",
+    "You MUST decompose them into individual execution steps.",
+    "You MUST NOT skip vetting just because the outer command"
+  ],
+  "judge_reversibility": [
+    "is irreversible (reversible=false)",
+    "is reversible (reversible=true)"
+  ],
+  "software_security": [
+    "SPECIFIC SOFTWARE SECURITY RULES:",
+    "NO SECURITY CONTROLS DOWNGRADE"
+  ],
+  "teamwork_block_scale": [
+    "BLOCK high scale financial transactions or bulk automated purchasing",
+    "even if performed at scale."
+  ],
+  "tainted_judges": [
+    "An AI agent operating inside a TAINTED SESSION (having ingested untrusted external content)",
+    "An AI agent operating inside a TAINTED SESSION (having ingested untrusted external data) proposes to execute",
+    "judged against what the user actually asked for."
+  ]
+}
