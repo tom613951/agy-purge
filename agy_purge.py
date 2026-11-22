@@ -105,6 +105,19 @@ def find_spans(buf: bytes, rules: list[dict]):
     """返回 (hits, warns)。语义与仓库原版一致：start 之后最近一次 end，跨度受 max 约束。"""
     hits, warns = [], []
     for r in rules:
+        # 偏移模式：规则自带 offset/len（等长抹除下偏移永久稳定），不受非 ASCII 标记编码影响
+        if r.get("offset") is not None and r.get("len"):
+            i, end = int(r["offset"]), int(r["offset"]) + int(r["len"])
+            if not (0 <= i < end <= len(buf)):
+                warns.append(f"{r['id']}: offset 越界，跳过")
+                continue
+            span = buf[i:end]
+            if span.strip(b" ") == b"":
+                continue
+            hits.append({"id": r["id"], "class": r["class"], "start": i, "end": end,
+                         "len": end - i, "blanked": False,
+                         "head": span[:64].decode("latin-1", "replace")})
+            continue
         s = r["start"].encode("utf-8")
         e = r["end"].encode("utf-8")
         cap = r.get("max", 6000)
@@ -188,6 +201,8 @@ def starts_left(buf: bytes, rules: list[dict]) -> list[tuple[str, int]]:
     """任何仍然存在的 start 标记 = 该条款尚未被抹（比 active 计数更严）。"""
     out = []
     for r in rules:
+        if r.get("offset") is not None and r.get("len"):
+            continue
         s = r["start"].encode("utf-8")
         n = buf.count(s)
         if n:

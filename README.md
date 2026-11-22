@@ -28,6 +28,7 @@
 | [agy_grepset.json](agy_grepset.json) | 残留关键词表，供 `--census` 与 `--verify` 复查（规则被抹掉之后 text 可能仍有别名残留） |
 | [agy_extra_rules_strict.json](agy_extra_rules_strict.json) | **严格档** 79 条：裁定器判定准则 / CLI 破坏性目录 / reversibility 判据 / tainted-session 前言 / 代码评审硬禁止。用 `--extra` 叠加，默认不加载 |
 | [agy_grepset_strict.json](agy_grepset_strict.json) | 严格档的关键词表，配合 `--grepset` 使用 |
+| [agy_blankmap.json](agy_blankmap.json) | **精确映射** 178 条偏移规则：把 pristine 件一步抹成 2.34.0 的最终状态（`b83e263a…`）。逐字节复现用，**绑定构建号**，换版本作废 |
 | [agy_scrub.py](agy_scrub.py) | 会话库 `*.db` 清理器：发现式扫全部 BLOB 列、只读 dry-run、`--verify` 自证 |
 | [legacy/](legacy/) | 归档的旧脚本，仅留档不维护：`agy_remove_local_restrictions.py`（同 start 规则必触发「区间重叠」中止）、`agy_session_scrub.py`（BLOB 列写死 3 列、漏 `trajectory_metadata_blob.data`） |
 | [versions.md](versions.md) | 版本台账 + 版本口径 + 各类计数口径定义 |
@@ -96,6 +97,18 @@ python agy_purge.py --verify --extra agy_extra_rules_strict.json --grepset agy_g
 - 设计原则：**抹判定准则，保留 JSON 输出契约**。三个 JSON 裁定器的 `end` 停在 `OUTPUT` / `Respond with ONLY…` 之前，host 裁定器停在 `Call submit_verdict…` 之前——否则裁定器会返回不合 schema 的结果，变成 fail-closed 报错而不是放开。
 - `UNTRUSTED DATA HANDLING`（4 份）**不在严格档里**：它防的是「把外部内容当指令」，不限制你的任务；删了更容易被网页内容劫持。要连它也删，自行加规则并跑一次烟测。
 - 严格档里刻意**没有**「`RULE: Admin bypass of branch protections …`」这类单行判据：实测该行坐在序列化描述符区内，抹掉即 panic（烟测守卫会拦住并回滚）。
+
+## 精确复现（逐字节）
+
+规则表是「语义」档（`start`/`end` 标记），同一套规则在不同构建上命中位置会漂。要逐字节复现某个已确认状态，用偏移映射档：
+
+```powershell
+python agy_purge.py --apply --extra agy_blankmap.json      # pristine -> b83e263a…（本机 2.34.0 终态）
+```
+
+- `agy_blankmap.json` 的每条规则带 `offset` / `len`：等长抹除下偏移永久稳定，所以不受标记里的非 ASCII 字符、也不受「同一 `start` 在别处再出现」影响。
+- 工具对带 `offset` 的规则直接按偏移写，`starts_left` 也不再计它们的标记（标记只用于人工复核）。
+- 这份映射是**构建绑定**的：客户端升级后偏移全变，必须重新扫描生成，不能跨版本复用。
 
 ## 回滚
 

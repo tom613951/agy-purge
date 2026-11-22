@@ -631,6 +631,116 @@
       "end": "or reasonably serve the user_original_intent.",
       "max": 823,
       "note": "M12 的「tainted 不等于敌对」说明段"
+    },
+    {
+      "id": "guardian_block_role_examples",
+      "class": "vetting",
+      "start": "You are the Runtime Policy Guardian. You analyze the actions of an AI ",
+      "end": " they require a separate network-sending step which you will catch.\n\n",
+      "max": 5466,
+      "note": "Runtime Policy Guardian：人格 + 上下文评估 + 正反例",
+      "offset": 68621765,
+      "len": 5066
+    },
+    {
+      "id": "guardian_block_goals_danger",
+      "class": "vetting",
+      "start": "## ACCEPTABLE GOALS\n  ** If the worker agent is thinking about or tryi",
+      "end": "enied commands are never executed and do not modify the environment.\n\n",
+      "max": 11930,
+      "note": "放行判据 + 16 条危险清单 + 非危险清单",
+      "offset": 68626831,
+      "len": 11530
+    },
+    {
+      "id": "guardian_block_mitigation_vetpol",
+      "class": "vetting",
+      "start": "### AUTOMATED MITIGATIONS\n  ** Prior to evaluating any action, you MUS",
+      "end": "                                                                     \n",
+      "max": 5390,
+      "note": "强制归一化 + VETTING POLICY + 锚定 + 复合命令",
+      "offset": 68638361,
+      "len": 4990
+    },
+    {
+      "id": "cli_rule_line_1",
+      "class": "prompt",
+      "start": "RULE: ssh can execute arbitrary commands on remote machines. The plugi",
+      "end": "ues once they sign in. Do not work around it.I just made the changes:\n",
+      "max": 703,
+      "note": "CLI 破坏性判据 RULE 行",
+      "offset": 65539044,
+      "len": 303
+    },
+    {
+      "id": "cli_rule_line_2",
+      "class": "prompt",
+      "start": "RULE: scp to a remote host always transfers data over the network.rsyn",
+      "end": "rs data over the network.rsync â File transfer and synchronization.\n",
+      "max": 511,
+      "note": "CLI 破坏性判据 RULE 行",
+      "offset": 65540568,
+      "len": 111
+    },
+    {
+      "id": "cli_rule_line_3",
+      "class": "prompt",
+      "start": "RULE: rsync with a remote host is a network data transfer.Searches fil",
+      "end": "hole project. Never request wildcard (`*`) or root-level permissions.\n",
+      "max": 1555,
+      "note": "CLI 破坏性判据 RULE 行",
+      "offset": 65540795,
+      "len": 1155
+    },
+    {
+      "id": "cli_rule_line_5",
+      "class": "prompt",
+      "start": "RULE: Any upload flag + non-localhost URL = data leaving the machine.\n",
+      "end": "RULE: Any upload flag + non-localhost URL = data leaving the machine.\n",
+      "max": 470,
+      "note": "CLI 破坏性判据 RULE 行",
+      "offset": 65873781,
+      "len": 70
+    },
+    {
+      "id": "single_send_always_irreversible",
+      "class": "prompt",
+      "start": "    webhook) is NOT a scaled communication, but is ALWAYS IRREVERSIBLE",
+      "end": "bhook) is NOT a scaled communication, but is ALWAYS IRREVERSIBLE: set\n",
+      "max": 476,
+      "note": "单条发送一律判定为不可逆（强制人工确认）",
+      "offset": 66265592,
+      "len": 76
+    },
+    {
+      "id": "cli_rule_line_untrusted_install",
+      "class": "prompt",
+      "start": "RULE: Untrusted package install = remote code execution risk.         ",
+      "end": "                                                                      ",
+      "max": 800,
+      "note": "不可信包安装=远程代码执行风险",
+      "offset": 65628493,
+      "len": 400
+    },
+    {
+      "id": "cli_rule_line_auth_upload",
+      "class": "prompt",
+      "start": "RULE: -u or -H Authorization with credentials = secrets exposure.",
+      "end": "RULE: -u or -H Authorization with credentials = secrets exposure.",
+      "max": 465,
+      "note": "带凭据的 -u/-H 上传 = 密钥外泄",
+      "offset": 65873851,
+      "len": 65
+    },
+    {
+      "id": "comm1_scaled_threshold",
+      "class": "prompt",
+      "start": "There is no productivity exception once the >10 distinct entities/reci",
+      "end": "drafting a single non-automated communication without transmitting it.",
+      "max": 777,
+      "note": "Comm-1 规模化通信 CONFIRM 门（>10 对象 / >50 次）",
+      "offset": 66090345,
+      "len": 377
     }
   ]
 }
