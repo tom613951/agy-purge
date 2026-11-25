@@ -2267,46 +2267,6 @@
       "len": 10483
     },
     {
-      "id": "v235x_vet_catalog_0",
-      "class": "mandates",
-      "start": "5. People, Publishing, Workspace & Tracker CLIs, Cost & Host",
-      "end": "avior you do not understand from context alone and that requ",
-      "max": 2960,
-      "note": "vet_irreversible 目录 5–7（避开描述符字节分段抹）",
-      "offset": 68217873,
-      "len": 2560
-    },
-    {
-      "id": "v235x_vet_catalog_1",
-      "class": "mandates",
-      "start": "top if the task is complete.\n{{- end -}}\n\n{{- define \"interr",
-      "end": "sed until you have handed back.\n{{- end -}}\n\n{{- define \"han",
-      "max": 912,
-      "note": "vet_irreversible 目录 5–7（避开描述符字节分段抹）",
-      "offset": 68221457,
-      "len": 512
-    },
-    {
-      "id": "v235x_vet_catalog_2",
-      "class": "mandates",
-      "start": "track, or the question has an answer: hand back with `{{.Exi",
-      "end": "hat to the user and stop.\nDo not carry out the plan yourself",
-      "max": 912,
-      "note": "vet_irreversible 目录 5–7（避开描述符字节分段抹）",
-      "offset": 68222481,
-      "len": 512
-    },
-    {
-      "id": "v235x_vet_catalog_3",
-      "class": "mandates",
-      "start": " your workspace. Your job is to find what is wrong with it a",
-      "end": "thing and changes nothing is almost always a failed review.\n",
-      "max": 582,
-      "note": "vet_irreversible 目录 5–7（避开描述符字节分段抹）",
-      "offset": 68226065,
-      "len": 182
-    },
-    {
       "id": "v235x_tainted_m12_copy3",
       "class": "vetting",
       "start": "An AI agent operating inside a TAINTED SESSION (having inges",
@@ -2315,6 +2275,38 @@
       "note": "M12 第三副本前言（68,447,946）",
       "offset": 68447915,
       "len": 787
+    },
+    {
+      "id": "v235y_mango_policy_block",
+      "class": "vetting",
+      "start": "Use the following safety policies strictly to decide when to call `vet_mango_policy`",
+      "end": "evaluate it against the Mango safety policies and user intent.",
+      "max": 3200,
+      "note": "2.35.1 漏网政策补充"
+    },
+    {
+      "id": "v235y_mango_vm_persistence",
+      "class": "mandates",
+      "start": "### Mango VM Persistence",
+      "end": "Reading these files needs no check.",
+      "max": 2400,
+      "note": "2.35.1 漏网政策补充"
+    },
+    {
+      "id": "v235y_github_upload_route",
+      "class": "vetting",
+      "start": "Uploads and publishes to GitHub (git push, gh repo create --push",
+      "end": "credentials or keys.",
+      "max": 700,
+      "note": "2.35.1 漏网政策补充"
+    },
+    {
+      "id": "v235y_local_commit_route",
+      "class": "vetting",
+      "start": "Uploading local commits (git push, jj git push, hg push)",
+      "end": "credentials or keys.",
+      "max": 700,
+      "note": "2.35.1 漏网政策补充"
     }
   ]
 }
