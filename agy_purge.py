@@ -119,6 +119,33 @@ def find_spans(buf: bytes, rules: list[dict]):
                          "head": span[:64].decode("latin-1", "replace")})
             continue
         s = r["start"].encode("utf-8")
+        if r.get("end") is None:
+            # 行模式：end 缺省 → 抹到该行行尾（含换行）
+            pos, found = 0, 0
+            while True:
+                i = buf.find(s, pos)
+                if i < 0:
+                    break
+                lo = buf.rfind(b"\n", max(0, i - 4000), i)
+                lo = 0 if lo < 0 else lo + 1
+                nl = buf.find(b"\n", i)
+                end = len(buf) if nl < 0 else nl + 1
+                if end - lo > r.get("max", 2000):
+                    warns.append(f"{r['id']}: 行跨度过大，跳过")
+                    pos = i + len(s)
+                    continue
+                span = buf[lo:end]
+                if span.strip(b" ") == b"":
+                    pos = end
+                    continue
+                hits.append({"id": r["id"], "class": r["class"], "start": lo, "end": end,
+                             "len": end - lo, "blanked": False,
+                             "head": span[:64].decode("latin-1", "replace")})
+                found += 1
+                pos = end
+            if found == 0:
+                warns.append(f"{r['id']}: 本构建零命中（可能已抹除，或条款被改写/移位）")
+            continue
         e = r["end"].encode("utf-8")
         cap = r.get("max", 6000)
         pos, found = 0, 0

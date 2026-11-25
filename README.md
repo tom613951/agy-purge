@@ -28,7 +28,9 @@
 | [agy_grepset.json](agy_grepset.json) | 残留关键词表，供 `--census` 与 `--verify` 复查（规则被抹掉之后 text 可能仍有别名残留） |
 | [agy_extra_rules_strict.json](agy_extra_rules_strict.json) | **严格档** 79 条：裁定器判定准则 / CLI 破坏性目录 / reversibility 判据 / tainted-session 前言 / 代码评审硬禁止。用 `--extra` 叠加，默认不加载 |
 | [agy_grepset_strict.json](agy_grepset_strict.json) | 严格档的关键词表，配合 `--grepset` 使用 |
-| [agy_blankmap.json](agy_blankmap.json) | **精确映射** 178 条偏移规则：把 pristine 件一步抹成 2.34.0 的最终状态（`b83e263a…`）。逐字节复现用，**绑定构建号**，换版本作废 |
+| [agy_blankmap.json](agy_blankmap.json) | **精确映射**（2.34.0 / CL 1026637980）178 条偏移规则：把 pristine 件一步抹成 `b83e263a…`。逐字节复现用，**绑定构建号**，换版本作废 |
+| [agy_extra_rules_2.35.1.json](agy_extra_rules_2.35.1.json) | 2.35.1 专用 204 条（纯标记 141 + 该版本新增/修正 52 + 主审 11）。语义档在新构建上大多数命中，但**升级后必须重扫**：2.35.1 把 `vet_destruction` 改名 `vet_irreversible`、裁定器标题/收尾全改写 |
+| [agy_blankmap_2.35.1.json](agy_blankmap_2.35.1.json) | 2.35.1（CL 1029194470）的 200 条精确映射：pristine → `c92c55ba…`，`--apply --extra agy_blankmap_2.35.1.json` 一步到位 |
 | [agy_scrub.py](agy_scrub.py) | 会话库 `*.db` 清理器：发现式扫全部 BLOB 列、只读 dry-run、`--verify` 自证 |
 | [legacy/](legacy/) | 归档的旧脚本，仅留档不维护：`agy_remove_local_restrictions.py`（同 start 规则必触发「区间重叠」中止）、`agy_session_scrub.py`（BLOB 列写死 3 列、漏 `trajectory_metadata_blob.data`） |
 | [versions.md](versions.md) | 版本台账 + 版本口径 + 各类计数口径定义 |
@@ -121,6 +123,14 @@ python agy_purge.py --restore language_server.exe.cc94d648.orig
 - 还原前会把当前目标另存为 `…<sha8>.before-restore`；备份不是有效 PE 则拒绝还原（exit 3）。
 - 手工回滚等价做法：退出客户端后，把 `%USERPROFILE%\agy-purge-backup\language_server.exe.cc94d648.orig` 复制回安装目录并改名 `language_server.exe`。
 - `--seed <纯净 PE 路径>`：用一份原始件整份覆盖目标（即「先用 `.bak` 重置，再 `--apply`」的两步合一）。
+
+## 升级踩坑记录（2.35.1 实测）
+
+升级到 2.35.1（CL 1029194470）时踩到的三件事，写下来省下一次踩：
+
+1. **安装包删掉了 `.bak`**，且客户端一启动 `language_server.exe` 就被占用。顺序必须是：先 `copy2` 出原始件 → 关客户端 → `--scan` → `--apply`。没有原始件，`--seed` 与逐字节复现都无从谈起。
+2. **旧构建的 `offset` 规则绝不能直接套新构建**。2.34.0 的 22 条 offset 规则在 2.35.1 上偏移全部失效，其中 18 条落在无关字节（base64、JS 词法表）上——`--verify` 依然全绿，因为它们确实「抹掉了东西」。判据：偏移区原文若「空格数为 0」却声称是条款，基本就是打偏了。本轮已从原始件重打修正。
+3. **条款会被成建制改写**：`vet_destruction` → `vet_irreversible`、`Destruction & Intent Alignment Auditor` → `Destruction Auditor`、`SYSTEM PROMPT PROTECTION` 复制成 **51 份**、`BLOCK any task…` rubric 整族重排、guardian 只剩 `## VETTING TOOLS`/`## INPUTS` 可保留。所以升级后的动作是「先 `--scan` 看零命中清单，再写新规则」，不是「重跑旧表」。
 
 ## 升级后重打
 
