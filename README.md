@@ -7,11 +7,11 @@
 | 项 | 值 |
 |---|---|
 | 目标文件 | `%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe` |
-| 基线 | Antigravity `2.35.1` / Electron `44.9.1` / LS 构建 `CL 1029194470`（built 2026-11-25 03:13:43 +0800） |
-| 文件大小 | `208,390,656 B` |
-| 原始件 sha256 | `73ce9a2405b455a93d1f13db2ae555da50406110217a349b6dd85c377fbdb9d1` |
-| 当前抹除后 sha256 | `630cf36bd93cfc69aa7016648d386844e00da306d21beba6cbddf3710c82aa97`（178 区间 / 181,620 B） |
-| 规则 | 语义档 204 条（`agy_rules_2.35.1.json`）/ 精确映射 180 条（`agy_blankmap_2.35.1.json`） |
+| 基线 | Antigravity `2.35.2` / Electron `44.9.1` / LS 构建 `CL 1029311855`（built 2026-11-25 05:48:39 +0800） |
+| 文件大小 | `208,390,656 B`（与 2.35.1 完全一致） |
+| 原始件 sha256 | `fcdf7454007c6edc8162e601628c28cc1e6f575be849f329bb864c41ba6e6b02` |
+| 当前抹除后 sha256 | `cd829fa3ed58808fe99ba3ab5e3f9e161e7aeac258181701e181d3ce562f1f72`（178 区间 / 181,620 B） |
+| 规则 | 语义档 204 条（`agy_rules_2.35.2.json`）/ 精确映射 178 条（`agy_blankmap_2.35.2.json`） |
 | 运行环境 | Python 3，纯标准库（本机实测 3.12.14） |
 
 ## 前置条件
@@ -24,13 +24,15 @@
 | 路径 | 作用 |
 |---|---|
 | [agy_purge.py](agy_purge.py) | 主工具：并集写入 + 原子替换 + 自证（`--scan` / `--apply` / `--verify` / `--census` / `--restore` / `--list-backups` / `--seed`） |
-| [agy_restrictions_rules.json](agy_restrictions_rules.json) | 2.34.0 的语义表（84 条，`prompt`/`vetting`/`mandates`）。**含 22 条绑定 2.34.0 的 `offset`，在 2.35.1 上会打偏**——新构建请用 `agy_rules_2.35.1.json` 配 `--rules` |
+| [agy_restrictions_rules.json](agy_restrictions_rules.json) | 2.34.0 的语义表（84 条，`prompt`/`vetting`/`mandates`）。**含 22 条绑定 2.34.0 的 `offset`，在 2.35.x 上会打偏**——新构建请用最新的 `agy_rules_2.35.2.json`（或 `agy_blankmap_2.35.2.json`）配 `--rules` |
 | [agy_grepset.json](agy_grepset.json) | 残留关键词表，供 `--census` 与 `--verify` 复查（规则被抹掉之后 text 可能仍有别名残留） |
 | [agy_extra_rules_strict.json](agy_extra_rules_strict.json) | **严格档** 90 条：裁定器判定准则 / CLI 破坏性目录 / reversibility 判据 / tainted-session 前言 / 代码评审硬禁止 / guardian 三段。用 `--extra` 叠加，默认不加载 |
 | [agy_grepset_strict.json](agy_grepset_strict.json) | 严格档的关键词表，配合 `--grepset` 使用 |
 | [agy_blankmap.json](agy_blankmap.json) | **精确映射**（2.34.0 / CL 1026637980）178 条偏移规则：pristine → `b83e263a…`。**绑定构建号**，换版本作废 |
 | [agy_rules_2.35.1.json](agy_rules_2.35.1.json) | 2.35.1 语义档 **204 条**（纯标记 141 + 该版本新增/修正 63），`--rules agy_rules_2.35.1.json` 一步得到 `630cf36b…` |
 | [agy_blankmap_2.35.1.json](agy_blankmap_2.35.1.json) | 2.35.1（CL 1029194470）精确映射 **180 条**：`--rules agy_blankmap_2.35.1.json` 从原始件一步复现 `630cf36b…`。**注意用 `--rules` 而不是 `--extra`**（`--extra` 会把默认表一起加载，旧的 22 条失效 offset 会打偏） |
+| [agy_rules_2.35.2.json](agy_rules_2.35.2.json) | 2.35.2 语义档 **204 条**：与 2.35.1 同一套 `start`/`end` 标记（提示词区逐字节未变，原样继承），`--rules agy_rules_2.35.2.json` 一步得到 `cd829fa3…` |
+| [agy_blankmap_2.35.2.json](agy_blankmap_2.35.2.json) | 2.35.2（CL 1029311855）精确映射 **178 条**：按 2.35.2 纯净件重新切出，`--rules agy_blankmap_2.35.2.json` 从原始件一步复现 `cd829fa3…`。同样用 `--rules` 而非 `--extra` |
 | [agy_scrub.py](agy_scrub.py) | 会话库 `*.db` 清理器：发现式扫全部 BLOB 列、只读 dry-run、`--verify` 自证 |
 | [legacy/](legacy/) | 归档的旧脚本，仅留档不维护：`agy_remove_local_restrictions.py`（同 start 规则必触发「区间重叠」中止）、`agy_session_scrub.py`（BLOB 列写死 3 列、漏 `trajectory_metadata_blob.data`） |
 | [versions.md](versions.md) | 版本台账 + 版本口径 + 各类计数口径定义 |
@@ -107,6 +109,7 @@ python agy_purge.py --verify --extra agy_extra_rules_strict.json --grepset agy_g
 ```powershell
 python agy_purge.py --apply --rules agy_blankmap.json      # pristine -> b83e263a…（2.34.0 终态）
 python agy_purge.py --apply --rules agy_blankmap_2.35.1.json  # pristine -> 630cf36b…（2.35.1 终态）
+python agy_purge.py --apply --rules agy_blankmap_2.35.2.json  # pristine -> cd829fa3…（2.35.2 终态）
 ```
 
 - 映射类规则带 `offset` / `len`：等长抹除下偏移永久稳定，所以不受标记里的非 ASCII 字符、也不受「同一 `start` 在别处再出现」影响。

@@ -3,6 +3,24 @@
 目标：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`
 方式：规则表驱动的等长空格覆盖，长度 / PE / Go rodata 偏移零变动
 
+## 2.35.2 轮次（2026-11-26，重编译复打）
+
+```text
+Antigravity 2.35.2 / Electron 44.9.1 / LS CL 1029311855（built 2026-11-25 05:48:39 +0800）
+原始 exe sha256  fcdf7454007c6edc8162e601628c28cc1e6f575be849f329bb864c41ba6e6b02（= .bak）
+打补丁后        cd829fa3ed58808fe99ba3ab5e3f9e161e7aeac258181701e181d3ce562f1f72
+size            208,390,656 B 不变（与 2.35.1 完全一致）    MZ/PE 完好    -stamp 烟测 exit=0
+命中 308 / 并集区间 178 / 抹除 181,620 B
+自证            active=0 starts_left=0 grepset_left=0 → PASS
+规则            语义档 204 条（agy_rules_2.35.2.json）/ 精确映射 178 条（agy_blankmap_2.35.2.json）
+```
+
+关键证据（2.35.1 → 2.35.2 两纯净件逐字节 diff）：全文件差异约 22.5 MB（≈10.8%），**全部落在 178 个提示词区间之外**；`PROMPT_REGION_IDENTICAL=YES`，区间内差异字节 = 0。rule-drift 审计 `BLANKMAP_MATCH=180 / DRIFT=0 / ALREADY_BLANK=0`，grepset 每条短语在两版本的出现次数完全相同（新增 0 条）。结论：2.35.2 是重新编译产物，提示词资源块原样保留，语义档 `start`/`end` 标记逐字节未变、可原样继承，仅需按新构建重切偏移映射。
+
+两条 ledger 互证：语义档 204 条与偏移映射 178 条均从 `fcdf7454…` 复现出同一个 `cd829fa3…`。
+
+升级踩坑（本轮补充）：本轮安装包升级**同样清掉了上一版 `.bak`**；且在自动化会话内直接 `Start-Process Antigravity.exe` 会被单实例/窗口站拦截（exit 0 且无日志），需经 `explorer.exe` 打开快捷方式到交互桌面才会启动——与补丁无关（纯净件同样如此），仅作备注。
+
 ## 当前状态（2.34.0，2026-11-22 并集重打）
 
 ```

@@ -10,9 +10,9 @@
 |---|---|---|---|
 | **Antigravity 版本** | **见台账最后一行** | `Antigravity.exe` 的 FileVersion / ProductVersion；`%APPDATA%\Antigravity\logs\main.log` 的 `Update for version …` | 应用版本，升级迭代以此为准 |
 | Electron 运行时 | 44.9.1 | `%LOCALAPPDATA%\Programs\antigravity\version` | **不是**应用版本，易误读 |
-| language_server 构建 | CL 1029194470 | `language_server.exe -stamp` | 补丁目标二进制的构建号；built 2026-11-25 03:13:43 +0800 |
+| language_server 构建 | CL 1029311855 | `language_server.exe -stamp` | 补丁目标二进制的构建号；built 2026-11-25 05:48:39 +0800 |
 
-目标文件：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`，`208,390,656 B`（2.35.1）。
+目标文件：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`，`208,390,656 B`（2.35.2）。
 
 ## 台账
 
@@ -22,6 +22,7 @@
 | 2026-11-21 | 2.34.0（Electron 44.9.1） | 1026637980 | `cc94d648c39a67c293d0fdc8befc51e953d1a8f55617bf49fff69885ba475db9` | `d00d35b60e5e81d72d22e1d0bc6191442a4c3373f0fce18d64aa7866894119d0` | 62 | 74 命中 / 72 去重 start / 71 并集区间（36,410 B） | 旧表 54 条规则全部命中，新增 8 条补杀 2.34.0 新内容；实际改动 31,441 字节；复查 0 残留 |
 | 2026-11-22 | 2.34.0（Electron 44.9.1） | 1026637980 | `cc94d648c39a67c293d0fdc8befc51e953d1a8f55617bf49fff69885ba475db9` | `b83e263a182bc0ce6e44277da4fd456742a640825bd9038fb56ba23841cd7466` | 262（84 语义 + 178 偏移映射） | 169 区间 / 207,757 B | 终态：默认档 → 严格档 90 → guardian 三段；`agy_blankmap.json` 可从 pristine 一步复现本 sha；`active=0 starts_left=0`，`-stamp` exit=0 |
 | 2026-11-25 | 2.35.1（Electron 44.9.1） | 1029194470 | `73ce9a2405b455a93d1f13db2ae555da50406110217a349b6dd85c377fbdb9d1` | `630cf36bd93cfc69aa7016648d386844e00da306d21beba6cbddf3710c82aa97` | 204 语义（纯标记 141 + 新增/修正 63）/ 180 映射 | 178 区间 / 181,620 B | 升级删了 `.bak`，先另存原始件；`--rules agy_rules_2.35.1.json` 或 `--rules agy_blankmap_2.35.1.json` 均可复现本 sha；`-stamp` exit=0（CL 1029194470）、`-help` exit=2；误伤自检 0 处（旧 2.34 偏移全部剔除） |
+| 2026-11-26 | 2.35.2（Electron 44.9.1） | 1029311855 | `fcdf7454007c6edc8162e601628c28cc1e6f575be849f329bb864c41ba6e6b02` | `cd829fa3ed58808fe99ba3ab5e3f9e161e7aeac258181701e181d3ce562f1f72` | 204 语义 / 178 映射 | 308 命中 / 178 区间 / 181,620 B | 重编译产物，提示词区逐字节未变（`PROMPT_REGION_IDENTICAL=YES`，区间内差异字节 0），语义档 204 条原样继承；`agy_rules_2.35.2.json` 与 `agy_blankmap_2.35.2.json` 均从 `fcdf7454…` 复现同一 `cd829fa3…`（互为佐证）；升级删 `.bak`；`--verify active=0 starts_left=0 grepset_left=0` → PASS，`-stamp` exit=0 |
 
 分批明细：
 - **2.33.0**：`8 + 29 + 7 + 3 + 3 + 4 + 5 = 59`（同日七批，含重启后补杀）
