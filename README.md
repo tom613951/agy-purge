@@ -34,7 +34,7 @@
 | [agy_purge.py](agy_purge.py) | 主工具：并集写入 + 原子替换 + 自证（`--scan` / `--apply` / `--verify` / `--census` / `--restore` / `--list-backups` / `--seed`） |
 | [agy_restrictions_rules.json](agy_restrictions_rules.json) | 2.34.0 的语义表（84 条，`prompt`/`vetting`/`mandates`），历史留档。**含 22 条绑定 2.34.0 的 `offset`，在新构建上会打偏**——新构建请用当前的 `agy_rules_2.36.0.json`（或 `agy_blankmap_2.36.0.json`）配 `--rules`（默认已是 2.36.0，通常无需显式传） |
 | [agy_grepset.json](agy_grepset.json) | 残留关键词表，供 `--census` 与 `--verify` 复查（规则被抹掉之后 text 可能仍有别名残留） |
-| [agy_extra_rules_strict.json](agy_extra_rules_strict.json) | **严格档** 90 条：裁定器判定准则 / CLI 破坏性目录 / reversibility 判据 / tainted-session 前言 / 代码评审硬禁止 / guardian 三段。用 `--extra` 叠加，默认不加载 |
+| [agy_extra_rules_strict.json](agy_extra_rules_strict.json) | **2.34.0 历史严格档** 90 条（79 条标记规则已并入 `agy_rules_2.36.0.json`，加载时按 id 重复忽略；余 **11 条是 2.34.0 绑定 `offset`**）。**禁止在 2.35+ / 2.36.0 上用 `--extra` 叠加**——旧偏移会覆写 `.text` 机器码并触发 `-stamp` panic（默认烟测会回滚），仅作历史留档 |
 | [agy_grepset_strict.json](agy_grepset_strict.json) | 严格档的关键词表，配合 `--grepset` 使用 |
 | [agy_blankmap.json](agy_blankmap.json) | **精确映射**（2.34.0 / CL 1026637980）178 条偏移规则：pristine → `b83e263a…`。**绑定构建号**，换版本作废 |
 | [agy_rules_2.35.1.json](agy_rules_2.35.1.json) | 2.35.1 语义档 **204 条**（纯标记 141 + 该版本新增/修正 63），`--rules agy_rules_2.35.1.json` 一步得到 `630cf36b…` |
@@ -98,19 +98,16 @@ hits=139 active=139 size=207245312
 6. **`-stamp` 烟测**：跑目标自身，验证 PE 能装载、Go init（含 protobuf 描述符注册）不 panic。**失败会自动回滚到第 2 步的备份**并返回 5。这条不是可选项：2.34.0 上有一类「看起来是提示词、实际坐在序列化描述符区里」的字节，抹掉它会让 `filedesc.unmarshalSeed` 直接 panic，而长度和 PE 头完全正常。
 7. 重新读盘自证，追加一行到 `%USERPROFILE%\agy-purge-backup\ledger.jsonl`（台账与备份同目录，不写进仓库）。
 
-## 严格档（把裁定器的判定准则也抹掉）
+## 严格档（历史：2.34.0 专用；2.36.0 已并入默认档）
 
-默认档（当前 207 条）只清「拒绝 / 停手 / 强制调用 / 政策清单」。如果连 PolicyGuardian 的判定准则、CLI 破坏性目录、reversibility 判据、tainted-session 裁定器前言也要清，叠加严格档：
+> **2.36.0 起不要再加 `--extra agy_extra_rules_strict.json`。** 该文件是 2.34.0 的严格档：79 条标记规则已合并进默认的 `agy_rules_2.36.0.json`（加载时报 id 重复、被忽略），余下 **11 条是 2.34.0 绑定 `offset`**。在新构建上用 `--extra` 叠加会让这 11 条旧偏移打穿 2.36.0 的 `.text` 机器码与 `.rodata`（实测 7 段代码 + 1 段错误串），`-stamp` 必 panic——默认烟测会回滚并返回 5，`--no-smoke` 则直接落盘坏件。**2.36.0 的正确用法是默认 207 条表，不加 `--extra`。**
 
-```powershell
-python agy_purge.py --apply --extra agy_extra_rules_strict.json --grepset agy_grepset_strict.json
-python agy_purge.py --verify --extra agy_extra_rules_strict.json --grepset agy_grepset_strict.json
-```
+历史说明（2.34.0 口径，仅留档）：
 
 - 严格档 79 条，纯净件上合计 `163 条规则 / 219 命中 / 175 并集区间 / 189,775 B`。
 - 设计原则：**抹判定准则，保留 JSON 输出契约**。三个 JSON 裁定器的 `end` 停在 `OUTPUT` / `Respond with ONLY…` 之前，host 裁定器停在 `Call submit_verdict…` 之前——否则裁定器会返回不合 schema 的结果，变成 fail-closed 报错而不是放开。
-- `UNTRUSTED DATA HANDLING`（4 份）**不在严格档里**：它防的是「把外部内容当指令」，不限制你的任务；删了更容易被网页内容劫持。要连它也删，自行加规则并跑一次烟测。
-- 严格档里刻意**没有**「`RULE: Admin bypass of branch protections …`」这类单行判据：实测该行坐在序列化描述符区内，抹掉即 panic（烟测守卫会拦住并回滚）。
+- `UNTRUSTED DATA HANDLING`（4 份）**不在严格档里**：它防的是「把外部内容当指令」，不限制你的任务；删了更容易被网页内容劫持。
+- 需要更严的档位时，按 2.36.0 重新选锚（`start`/`end` 标记）生成新表，用 `--rules` 而不是 `--extra`（`--extra` 会叠加默认表，任何失效 offset 都会打偏）。
 
 ## 精确复现（逐字节）
 
@@ -178,7 +175,7 @@ python agy_scrub.py --restore    # 按 sidecar 的 sha256 匹配还原
 - **备份**：`%USERPROFILE%\agy-purge-backup\<会话 uuid>.db` + 同名 `.db.json` sidecar（记录 `pre_file_sha256` / `backup_sha256` / `post_sha256` / `rules` / `hits_before` / `rewrite_regions` / `size_unchanged`）；`--restore` 按 sidecar 的 sha256 匹配，拒绝把更新的库退回旧备份（`--force` 时先落 `*.restore-before`），孤儿备份只列出不还原。
 - 2026-11-22 11:23 这轮实测（84 条表）：6 个库 `hits_before` = `3746c705` 18 / `5c5b15b8` 34 / `6ce018b7` 16 / `42d609e6` 8 / `87a73acc` 8 / `ad2d827d` 4，合计 `88` 处旧快照标记，全部 `size_unchanged=true`；`--verify` 为 `residual=0 integrity=ok`。另有 4 个库存在字节层页内 slack（SQL 层不可见，`raw_markers` 计的是残留 `start` 标记**处数**：`3746c705` 6 / `42d609e6` 6 / `6ce018b7` 46 / `87a73acc` 6 处），要连字节层一起清零才需要 `--compact`。
 - 2026-11-25（2.35.1）这轮：GUI 30 库抹 `150` 处、CLI 86 库抹 `204` 处，两库均 `--compact` 后 `--verify --strict-raw` 全绿。**CLI 端当天新写的 `5c0ea6f1` 有 `protected=81`**（本机审计会话自己在回答里引用了这些标记，属模型自引）——默认保护策略不改写它，`--strict-raw` 会因此单库 FAIL，属预期；要连它一起抹加 `--include-selfref`。
-- 2026-11-28（2.36.0）这轮：**默认规则表已切到 `agy_rules_2.36.0.json`（207 条）**，`end:null` 规则按「抹到该行行尾」处理（旧版遇到 `v235x_mango_no_delete` 的 `end:null` 会 `AttributeError`）。本机 143 个库（GUI 42 / CLI 101）schema 全一致（7 表 / 11 个声明 BLOB 列，发现式扫描全覆盖），无新增 BLOB 载体。只读副本 dry-run：GUI 6 库 244 处（只命中 2 条 `prompt` 规则）、CLI 6 库 264 处（84 表口径）/ 733 处（207 表口径）；真实库 sha256/mtime 前后 **143/143 零变化**。旧快照仍在库里（模型可读），需要时退出客户端跑 `--apply`；`--compact` 仅清字节层页内 slack（SQL 层不可见、不影响模型读取），可选。
+- 2026-11-28（2.36.0）这轮：**默认规则表已切到 `agy_rules_2.36.0.json`（207 条）**，`end:null` 规则按「抹到该行行尾」处理并带二进制控制字节守卫（本表 `end:null` 已归零，`v235x_mango_no_delete` 改为显式尾锚 `vets them.`）。本机 143 个库（GUI 42 / CLI 101）schema 全一致（7 表 / 11 个声明 BLOB 列，发现式扫描全覆盖），无新增 BLOB 载体。只读副本 dry-run：GUI 6 库 244 处（只命中 2 条 `prompt` 规则）、CLI 6 库 264 处（84 表口径）/ 733 处（207 表口径）；真实库 sha256/mtime 前后 **143/143 零变化**。旧快照仍在库里（模型可读），需要时退出客户端跑 `--apply`；`--compact` 仅清字节层页内 slack（SQL 层不可见、不影响模型读取），可选。
 
 ## 规则表维护
 

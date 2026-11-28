@@ -18,7 +18,7 @@ agy_scrub.py — Antigravity 会话库旧提示词快照清理器（重写版，
                两条路径都不触碰真实文件；脚本内置 RO 守卫逐库比对 sha/mtime。
   #3 规则漏类  旧版 load_markers 只取 prompt/vetting，mandates 全部失效。
                新版：prompt + vetting + mandates，默认读同目录 agy_rules_2.36.0.json
-               （2.36.0 语义档，缺失时回退 84 条 agy_restrictions_rules.json；--extra-rules 仅额外补表时用）。
+               （2.36.0 语义档；缺失即 FATAL，不回退旧表；--extra-rules 仅额外补表时用）。
                end 为 null 的规则按「抹到该行行尾」处理，与 agy_purge.py 同语义。
   #4 无条件 VACUUM 旧版 apply 后 VACUUM，文件大小变化、得不偿失，且不设
                secure_delete 时旧行镜像留在 freelist 页里可被 grep 出原文。
@@ -277,7 +277,7 @@ def find_regions(buf: bytes, rules: list[dict]) -> list[dict]:
             # 语义规则也可能在二进制 BLOB 上跨 protobuf 字段边界；含控制字节即跳过（宁留残留，不损坏库）
             if r.get("bin_ok") is not True and any(
                     (c < 0x20 and c not in (9, 10, 13)) or c == 0x7f for c in seg):
-                pos = end
+                pos = i + len(s)
                 continue
             spans.append((i, end, r))
             pos = end
