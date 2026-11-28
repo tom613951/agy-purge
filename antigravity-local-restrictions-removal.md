@@ -8,7 +8,7 @@
 ```text
 Antigravity 2.36.0 / Electron 44.9.1 / LS CL 1031268331（built 2026-11-27 23:46:11 +0800）
 原始 exe sha256  a8895eeba5c358b02ef369ce239e334aa4627b2a4e95763497b5242e098ebdee（= agy-purge-backup\language_server.exe.a8895eeb.orig）
-打补丁后        8152307a4d6e37c483c59a8e9b84430c84f01990e139c3e0ed6cf5fd70c533f2
+打补丁后        8152307a7e771c515981fca469d3a9843169ca7dbfde2fc5ee3cc611efe25a3f
 size            214,456,320 B 不变（比 2.35.2 大 6,065,664 B）    MZ/PE 完好    -stamp 烟测 exit=0（CL 1031268331）
 命中 312 / 并集区间 184 / 抹除 187,617 B
 自证            active=0 starts_left=0 grepset_left=0 → PASS
