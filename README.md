@@ -20,6 +20,7 @@
 - 必须人工修订的只有：① 3 条 `v235x_*` **偏移规则**（`v235x_calibration_step1` / `v235x_guardian_policy_body` / `v235x_tainted_m12_copy3`，旧 2.35.2 偏移会直接打在 2.36.0 的代码/protobuf 描述符上，已转成 `start`/`end` 标记）；② `cli_destructive_gcloud` 尾锚改为 `RULE: Deleting cloud resources or deploying to production is destructive.`；③ 两条 2.36.0 断裂的 tainted 裁定器（`v235_judge_tainted_state_mutation` / `v235_judge_tainted_egress`，其正文已被 `tainted_session_mutation_m12` / `judge_egress_policies` / `tainted_session_egress_m9` 等兄弟规则覆盖）。
 - **新增 3 条 2.36.0 全新裁定器**（2.35.2 计数为 0，`end` 均停在 `%s` 输出契约前）：扩展工作区读探测（`v236_ext_workspace_read_preamble`）、活动隔离账本 Active Quarantine Ledger（`v236_active_quarantine_preamble`）、读取不可信内容后的高权限外部动作硬拒绝（`v236_highpriv_ext_action`）；三者的 policy body 由 `judge_egress_policies`（`end="%s"`）一并覆盖。
 - `agy_purge.py` 的默认语义表已切到 `agy_rules_2.36.0.json`（存在即用，否则回退历史 84 条表），`--apply` / `--scan` / `--verify` 现在直接对当前安装的 2.36.0 构建生效，无需每次手写 `--rules`。
+- 2.36.0 新增的 `voice_call_context` / skill 能力边界 / nonce-fence / untrusted-content 提示属**注入防护类**（与 `UNTRUSTED DATA HANDLING` 同类），按既有原则**保留**；Proctor MCP 分类器因判定字段与 JSON 输出契约强耦合也保留。逐条裁定见 [removal.md](antigravity-local-restrictions-removal.md#2360-新增未抹文本分类独立-lint-复核后的裁定)。
 
 ## 前置条件
 
