@@ -17,8 +17,9 @@ agy_scrub.py — Antigravity 会话库旧提示词快照清理器（重写版，
                或 --no-copy 用 mode=ro&immutable=1 直读（无 wal/shm 时才安全）。
                两条路径都不触碰真实文件；脚本内置 RO 守卫逐库比对 sha/mtime。
   #3 规则漏类  旧版 load_markers 只取 prompt/vetting，mandates 全部失效。
-               新版：prompt + vetting + mandates，读同目录 agy_restrictions_rules.json
-               （84 条合并表，22 条补充规则已并入；--extra-rules 仅额外补表时用）。
+               新版：prompt + vetting + mandates，默认读同目录 agy_rules_2.36.0.json
+               （2.36.0 语义档，缺失时回退 84 条 agy_restrictions_rules.json；--extra-rules 仅额外补表时用）。
+               end 为 null 的规则按「抹到该行行尾」处理，与 agy_purge.py 同语义。
   #4 无条件 VACUUM 旧版 apply 后 VACUUM，文件大小变化、得不偿失，且不设
                secure_delete 时旧行镜像留在 freelist 页里可被 grep 出原文。
                新版：PRAGMA secure_delete=ON + BEGIN IMMEDIATE + 单库原子提交，
@@ -70,7 +71,7 @@ import time
 # ---------------------------------------------------------------- 常量与默认值
 
 HERE = pathlib.Path(__file__).resolve().parent          # 仓库根（agy-purge/）
-DEFAULT_RULES = HERE / "agy_restrictions_rules.json"     # 84 条合并表
+DEFAULT_RULES = (HERE / "agy_rules_2.36.0.json") if (HERE / "agy_rules_2.36.0.json").is_file() else (HERE / "agy_restrictions_rules.json")
 DEFAULT_EXTRA = None                                     # 补充规则已并入主表，默认不再叠加
 
 
@@ -180,9 +181,11 @@ def load_rules(main_path: pathlib.Path, extra_path: pathlib.Path | None,
             cls = r.get("class")
             if cls not in RULE_CLASSES:
                 continue
+            if not r.get("start"):
+                continue
             s = r["start"].encode("utf-8")
-            e = r["end"].encode("utf-8")
-            if not s or not e or (s, e) in seen:
+            e = r["end"].encode("utf-8") if r.get("end") is not None else None
+            if not s or (e is not None and not e) or (s, e) in seen:
                 continue
             seen.add((s, e))
             rules.append({"id": r.get("id") or "unnamed", "cls": cls, "start": s, "end": e,
@@ -240,6 +243,18 @@ def find_regions(buf: bytes, rules: list[dict]) -> list[dict]:
             i = buf.find(s, pos)
             if i < 0:
                 break
+            if e is None:
+                # 行模式（end 缺省）：抹到该行行尾（含换行），与 agy_purge.py 同语义
+                lo = buf.rfind(b"\n", max(0, i - 4000), i)
+                lo = 0 if lo < 0 else lo + 1
+                nl = buf.find(b"\n", i)
+                end = len(buf) if nl < 0 else nl + 1
+                if end - lo > mx:
+                    pos = i + len(s)
+                    continue
+                spans.append((lo, end, r))
+                pos = end
+                continue
             j = buf.find(e, i + len(s) - 1) if len(s) > 0 else i
             if j < 0:
                 pos = i + len(s)

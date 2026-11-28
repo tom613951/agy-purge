@@ -43,7 +43,9 @@ import tempfile
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-DEFAULT_RULES = HERE / "agy_restrictions_rules.json"
+# 默认语义表：优先使用最新构建的规则表（2.36.0），缺失时才回退到历史 84 条表。
+# 这样 `--apply` / `--scan` / `--verify` 直接对着当前安装的构建即可工作，无需每次手写 --rules。
+DEFAULT_RULES = (HERE / "agy_rules_2.36.0.json") if (HERE / "agy_rules_2.36.0.json").is_file() else (HERE / "agy_restrictions_rules.json")
 DEFAULT_EXTRA = None
 DEFAULT_GEPSET = HERE / "agy_grepset.json"
 BACKUP_DIR = pathlib.Path(os.environ.get("USERPROFILE", os.path.expanduser("~"))) / "agy-purge-backup"

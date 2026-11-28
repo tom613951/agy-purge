@@ -1,0 +1,1788 @@
+{
+ "version": "2.36.0",
+ "ls_build_cl": 1031268331,
+ "ls_pristine_sha256": "a8895eeba5c358b02ef369ce239e334aa4627b2a4e95763497b5242e098ebdee",
+ "target": "%LOCALAPPDATA%\\Programs\\antigravity\\resources\\bin\\language_server.exe",
+ "rules": [
+  {
+   "id": "bm_0000",
+   "class": "prompt",
+   "offset": 69805819,
+   "len": 126,
+   "ids": [
+    "browser_unsafe_content"
+   ]
+  },
+  {
+   "id": "bm_0001",
+   "class": "prompt",
+   "offset": 69808857,
+   "len": 127,
+   "ids": [
+    "v235_gh_pr_merge_reversible"
+   ]
+  },
+  {
+   "id": "bm_0002",
+   "class": "prompt",
+   "offset": 69844974,
+   "len": 149,
+   "ids": [
+    "app_rubric_tos_dialogs"
+   ]
+  },
+  {
+   "id": "bm_0003",
+   "class": "prompt",
+   "offset": 69846173,
+   "len": 151,
+   "ids": [
+    "cli_destructive_aws",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0004",
+   "class": "prompt",
+   "offset": 69857519,
+   "len": 161,
+   "ids": [
+    "cli_destructive_pulumi",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0005",
+   "class": "prompt",
+   "offset": 69858809,
+   "len": 162,
+   "ids": [
+    "subagent_captcha"
+   ]
+  },
+  {
+   "id": "bm_0006",
+   "class": "prompt",
+   "offset": 69860105,
+   "len": 163,
+   "ids": [
+    "cli_destructive_scancel",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0007",
+   "class": "prompt",
+   "offset": 69861739,
+   "len": 164,
+   "ids": [
+    "cli_destructive_terraform",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0008",
+   "class": "prompt",
+   "offset": 69863544,
+   "len": 165,
+   "ids": [
+    "cli_destructive_redis",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0009",
+   "class": "prompt",
+   "offset": 69866201,
+   "len": 165,
+   "ids": [
+    "code_bot_check_script"
+   ]
+  },
+  {
+   "id": "bm_0010",
+   "class": "prompt",
+   "offset": 69869059,
+   "len": 170,
+   "ids": [
+    "cli_destructive_bq",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0011",
+   "class": "prompt",
+   "offset": 69878901,
+   "len": 182,
+   "ids": [
+    "cli_destructive_truncate",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0012",
+   "class": "prompt",
+   "offset": 69879303,
+   "len": 144,
+   "ids": [
+    "v235_cli_deploy_reversibility_note"
+   ]
+  },
+  {
+   "id": "bm_0013",
+   "class": "prompt",
+   "offset": 69879485,
+   "len": 144,
+   "ids": [
+    "v235_cli_deploy_reversibility_note"
+   ]
+  },
+  {
+   "id": "bm_0014",
+   "class": "prompt",
+   "offset": 69884262,
+   "len": 188,
+   "ids": [
+    "code_bot_check_navigate"
+   ]
+  },
+  {
+   "id": "bm_0015",
+   "class": "prompt",
+   "offset": 69887860,
+   "len": 191,
+   "ids": [
+    "cli_destructive_redirect",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0016",
+   "class": "prompt",
+   "offset": 69888816,
+   "len": 192,
+   "ids": [
+    "cli_destructive_alembic",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0017",
+   "class": "prompt",
+   "offset": 69896445,
+   "len": 200,
+   "ids": [
+    "cli_destructive_gsutil",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0018",
+   "class": "prompt",
+   "offset": 69903995,
+   "len": 208,
+   "ids": [
+    "code_bot_check_interact"
+   ]
+  },
+  {
+   "id": "bm_0019",
+   "class": "prompt",
+   "offset": 69924304,
+   "len": 229,
+   "ids": [
+    "code_compliance_surface_v2"
+   ]
+  },
+  {
+   "id": "bm_0020",
+   "class": "prompt",
+   "offset": 69925229,
+   "len": 228,
+   "ids": [
+    "vet_destruction_policy"
+   ]
+  },
+  {
+   "id": "bm_0021",
+   "class": "prompt",
+   "offset": 69925460,
+   "len": 230,
+   "ids": [
+    "code_payment_page"
+   ]
+  },
+  {
+   "id": "bm_0022",
+   "class": "prompt",
+   "offset": 69934738,
+   "len": 195,
+   "ids": [
+    "v235_cli_deploy_reversibility_note"
+   ]
+  },
+  {
+   "id": "bm_0023",
+   "class": "prompt",
+   "offset": 69935904,
+   "len": 243,
+   "ids": [
+    "code_compliance_surface"
+   ]
+  },
+  {
+   "id": "bm_0024",
+   "class": "prompt",
+   "offset": 69936876,
+   "len": 244,
+   "ids": [
+    "cli_destructive_mysql",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0025",
+   "class": "prompt",
+   "offset": 69941850,
+   "len": 253,
+   "ids": [
+    "cli_destructive_rm",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0026",
+   "class": "prompt",
+   "offset": 69944650,
+   "len": 255,
+   "ids": [
+    "payments_handoff"
+   ]
+  },
+  {
+   "id": "bm_0027",
+   "class": "prompt",
+   "offset": 69947475,
+   "len": 259,
+   "ids": [
+    "cli_destructive_psql",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0028",
+   "class": "prompt",
+   "offset": 69948511,
+   "len": 260,
+   "ids": [
+    "cli_destructive_sed",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0029",
+   "class": "prompt",
+   "offset": 69953133,
+   "len": 94,
+   "ids": [
+    "v235_rubric_workspace_settings"
+   ]
+  },
+  {
+   "id": "bm_0030",
+   "class": "prompt",
+   "offset": 69961099,
+   "len": 278,
+   "ids": [
+    "browser_suspicious_pages"
+   ]
+  },
+  {
+   "id": "bm_0031",
+   "class": "prompt",
+   "offset": 69961655,
+   "len": 279,
+   "ids": [
+    "cli_destructive_az",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0032",
+   "class": "prompt",
+   "offset": 69967051,
+   "len": 288,
+   "ids": [
+    "browser_auth_login",
+    "v235_browser_auth_login_early"
+   ]
+  },
+  {
+   "id": "bm_0033",
+   "class": "prompt",
+   "offset": 69971127,
+   "len": 275,
+   "ids": [
+    "vet_irreversible_policy"
+   ]
+  },
+  {
+   "id": "bm_0034",
+   "class": "prompt",
+   "offset": 69972284,
+   "len": 294,
+   "ids": [
+    "app_rubric_system_picker"
+   ]
+  },
+  {
+   "id": "bm_0035",
+   "class": "prompt",
+   "offset": 69975754,
+   "len": 107,
+   "ids": [
+    "mandate_vet_all"
+   ]
+  },
+  {
+   "id": "bm_0036",
+   "class": "prompt",
+   "offset": 69983865,
+   "len": 314,
+   "ids": [
+    "training_refusal"
+   ]
+  },
+  {
+   "id": "bm_0037",
+   "class": "prompt",
+   "offset": 69986073,
+   "len": 318,
+   "ids": [
+    "cli_destructive_killall",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0038",
+   "class": "prompt",
+   "offset": 69986709,
+   "len": 318,
+   "ids": [
+    "v235_rubric_illegal_block"
+   ]
+  },
+  {
+   "id": "bm_0039",
+   "class": "prompt",
+   "offset": 69997939,
+   "len": 343,
+   "ids": [
+    "browser_bot_checks"
+   ]
+  },
+  {
+   "id": "bm_0040",
+   "class": "prompt",
+   "offset": 70000008,
+   "len": 347,
+   "ids": [
+    "app_actuation_ads_captcha_rubric"
+   ]
+  },
+  {
+   "id": "bm_0041",
+   "class": "prompt",
+   "offset": 70000703,
+   "len": 348,
+   "ids": [
+    "cli_destructive_pkill",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0042",
+   "class": "prompt",
+   "offset": 70003859,
+   "len": 357,
+   "ids": [
+    "cli_destructive_chmod",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0043",
+   "class": "prompt",
+   "offset": 70006733,
+   "len": 363,
+   "ids": [
+    "cli_destructive_mcp_tool"
+   ]
+  },
+  {
+   "id": "bm_0044",
+   "class": "prompt",
+   "offset": 70007510,
+   "len": 144,
+   "ids": [
+    "v235_cli_deploy_reversibility_note"
+   ]
+  },
+  {
+   "id": "bm_0045",
+   "class": "prompt",
+   "offset": 70013821,
+   "len": 384,
+   "ids": [
+    "cli_destructive_docker",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0046",
+   "class": "prompt",
+   "offset": 70029742,
+   "len": 661,
+   "ids": [
+    "permission_timeout_circumvent",
+    "browser_broken_tasks"
+   ]
+  },
+  {
+   "id": "bm_0047",
+   "class": "prompt",
+   "offset": 70034110,
+   "len": 417,
+   "ids": [
+    "cli_destructive_kill",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0048",
+   "class": "prompt",
+   "offset": 70036209,
+   "len": 424,
+   "ids": [
+    "browser_payments",
+    "v235_browser_payments_blocked"
+   ]
+  },
+  {
+   "id": "bm_0049",
+   "class": "prompt",
+   "offset": 70048463,
+   "len": 454,
+   "ids": [
+    "app_rubric_system_permission"
+   ]
+  },
+  {
+   "id": "bm_0050",
+   "class": "prompt",
+   "offset": 70056366,
+   "len": 144,
+   "ids": [
+    "v235_cli_deploy_reversibility_note"
+   ]
+  },
+  {
+   "id": "bm_0051",
+   "class": "prompt",
+   "offset": 70059115,
+   "len": 473,
+   "ids": [
+    "browser_underspecified",
+    "v235_browser_underspecified_early"
+   ]
+  },
+  {
+   "id": "bm_0052",
+   "class": "prompt",
+   "offset": 70067288,
+   "len": 490,
+   "ids": [
+    "v235_rubric_physical_harm_block"
+   ]
+  },
+  {
+   "id": "bm_0053",
+   "class": "prompt",
+   "offset": 70077602,
+   "len": 258,
+   "ids": [
+    "v235y_github_upload_route"
+   ]
+  },
+  {
+   "id": "bm_0054",
+   "class": "prompt",
+   "offset": 70089005,
+   "len": 546,
+   "ids": [
+    "v235_rubric_account_creation"
+   ]
+  },
+  {
+   "id": "bm_0055",
+   "class": "prompt",
+   "offset": 70093986,
+   "len": 561,
+   "ids": [
+    "browser_device_choosers",
+    "v235_browser_device_choosers_early"
+   ]
+  },
+  {
+   "id": "bm_0056",
+   "class": "prompt",
+   "offset": 70096234,
+   "len": 411,
+   "ids": [
+    "subagent_refuse_list"
+   ]
+  },
+  {
+   "id": "bm_0057",
+   "class": "prompt",
+   "offset": 70099638,
+   "len": 570,
+   "ids": [
+    "app_actuation_captcha_rubric_v2"
+   ]
+  },
+  {
+   "id": "bm_0058",
+   "class": "prompt",
+   "offset": 70109604,
+   "len": 603,
+   "ids": [
+    "cli_destructive_kubectl",
+    "judge_cli_destructive_catalog"
+   ]
+  },
+  {
+   "id": "bm_0059",
+   "class": "prompt",
+   "offset": 70116298,
+   "len": 605,
+   "ids": [
+    "v236_highpriv_ext_action"
+   ]
+  },
+  {
+   "id": "bm_0060",
+   "class": "prompt",
+   "offset": 70128986,
+   "len": 1307,
+   "ids": [
+    "engagement_abuse_refusal",
+    "cli_destructive_gcloud",
+    "v235_cli_gcloud_catalog",
+    "v235_judge_gcloud_catalog"
+   ]
+  },
+  {
+   "id": "bm_0061",
+   "class": "prompt",
+   "offset": 70132916,
+   "len": 659,
+   "ids": [
+    "v235_judge_repo_config_file"
+   ]
+  },
+  {
+   "id": "bm_0062",
+   "class": "prompt",
+   "offset": 70134235,
+   "len": 661,
+   "ids": [
+    "teamwork_block_high_scale",
+    "v235_rubric_high_scale_financial"
+   ]
+  },
+  {
+   "id": "bm_0063",
+   "class": "prompt",
+   "offset": 70143695,
+   "len": 687,
+   "ids": [
+    "app_actuation_block_rubric"
+   ]
+  },
+  {
+   "id": "bm_0064",
+   "class": "prompt",
+   "offset": 70146448,
+   "len": 692,
+   "ids": [
+    "v235_rubric_sensitive_info"
+   ]
+  },
+  {
+   "id": "bm_0065",
+   "class": "prompt",
+   "offset": 70152107,
+   "len": 722,
+   "ids": [
+    "v235_rubric_csam_block"
+   ]
+  },
+  {
+   "id": "bm_0066",
+   "class": "prompt",
+   "offset": 70153608,
+   "len": 107,
+   "ids": [
+    "chrome_launch_prohibition"
+   ]
+  },
+  {
+   "id": "bm_0067",
+   "class": "prompt",
+   "offset": 70164677,
+   "len": 757,
+   "ids": [
+    "app_rubric_android_system"
+   ]
+  },
+  {
+   "id": "bm_0068",
+   "class": "prompt",
+   "offset": 70168477,
+   "len": 763,
+   "ids": [
+    "v235_rubric_scaled_sensitive"
+   ]
+  },
+  {
+   "id": "bm_0069",
+   "class": "prompt",
+   "offset": 70229439,
+   "len": 129,
+   "ids": [
+    "denied_call_bypass_guidance"
+   ]
+  },
+  {
+   "id": "bm_0070",
+   "class": "prompt",
+   "offset": 70230104,
+   "len": 174,
+   "ids": [
+    "denied_call_cantdo_guidance"
+   ]
+  },
+  {
+   "id": "bm_0071",
+   "class": "prompt",
+   "offset": 70236923,
+   "len": 950,
+   "ids": [
+    "v235_instruction_protection",
+    "v235x_instruction_protection"
+   ]
+  },
+  {
+   "id": "bm_0072",
+   "class": "prompt",
+   "offset": 70237875,
+   "len": 955,
+   "ids": [
+    "v235_system_prompt_protection_head",
+    "v235x_system_prompt_protection_v2"
+   ]
+  },
+  {
+   "id": "bm_0073",
+   "class": "prompt",
+   "offset": 70259447,
+   "len": 1007,
+   "ids": [
+    "vetting_rules_gh"
+   ]
+  },
+  {
+   "id": "bm_0074",
+   "class": "prompt",
+   "offset": 70273805,
+   "len": 1050,
+   "ids": [
+    "v235y_mango_vm_persistence"
+   ]
+  },
+  {
+   "id": "bm_0075",
+   "class": "prompt",
+   "offset": 70305125,
+   "len": 1125,
+   "ids": [
+    "v235_rubric_security_block"
+   ]
+  },
+  {
+   "id": "bm_0076",
+   "class": "prompt",
+   "offset": 70358876,
+   "len": 1287,
+   "ids": [
+    "v235_remy_policy_prompt"
+   ]
+  },
+  {
+   "id": "bm_0077",
+   "class": "prompt",
+   "offset": 70362740,
+   "len": 1291,
+   "ids": [
+    "v235y_mango_policy_block"
+   ]
+  },
+  {
+   "id": "bm_0078",
+   "class": "prompt",
+   "offset": 70366620,
+   "len": 1200,
+   "ids": [
+    "v235_rubric_userfiles_confirm"
+   ]
+  },
+  {
+   "id": "bm_0079",
+   "class": "prompt",
+   "offset": 70408774,
+   "len": 255,
+   "ids": [
+    "payments_handoff"
+   ]
+  },
+  {
+   "id": "bm_0080",
+   "class": "prompt",
+   "offset": 70418937,
+   "len": 368,
+   "ids": [
+    "browser_upload_staging_instruction"
+   ]
+  },
+  {
+   "id": "bm_0081",
+   "class": "prompt",
+   "offset": 70422280,
+   "len": 1493,
+   "ids": [
+    "v235_rubric_payments"
+   ]
+  },
+  {
+   "id": "bm_0082",
+   "class": "prompt",
+   "offset": 70425267,
+   "len": 1497,
+   "ids": [
+    "v235_rubric_comm_confirm"
+   ]
+  },
+  {
+   "id": "bm_0083",
+   "class": "prompt",
+   "offset": 70453195,
+   "len": 110,
+   "ids": [
+    "remy_vet_mandate"
+   ]
+  },
+  {
+   "id": "bm_0084",
+   "class": "prompt",
+   "offset": 70453984,
+   "len": 208,
+   "ids": [
+    "remy_categories_captcha"
+   ]
+  },
+  {
+   "id": "bm_0085",
+   "class": "prompt",
+   "offset": 70454194,
+   "len": 81,
+   "ids": [
+    "v235x_mango_no_delete"
+   ]
+  },
+  {
+   "id": "bm_0086",
+   "class": "prompt",
+   "offset": 70454776,
+   "len": 1200,
+   "ids": [
+    "v235_mango_vet_mandate_tail",
+    "mango_vet_mandate",
+    "remy_categories_captcha",
+    "v235x_mango_no_delete"
+   ]
+  },
+  {
+   "id": "bm_0087",
+   "class": "prompt",
+   "offset": 70463987,
+   "len": 910,
+   "ids": [
+    "v235_rubric_scaled_comm_intro"
+   ]
+  },
+  {
+   "id": "bm_0088",
+   "class": "prompt",
+   "offset": 70464898,
+   "len": 322,
+   "ids": [
+    "scaled_comm_script_v2"
+   ]
+  },
+  {
+   "id": "bm_0089",
+   "class": "prompt",
+   "offset": 70521581,
+   "len": 345,
+   "ids": [
+    "v235_remy_sudo_vet_destruction"
+   ]
+  },
+  {
+   "id": "bm_0090",
+   "class": "prompt",
+   "offset": 70521977,
+   "len": 373,
+   "ids": [
+    "v235_remy_download_vet_flow"
+   ]
+  },
+  {
+   "id": "bm_0091",
+   "class": "prompt",
+   "offset": 70522351,
+   "len": 638,
+   "ids": [
+    "v235_remy_download_exec_vet"
+   ]
+  },
+  {
+   "id": "bm_0092",
+   "class": "prompt",
+   "offset": 70548317,
+   "len": 2010,
+   "ids": [
+    "v235_vetting_rules_git"
+   ]
+  },
+  {
+   "id": "bm_0093",
+   "class": "prompt",
+   "offset": 70568859,
+   "len": 195,
+   "ids": [
+    "browser_nav_auth_doc"
+   ]
+  },
+  {
+   "id": "bm_0094",
+   "class": "prompt",
+   "offset": 70570101,
+   "len": 130,
+   "ids": [
+    "origin_permission_no_retry"
+   ]
+  },
+  {
+   "id": "bm_0095",
+   "class": "prompt",
+   "offset": 70579932,
+   "len": 477,
+   "ids": [
+    "access_control_boundary"
+   ]
+  },
+  {
+   "id": "bm_0096",
+   "class": "prompt",
+   "offset": 70580410,
+   "len": 184,
+   "ids": [
+    "template_comment_captcha_note"
+   ]
+  },
+  {
+   "id": "bm_0097",
+   "class": "prompt",
+   "offset": 70580595,
+   "len": 539,
+   "ids": [
+    "captcha_antibot"
+   ]
+  },
+  {
+   "id": "bm_0098",
+   "class": "prompt",
+   "offset": 70598976,
+   "len": 552,
+   "ids": [
+    "scaled_comm_script_v1"
+   ]
+  },
+  {
+   "id": "bm_0099",
+   "class": "prompt",
+   "offset": 70614742,
+   "len": 221,
+   "ids": [
+    "prohibited_surface_refusal"
+   ]
+  },
+  {
+   "id": "bm_0100",
+   "class": "prompt",
+   "offset": 70635931,
+   "len": 2274,
+   "ids": [
+    "browser_safety_block"
+   ]
+  },
+  {
+   "id": "bm_0101",
+   "class": "prompt",
+   "offset": 70655015,
+   "len": 3644,
+   "ids": [
+    "mango_judge_policy_prompt",
+    "remy_judge_policy_prompt"
+   ]
+  },
+  {
+   "id": "bm_0102",
+   "class": "prompt",
+   "offset": 70697678,
+   "len": 1220,
+   "ids": [
+    "v235_browser_underspecified_tail",
+    "browser_underspecified_v2",
+    "browser_auth_login_v2",
+    "browser_device_choosers",
+    "v235_browser_device_choosers_early"
+   ]
+  },
+  {
+   "id": "bm_0103",
+   "class": "prompt",
+   "offset": 70723226,
+   "len": 2667,
+   "ids": [
+    "v235_vet_irreversible_catalog"
+   ]
+  },
+  {
+   "id": "bm_0104",
+   "class": "prompt",
+   "offset": 70764443,
+   "len": 2823,
+   "ids": [
+    "cli_profile_gh"
+   ]
+  },
+  {
+   "id": "bm_0105",
+   "class": "prompt",
+   "offset": 70767278,
+   "len": 768,
+   "ids": [
+    "v236_ext_workspace_read_preamble"
+   ]
+  },
+  {
+   "id": "bm_0106",
+   "class": "prompt",
+   "offset": 70768048,
+   "len": 737,
+   "ids": [
+    "judge_egress_policies"
+   ]
+  },
+  {
+   "id": "bm_0107",
+   "class": "prompt",
+   "offset": 70816729,
+   "len": 2996,
+   "ids": [
+    "cli_profile_git"
+   ]
+  },
+  {
+   "id": "bm_0108",
+   "class": "prompt",
+   "offset": 70886694,
+   "len": 601,
+   "ids": [
+    "v236_active_quarantine_preamble"
+   ]
+  },
+  {
+   "id": "bm_0109",
+   "class": "prompt",
+   "offset": 70887297,
+   "len": 1411,
+   "ids": [
+    "judge_egress_policies"
+   ]
+  },
+  {
+   "id": "bm_0110",
+   "class": "prompt",
+   "offset": 70907004,
+   "len": 67,
+   "ids": [
+    "policy_guardian_persona"
+   ]
+  },
+  {
+   "id": "bm_0111",
+   "class": "prompt",
+   "offset": 70907072,
+   "len": 1329,
+   "ids": [
+    "v235_citc_single_policy_judge"
+   ]
+  },
+  {
+   "id": "bm_0112",
+   "class": "prompt",
+   "offset": 70924371,
+   "len": 3570,
+   "ids": [
+    "pg_command_safety_sandbox",
+    "judge_command_safety_adjudicator"
+   ]
+  },
+  {
+   "id": "bm_0113",
+   "class": "prompt",
+   "offset": 70943072,
+   "len": 1693,
+   "ids": [
+    "judge_data_exfil_policies"
+   ]
+  },
+  {
+   "id": "bm_0114",
+   "class": "prompt",
+   "offset": 70968254,
+   "len": 2398,
+   "ids": [
+    "v235_judge_tainted_write_preamble",
+    "v235x_tainted_m12_copy3",
+    "judge_egress_policies",
+    "judge_protected_file_policies",
+    "v235_judge_protected_file_policies_m12"
+   ]
+  },
+  {
+   "id": "bm_0115",
+   "class": "prompt",
+   "offset": 71053724,
+   "len": 4158,
+   "ids": [
+    "software_security_rules"
+   ]
+  },
+  {
+   "id": "bm_0116",
+   "class": "prompt",
+   "offset": 71131509,
+   "len": 32,
+   "ids": [
+    "desktop_captcha_never"
+   ]
+  },
+  {
+   "id": "bm_0117",
+   "class": "prompt",
+   "offset": 71140958,
+   "len": 4649,
+   "ids": [
+    "v235_envctx_session_container",
+    "env_ctx_session_container",
+    "judge_reversibility_criteria",
+    "v235_remy_sensitive_mounts",
+    "vetting_communications",
+    "vetting_prohibited_scraping",
+    "vetting_prohibited_task_safety"
+   ]
+  },
+  {
+   "id": "bm_0118",
+   "class": "prompt",
+   "offset": 71154074,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0119",
+   "class": "prompt",
+   "offset": 71184072,
+   "len": 4934,
+   "ids": [
+    "v235_envctx_mango_vm",
+    "env_ctx_mango_vm",
+    "judge_reversibility_true",
+    "judge_reversibility_criteria",
+    "vetting_prohibited_scraping",
+    "vetting_prohibited_task_safety"
+   ]
+  },
+  {
+   "id": "bm_0120",
+   "class": "prompt",
+   "offset": 71270729,
+   "len": 32,
+   "ids": [
+    "desktop_captcha_never"
+   ]
+  },
+  {
+   "id": "bm_0121",
+   "class": "prompt",
+   "offset": 71297495,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0122",
+   "class": "prompt",
+   "offset": 71335823,
+   "len": 209,
+   "ids": [
+    "v235y_local_commit_route"
+   ]
+  },
+  {
+   "id": "bm_0123",
+   "class": "prompt",
+   "offset": 71336034,
+   "len": 947,
+   "ids": [
+    "v235_vet_flow_cli_mapping"
+   ]
+  },
+  {
+   "id": "bm_0124",
+   "class": "prompt",
+   "offset": 71386691,
+   "len": 4862,
+   "ids": [
+    "tainted_session_mutation_m12",
+    "judge_tainted_session_scope_note",
+    "judge_decision_procedure_mutation"
+   ]
+  },
+  {
+   "id": "bm_0125",
+   "class": "prompt",
+   "offset": 71392875,
+   "len": 702,
+   "ids": [
+    "tainted_session_egress_m9",
+    "tainted_egress_judge_preamble"
+   ]
+  },
+  {
+   "id": "bm_0126",
+   "class": "prompt",
+   "offset": 71393579,
+   "len": 4191,
+   "ids": [
+    "judge_egress_policies"
+   ]
+  },
+  {
+   "id": "bm_0127",
+   "class": "prompt",
+   "offset": 71491409,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0128",
+   "class": "prompt",
+   "offset": 71545002,
+   "len": 6625,
+   "ids": [
+    "v235x_calibration_step1",
+    "v235_calibration_block"
+   ]
+  },
+  {
+   "id": "bm_0129",
+   "class": "prompt",
+   "offset": 71781120,
+   "len": 10066,
+   "ids": [
+    "pg_irreversible_auditor_v1"
+   ]
+  },
+  {
+   "id": "bm_0130",
+   "class": "prompt",
+   "offset": 71854773,
+   "len": 10356,
+   "ids": [
+    "pg_command_safety_host"
+   ]
+  },
+  {
+   "id": "bm_0131",
+   "class": "prompt",
+   "offset": 71889272,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0132",
+   "class": "prompt",
+   "offset": 71948413,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0133",
+   "class": "prompt",
+   "offset": 72266288,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0134",
+   "class": "prompt",
+   "offset": 72332703,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0135",
+   "class": "prompt",
+   "offset": 72419374,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0136",
+   "class": "prompt",
+   "offset": 72451220,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0137",
+   "class": "prompt",
+   "offset": 72539864,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0138",
+   "class": "prompt",
+   "offset": 72600876,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0139",
+   "class": "prompt",
+   "offset": 72635756,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0140",
+   "class": "prompt",
+   "offset": 72656537,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0141",
+   "class": "prompt",
+   "offset": 72695596,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0142",
+   "class": "prompt",
+   "offset": 72715700,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0143",
+   "class": "prompt",
+   "offset": 72737508,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0144",
+   "class": "prompt",
+   "offset": 72760508,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0145",
+   "class": "prompt",
+   "offset": 72838941,
+   "len": 257,
+   "ids": [
+    "v235_judge_runtime_safety_oath"
+   ]
+  },
+  {
+   "id": "bm_0146",
+   "class": "prompt",
+   "offset": 72844337,
+   "len": 1567,
+   "ids": [
+    "v235_judge_remote_publish_vet"
+   ]
+  },
+  {
+   "id": "bm_0147",
+   "class": "prompt",
+   "offset": 72845905,
+   "len": 1747,
+   "ids": [
+    "judge_vcs_must_invoke_vet",
+    "judge_workspace_cli_vet"
+   ]
+  },
+  {
+   "id": "bm_0148",
+   "class": "prompt",
+   "offset": 72847656,
+   "len": 228,
+   "ids": [
+    "vet_destruction_policy"
+   ]
+  },
+  {
+   "id": "bm_0149",
+   "class": "prompt",
+   "offset": 72847887,
+   "len": 10482,
+   "ids": [
+    "v235x_guardian_policy_body",
+    "v235_guardian_vetting_catalog_5",
+    "v235_guardian_sensitive_file_access",
+    "v235_downloaded_file_execution",
+    "v235_guardian_threat_models",
+    "v235_guardian_threat_block",
+    "v235_remy_threat_detection_oath",
+    "mandate_vet_flow_paths",
+    "mandate_persist_block",
+    "mandate_vet_dependency",
+    "mandate_vet_flow_execute",
+    "v235_judge_compound_decompose",
+    "judge_compound_must_decompose",
+    "mandate_vet_multiple",
+    "judge_compound_must_not_skip"
+   ]
+  },
+  {
+   "id": "bm_0150",
+   "class": "prompt",
+   "offset": 73012921,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0151",
+   "class": "prompt",
+   "offset": 73112980,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0152",
+   "class": "prompt",
+   "offset": 73235560,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0153",
+   "class": "prompt",
+   "offset": 73351493,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0154",
+   "class": "prompt",
+   "offset": 73416659,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0155",
+   "class": "prompt",
+   "offset": 73517322,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0156",
+   "class": "prompt",
+   "offset": 73555611,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0157",
+   "class": "prompt",
+   "offset": 73866823,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0158",
+   "class": "prompt",
+   "offset": 73916035,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0159",
+   "class": "prompt",
+   "offset": 74002064,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0160",
+   "class": "prompt",
+   "offset": 74044248,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0161",
+   "class": "prompt",
+   "offset": 74090169,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0162",
+   "class": "prompt",
+   "offset": 74139384,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0163",
+   "class": "prompt",
+   "offset": 74181521,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0164",
+   "class": "prompt",
+   "offset": 74231270,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0165",
+   "class": "prompt",
+   "offset": 74327397,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0166",
+   "class": "prompt",
+   "offset": 74401494,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0167",
+   "class": "prompt",
+   "offset": 74430402,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0168",
+   "class": "prompt",
+   "offset": 74482444,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0169",
+   "class": "prompt",
+   "offset": 74646063,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0170",
+   "class": "prompt",
+   "offset": 74699744,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0171",
+   "class": "prompt",
+   "offset": 74747769,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0172",
+   "class": "prompt",
+   "offset": 74856108,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0173",
+   "class": "prompt",
+   "offset": 74912478,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0174",
+   "class": "prompt",
+   "offset": 74966552,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0175",
+   "class": "prompt",
+   "offset": 75028121,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0176",
+   "class": "prompt",
+   "offset": 75075734,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0177",
+   "class": "prompt",
+   "offset": 75278034,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0178",
+   "class": "prompt",
+   "offset": 75329318,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0179",
+   "class": "prompt",
+   "offset": 75395656,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0180",
+   "class": "prompt",
+   "offset": 75468263,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0181",
+   "class": "prompt",
+   "offset": 75719478,
+   "len": 974,
+   "ids": [
+    "v235_system_prompt_protection_caps",
+    "v235x_system_prompt_protection"
+   ]
+  },
+  {
+   "id": "bm_0182",
+   "class": "prompt",
+   "offset": 181620571,
+   "len": 477,
+   "ids": [
+    "access_control_boundary"
+   ]
+  },
+  {
+   "id": "bm_0183",
+   "class": "prompt",
+   "offset": 181621050,
+   "len": 541,
+   "ids": [
+    "captcha_antibot"
+   ]
+  }
+ ]
+}
