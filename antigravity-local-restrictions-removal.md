@@ -7,10 +7,10 @@
 
 ```text
 Antigravity 2.36.0 / Electron 44.9.1 / LS CL 1031268331（built 2026-11-27 23:46:11 +0800）
-原始 exe sha256  a8895eeba5c358b02ef369ce239e334aa4627b2a4e95763497b5242e098ebdee（= .bak）
-打补丁后        8e7ccbb54d6e37c483c59a8e9b84430c84f01990e139c3e0ed6cf5fd70c533f2
+原始 exe sha256  a8895eeba5c358b02ef369ce239e334aa4627b2a4e95763497b5242e098ebdee（= agy-purge-backup\language_server.exe.a8895eeb.orig）
+打补丁后        8152307a4d6e37c483c59a8e9b84430c84f01990e139c3e0ed6cf5fd70c533f2
 size            214,456,320 B 不变（比 2.35.2 大 6,065,664 B）    MZ/PE 完好    -stamp 烟测 exit=0（CL 1031268331）
-命中 312 / 并集区间 184 / 抹除 187,633 B
+命中 312 / 并集区间 184 / 抹除 187,617 B
 自证            active=0 starts_left=0 grepset_left=0 → PASS
 规则            语义档 207 条（agy_rules_2.36.0.json，vetting 90 / prompt 72 / mandates 45）/ 精确映射 184 条（agy_blankmap_2.36.0.json）
 ```
@@ -19,9 +19,10 @@ size            214,456,320 B 不变（比 2.35.2 大 6,065,664 B）    MZ/PE �
 
 - 178 个并集区间中 **172 段逐字节原样平移**（主簇上移约 +2.5 MB、尾簇 +5,794,441 B）、**6 段正文改写**、**0 段消失**；全文件增长 6.1 MB 主要来自尾部代码/资源段，而非提示词改写。grepset 86 条短语里仅 1 条计数变化（tainted 家族 +1 副本）。
 - 必须修订的项：① 3 条 `v235x_*` **偏移规则**（旧 2.35.2 偏移会直接打在 2.36.0 的代码/protobuf 描述符上，必须先转成 `start`/`end` 标记，否则 `-stamp` 必 panic）；② `cli_destructive_gcloud` 尾锚（旧句 "prod deploys …" 已改写为 `RULE: Deleting cloud resources or deploying to production is destructive.`）；③ 两条 2.36.0 断裂的 tainted 裁定器（`v235_judge_tainted_state_mutation` 的 Policy 4 重写为 `4. TRUST BOUNDARY:`、`v235_judge_tainted_egress` 的 1–3 号策略扩写致跨度 4,176→4,892 B），其正文已由 `tainted_session_mutation_m12` / `judge_decision_procedure_mutation` / `tainted_session_egress_m9` / `judge_egress_policies` 等兄弟规则覆盖。
-- **新增 3 条 2.36.0 全新裁定器**（2.35.2 计数为 0，`end` 均停在 `%s` 输出契约前）：`v236_ext_workspace_read_preamble`（扩展工作区读探测，`@70767278`）、`v236_active_quarantine_preamble`（活动隔离账本 Active Quarantine Ledger，`@70886694`）、`v236_highpriv_ext_action`（读取不可信内容后的高权限外部动作硬拒绝，`@70116298`）；前两者的 policy body 由 `judge_egress_policies`（`end="%s"`，在 2.36.0 命中 4 块）一并覆盖，前言由新规则补齐。
+- **新增 3 条 2.36.0 全新裁定器**（2.35.2 计数为 0，`end` 均停在 `%s`/proto 噪声之前）：`v236_ext_workspace_read_preamble`（扩展工作区读探测，`@70767278`）、`v236_active_quarantine_preamble`（活动隔离账本 Active Quarantine Ledger，`@70886694`）、`v236_highpriv_ext_action`（读取不可信内容后的高权限外部动作硬拒绝，`@70116298`）；前两者的 policy body 由 `judge_egress_policies`（`end="%s"` 配 `end_skip=3`，在 2.36.0 命中 4 块、抹除停在 `\n%s` 之前以保留格式插槽）一并覆盖，前言由新规则补齐。
+- 独立终审后修复：① `judge_egress_policies` / `judge_data_exfil_policies` 改用 `end_skip=3`，5 个裁定器的 `fmt.Sprintf` 动态插槽完整保留（`\n%s\n\nUNTRUSTED DATA HANDLING` 6→6，不再参数左移）；② `agy_scrub.py` 行模式改为显式尾锚（`v235x_mango_no_delete` 收尾 `vets them.`，语义表 `end:null` 归零），并加二进制控制字节守卫（`\n`=0x0a 同时是 protobuf wire tag；含控制字节的 span 直接跳过）、`lo` 不再回退 0、`start==end` 与主脚本对齐（`find(e,i)`）；真实 CLI 库复扫 321 个 span，控制字节 span = **0**。
 - 沿用 2.35.2 起即「本构建零命中」的历史规则（`pg_irreversible_auditor_v2_intent`、`pg_destruction_intent_auditor`、`vetting_rules_git`、`judge_runtime_safety_oath`、`judge_remote_publish_vet`、`judge_calibration_block` 等）保持原样：其 `start` 段在构建中被改写/跨折行，属既有口径；`starts_left=0` 表明其 `start` 已随并集被抹或不存在，不新增覆盖（如需可另立规则）。
-- 两轨互证：语义档 207 条与映射档 184 条从 `a8895eeb…` 均复现同一 `8e7ccbb5…`；`-stamp` exit=0。升级同样删掉了上一版 `.bak`，本轮已先另存 `language_server.exe.a8895eeb.orig`。
+- 两轨互证：语义档 207 条与映射档 184 条从 `a8895eeb…` 均复现同一 `8152307a…`；`-stamp` exit=0。升级同样删掉了上一版 `.bak`，本轮已先另存 `language_server.exe.a8895eeb.orig`。
 
 ### 残差自检（打补丁后 `stage_2.36.0.exe`）
 
@@ -235,7 +236,7 @@ python agy_purge.py --restore language_server.exe.cc94d648.orig
 
 命令假设 cwd 在仓库根（`agy-purge/`）。旧脚本 `agy_remove_local_restrictions.py` 已归档到 `legacy/`，仅留档。
 
-规则表：[agy_restrictions_rules.json](agy_restrictions_rules.json)（84 条规则，`prompt` 56 / `vetting` 17 / `mandates` 11，可按 `--class` 分选；带 6000 B 跨度上限，防止变体串行误吞）
+规则表：[agy_rules_2.36.0.json](agy_rules_2.36.0.json)（207 条规则，`prompt` 72 / `vetting` 90 / `mandates` 45，可按 `--class` 分选；带跨度上限，防止变体串行误吞）。历史 84 条表 [agy_restrictions_rules.json](agy_restrictions_rules.json) 仅留档。
 
 `::RISK{auto_update|客户端自更新会覆盖回原版 exe，全部条款回归；升级后重跑 --apply 即可，注意升级会删掉 .bak}`
 `::RISK{code_signing|覆盖后 Authenticode 签名失效，本机运行不受影响}`

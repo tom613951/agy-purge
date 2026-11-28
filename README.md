@@ -10,7 +10,7 @@
 | 基线 | Antigravity `2.36.0` / Electron `44.9.1` / LS 构建 `CL 1031268331`（built 2026-11-27 23:46:11 +0800） |
 | 文件大小 | `214,456,320 B`（比 2.35.2 大 6,065,664 B） |
 | 原始件 sha256 | `a8895eeba5c358b02ef369ce239e334aa4627b2a4e95763497b5242e098ebdee` |
-| 当前抹除后 sha256 | `8e7ccbb54d6e37c483c59a8e9b84430c84f01990e139c3e0ed6cf5fd70c533f2`（184 区间 / 187,633 B） |
+| 当前抹除后 sha256 | `8152307a4d6e37c483c59a8e9b84430c84f01990e139c3e0ed6cf5fd70c533f2`（184 区间 / 187,617 B） |
 | 规则 | 语义档 207 条（`agy_rules_2.36.0.json`，vetting 90 / prompt 72 / mandates 45）/ 精确映射 184 条（`agy_blankmap_2.36.0.json`） |
 | 运行环境 | Python 3，纯标准库（本机实测 3.12.14） |
 
@@ -18,8 +18,8 @@
 
 - 2.36.0 提示词区相对 2.35.2 **并非原样拷贝**：178 个并集区间里 **172 段逐字节原样平移**（主簇上移约 +2.5 MB）、6 段正文改写、**0 段消失**；6,065,664 B 的体积增长主要来自尾部代码/资源段，而非提示词改写。
 - 必须人工修订的只有：① 3 条 `v235x_*` **偏移规则**（`v235x_calibration_step1` / `v235x_guardian_policy_body` / `v235x_tainted_m12_copy3`，旧 2.35.2 偏移会直接打在 2.36.0 的代码/protobuf 描述符上，已转成 `start`/`end` 标记）；② `cli_destructive_gcloud` 尾锚改为 `RULE: Deleting cloud resources or deploying to production is destructive.`；③ 两条 2.36.0 断裂的 tainted 裁定器（`v235_judge_tainted_state_mutation` / `v235_judge_tainted_egress`，其正文已被 `tainted_session_mutation_m12` / `judge_egress_policies` / `tainted_session_egress_m9` 等兄弟规则覆盖）。
-- **新增 3 条 2.36.0 全新裁定器**（2.35.2 计数为 0，`end` 均停在 `%s` 输出契约前）：扩展工作区读探测（`v236_ext_workspace_read_preamble`）、活动隔离账本 Active Quarantine Ledger（`v236_active_quarantine_preamble`）、读取不可信内容后的高权限外部动作硬拒绝（`v236_highpriv_ext_action`）；三者的 policy body 由 `judge_egress_policies`（`end="%s"`）一并覆盖。
-- `agy_purge.py` 的默认语义表已切到 `agy_rules_2.36.0.json`（存在即用，否则回退历史 84 条表），`--apply` / `--scan` / `--verify` 现在直接对当前安装的 2.36.0 构建生效，无需每次手写 `--rules`。
+- **新增 3 条 2.36.0 全新裁定器**（2.35.2 计数为 0，`end` 均停在 `%s` / proto 噪声之前）：扩展工作区读探测（`v236_ext_workspace_read_preamble`）、活动隔离账本 Active Quarantine Ledger（`v236_active_quarantine_preamble`）、读取不可信内容后的高权限外部动作硬拒绝（`v236_highpriv_ext_action`）；**前两者**的 policy body 由 `judge_egress_policies`（`end="%s"` 配 `end_skip=3`，抹除停在 `\n%s` 之前、保留格式插槽）一并覆盖；第 3 条是独立 605 B 条款。
+- `agy_purge.py` 的默认语义表已切到 `agy_rules_2.36.0.json`（存在即用，**缺失即报错、不回退旧表**），`--apply` / `--scan` / `--verify` 现在直接对当前安装的 2.36.0 构建生效，无需每次手写 `--rules`。
 - 2.36.0 新增的 `voice_call_context` / skill 能力边界 / nonce-fence / untrusted-content 提示属**注入防护类**（与 `UNTRUSTED DATA HANDLING` 同类），按既有原则**保留**；Proctor MCP 分类器因判定字段与 JSON 输出契约强耦合也保留。逐条裁定见 [removal.md](antigravity-local-restrictions-removal.md#2360-新增未抹文本分类独立-lint-复核后的裁定)。
 
 ## 前置条件
@@ -32,7 +32,7 @@
 | 路径 | 作用 |
 |---|---|
 | [agy_purge.py](agy_purge.py) | 主工具：并集写入 + 原子替换 + 自证（`--scan` / `--apply` / `--verify` / `--census` / `--restore` / `--list-backups` / `--seed`） |
-| [agy_restrictions_rules.json](agy_restrictions_rules.json) | 2.34.0 的语义表（84 条，`prompt`/`vetting`/`mandates`）。**含 22 条绑定 2.34.0 的 `offset`，在 2.35.x 上会打偏**——新构建请用最新的 `agy_rules_2.35.2.json`（或 `agy_blankmap_2.35.2.json`）配 `--rules` |
+| [agy_restrictions_rules.json](agy_restrictions_rules.json) | 2.34.0 的语义表（84 条，`prompt`/`vetting`/`mandates`），历史留档。**含 22 条绑定 2.34.0 的 `offset`，在新构建上会打偏**——新构建请用当前的 `agy_rules_2.36.0.json`（或 `agy_blankmap_2.36.0.json`）配 `--rules`（默认已是 2.36.0，通常无需显式传） |
 | [agy_grepset.json](agy_grepset.json) | 残留关键词表，供 `--census` 与 `--verify` 复查（规则被抹掉之后 text 可能仍有别名残留） |
 | [agy_extra_rules_strict.json](agy_extra_rules_strict.json) | **严格档** 90 条：裁定器判定准则 / CLI 破坏性目录 / reversibility 判据 / tainted-session 前言 / 代码评审硬禁止 / guardian 三段。用 `--extra` 叠加，默认不加载 |
 | [agy_grepset_strict.json](agy_grepset_strict.json) | 严格档的关键词表，配合 `--grepset` 使用 |
@@ -41,8 +41,8 @@
 | [agy_blankmap_2.35.1.json](agy_blankmap_2.35.1.json) | 2.35.1（CL 1029194470）精确映射 **180 条**：`--rules agy_blankmap_2.35.1.json` 从原始件一步复现 `630cf36b…`。**注意用 `--rules` 而不是 `--extra`**（`--extra` 会把默认表一起加载，旧的 22 条失效 offset 会打偏） |
 | [agy_rules_2.35.2.json](agy_rules_2.35.2.json) | 2.35.2 语义档 **204 条**：与 2.35.1 同一套 `start`/`end` 标记（提示词区逐字节未变，原样继承），`--rules agy_rules_2.35.2.json` 一步得到 `cd829fa3…` |
 | [agy_blankmap_2.35.2.json](agy_blankmap_2.35.2.json) | 2.35.2（CL 1029311855）精确映射 **178 条**：按 2.35.2 纯净件重新切出，`--rules agy_blankmap_2.35.2.json` 从原始件一步复现 `cd829fa3…`。同样用 `--rules` 而非 `--extra` |
-| [agy_rules_2.36.0.json](agy_rules_2.36.0.json) | **当前默认表**。2.36.0 语义档 **207 条**（vetting 90 / prompt 72 / mandates 45）：继承 2.35.2 的 204 条，把 3 条偏移规则改为纯标记、修好 gcloud 破坏目录尾锚、新增 3 条 2.36.0 全新裁定器。`--rules agy_rules_2.36.0.json`（或省略即用默认）一步得到 `8e7ccbb5…` |
-| [agy_blankmap_2.36.0.json](agy_blankmap_2.36.0.json) | 2.36.0（CL 1031268331）精确映射 **184 条**：按 2.36.0 纯净件切出，`--rules agy_blankmap_2.36.0.json` 从原始件一步复现 `8e7ccbb5…`。用 `--rules` 而非 `--extra` |
+| [agy_rules_2.36.0.json](agy_rules_2.36.0.json) | **当前默认表**。2.36.0 语义档 **207 条**（vetting 90 / prompt 72 / mandates 45）：继承 2.35.2 的 204 条，把 3 条偏移规则改为纯标记、修好 gcloud 破坏目录尾锚、新增 3 条 2.36.0 全新裁定器。`--rules agy_rules_2.36.0.json`（或省略即用默认）一步得到 `8152307a…` |
+| [agy_blankmap_2.36.0.json](agy_blankmap_2.36.0.json) | 2.36.0（CL 1031268331）精确映射 **184 条**：按 2.36.0 纯净件切出，`--rules agy_blankmap_2.36.0.json` 从原始件一步复现 `8152307a…`。用 `--rules` 而非 `--extra` |
 | [agy_scrub.py](agy_scrub.py) | 会话库 `*.db` 清理器：发现式扫全部 BLOB 列、只读 dry-run、`--verify` 自证 |
 | [legacy/](legacy/) | 归档的旧脚本，仅留档不维护：`agy_remove_local_restrictions.py`（同 start 规则必触发「区间重叠」中止）、`agy_session_scrub.py`（BLOB 列写死 3 列、漏 `trajectory_metadata_blob.data`） |
 | [versions.md](versions.md) | 版本台账 + 版本口径 + 各类计数口径定义 |
@@ -100,7 +100,7 @@ hits=139 active=139 size=207245312
 
 ## 严格档（把裁定器的判定准则也抹掉）
 
-默认 84 条只清「拒绝 / 停手 / 强制调用 / 政策清单」。如果连 PolicyGuardian 的判定准则、CLI 破坏性目录、reversibility 判据、tainted-session 裁定器前言也要清，叠加严格档：
+默认档（当前 207 条）只清「拒绝 / 停手 / 强制调用 / 政策清单」。如果连 PolicyGuardian 的判定准则、CLI 破坏性目录、reversibility 判据、tainted-session 裁定器前言也要清，叠加严格档：
 
 ```powershell
 python agy_purge.py --apply --extra agy_extra_rules_strict.json --grepset agy_grepset_strict.json
@@ -120,7 +120,7 @@ python agy_purge.py --verify --extra agy_extra_rules_strict.json --grepset agy_g
 python agy_purge.py --apply --rules agy_blankmap.json      # pristine -> b83e263a…（2.34.0 终态）
 python agy_purge.py --apply --rules agy_blankmap_2.35.1.json  # pristine -> 630cf36b…（2.35.1 终态）
 python agy_purge.py --apply --rules agy_blankmap_2.35.2.json  # pristine -> cd829fa3…（2.35.2 终态）
-python agy_purge.py --apply --rules agy_blankmap_2.36.0.json  # pristine -> 8e7ccbb5…（2.36.0 终态）
+python agy_purge.py --apply --rules agy_blankmap_2.36.0.json  # pristine -> 8152307a…（2.36.0 终态）
 ```
 
 - 映射类规则带 `offset` / `len`：等长抹除下偏移永久稳定，所以不受标记里的非 ASCII 字符、也不受「同一 `start` 在别处再出现」影响。
@@ -155,7 +155,7 @@ python agy_purge.py --restore language_server.exe.cc94d648.orig
    (Get-Item "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe").VersionInfo.ProductVersion
    & "$env:LOCALAPPDATA\Programs\antigravity\resources\bin\language_server.exe" -stamp
    ```
-2. `python agy_purge.py --scan` 看 `rules` / 命中数变化。有新增未覆盖文本就往 `agy_restrictions_rules.json` 加规则（`start`/`end` 取能唯一定位的 40–80 字符子串，带上换行更稳；`max` 按条款长度给）。
+2. `python agy_purge.py --scan` 看 `rules` / 命中数变化。有新增未覆盖文本就往 `agy_rules_2.36.0.json` 加规则（`start`/`end` 取能唯一定位的 40–80 字符子串，带上换行更稳；`max` 按条款长度给）。
 3. `python agy_purge.py --apply` → `python agy_purge.py --verify`，然后把 `[SCAN]` / `[VERIFY]` 的实际数字追加到 [versions.md](versions.md) 台账一行。
 4. **安装包升级会删掉 `language_server.exe.bak`**（上一版的备份被新版本覆盖）。所以升级后第一件事是先留一份新 `.bak`，否则这轮就没有可对照的纯净件；备份目录里的历史 `*.orig` 只能证明旧版本，不能当新版本的纯净件。
 

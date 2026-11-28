@@ -71,7 +71,7 @@ import time
 # ---------------------------------------------------------------- 常量与默认值
 
 HERE = pathlib.Path(__file__).resolve().parent          # 仓库根（agy-purge/）
-DEFAULT_RULES = (HERE / "agy_rules_2.36.0.json") if (HERE / "agy_rules_2.36.0.json").is_file() else (HERE / "agy_restrictions_rules.json")
+DEFAULT_RULES = HERE / "agy_rules_2.36.0.json"
 DEFAULT_EXTRA = None                                     # 补充规则已并入主表，默认不再叠加
 
 
@@ -173,7 +173,7 @@ def load_rules(main_path: pathlib.Path, extra_path: pathlib.Path | None,
         notes.append("[SKIP] 补充规则 %s 不存在（队友可能尚未生成），本次仅用主规则表" % extra_path)
 
     rules: list[dict] = []
-    seen: set[tuple[bytes, bytes]] = set()
+    seen: set[tuple[bytes, bytes | None]] = set()
     for path, tag in srcs:
         data = json.loads(path.read_text(encoding="utf-8"))
         raw = data.get("rules", data if isinstance(data, list) else [])
@@ -189,7 +189,8 @@ def load_rules(main_path: pathlib.Path, extra_path: pathlib.Path | None,
                 continue
             seen.add((s, e))
             rules.append({"id": r.get("id") or "unnamed", "cls": cls, "start": s, "end": e,
-                          "max": int(r.get("max") or MAX_SPAN_DEFAULT), "src": tag})
+                          "max": int(r.get("max") or MAX_SPAN_DEFAULT), "src": tag,
+                          "end_skip": int(r.get("end_skip") or 0), "bin_ok": bool(r.get("bin_ok"))})
         notes.append("[RULES] %s: %d 条有效规则 (%s)" % (path.name, len(rules), tag))
     counts = {c: sum(1 for r in rules if r["cls"] == c) for c in RULE_CLASSES}
     notes.append("[RULES] 合计 %d 条 / %s" % (len(rules), counts))
@@ -246,22 +247,37 @@ def find_regions(buf: bytes, rules: list[dict]) -> list[dict]:
             if e is None:
                 # 行模式（end 缺省）：抹到该行行尾（含换行），与 agy_purge.py 同语义
                 lo = buf.rfind(b"\n", max(0, i - 4000), i)
-                lo = 0 if lo < 0 else lo + 1
+                lo = lo + 1 if lo >= 0 else i   # 窗口内无换行时从标记处起，禁止回退 0（否则吞 BLOB 头部）
                 nl = buf.find(b"\n", i)
                 end = len(buf) if nl < 0 else nl + 1
+                seg = buf[lo:end]
+                # 二进制守卫：会话库 BLOB 是 protobuf，`\n`(0x0a) 是 wire tag；含控制字节即跳过，避免损坏库
+                if r.get("bin_ok") is not True and any(
+                        (c < 0x20 and c not in (9, 10, 13)) or c == 0x7f for c in seg):
+                    pos = i + len(s)
+                    continue
                 if end - lo > mx:
                     pos = i + len(s)
                     continue
                 spans.append((lo, end, r))
                 pos = end
                 continue
-            j = buf.find(e, i + len(s) - 1) if len(s) > 0 else i
+            j = buf.find(e, i) if len(s) > 0 else i
             if j < 0:
                 pos = i + len(s)
                 continue
-            end = j + len(e)
+            end = j + len(e) - int(r.get("end_skip") or 0)
+            if end <= i:
+                pos = i + len(s)
+                continue
             if end - i > mx:
                 pos = i + len(s)
+                continue
+            seg = buf[i:end]
+            # 语义规则也可能在二进制 BLOB 上跨 protobuf 字段边界；含控制字节即跳过（宁留残留，不损坏库）
+            if r.get("bin_ok") is not True and any(
+                    (c < 0x20 and c not in (9, 10, 13)) or c == 0x7f for c in seg):
+                pos = end
                 continue
             spans.append((i, end, r))
             pos = end

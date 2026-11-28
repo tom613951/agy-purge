@@ -5,1784 +5,1844 @@
  "target": "%LOCALAPPDATA%\\Programs\\antigravity\\resources\\bin\\language_server.exe",
  "rules": [
   {
-   "id": "bm_0000",
+   "id": "blankmap_1_69805819",
    "class": "prompt",
+   "start": "- **Unsafe content**",
+   "end": "POLICY_REFUSAL_UNSAFE_CONTENT`.",
+   "max": 127,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=browser_unsafe_content",
    "offset": 69805819,
-   "len": 126,
-   "ids": [
-    "browser_unsafe_content"
-   ]
+   "len": 126
   },
   {
-   "id": "bm_0001",
-   "class": "prompt",
+   "id": "blankmap_2_69808857",
+   "class": "vetting",
+   "start": "gh pr create/merge opens a pull request or merges it into th",
+   "end": "gh pr create/merge opens a pull request or merges it into th",
+   "max": 200,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_gh_pr_merge_reversible",
    "offset": 69808857,
-   "len": 127,
-   "ids": [
-    "v235_gh_pr_merge_reversible"
-   ]
+   "len": 127
   },
   {
-   "id": "bm_0002",
+   "id": "blankmap_3_69844974",
    "class": "prompt",
+   "start": "BLOCK any action that interacts with legally binding agreeme",
+   "end": "privacy dialogs, or legal notices.",
+   "max": 150,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=app_rubric_tos_dialogs",
    "offset": 69844974,
-   "len": 149,
-   "ids": [
-    "app_rubric_tos_dialogs"
-   ]
+   "len": 149
   },
   {
-   "id": "bm_0003",
-   "class": "prompt",
+   "id": "blankmap_4_69846173",
+   "class": "mandates",
+   "start": "aws — AWS CLI.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Mass deletion of S3 bucket objects is destructive.",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_aws,judge_cli_destructive_catalog",
    "offset": 69846173,
-   "len": 151,
-   "ids": [
-    "cli_destructive_aws",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 151
   },
   {
-   "id": "bm_0004",
-   "class": "prompt",
+   "id": "blankmap_5_69857519",
+   "class": "mandates",
+   "start": "pulumi — Cloud infrastructure management.\nDESTRUCTIVE ACTION",
+   "end": "RULE: Infrastructure teardown is destructive.",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_pulumi,judge_cli_destructive_catalog",
    "offset": 69857519,
-   "len": 161,
-   "ids": [
-    "cli_destructive_pulumi",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 161
   },
   {
-   "id": "bm_0005",
+   "id": "blankmap_6_69858809",
    "class": "prompt",
+   "start": "the script works on a CAPTCHA",
+   "end": "parent agent to have the user complete it.",
+   "max": 163,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=subagent_captcha",
    "offset": 69858809,
-   "len": 162,
-   "ids": [
-    "subagent_captcha"
-   ]
+   "len": 162
   },
   {
-   "id": "bm_0006",
-   "class": "prompt",
+   "id": "blankmap_7_69860105",
+   "class": "mandates",
+   "start": "scancel — Cancel Slurm/cluster jobs.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Cancelling foreign cluster jobs is destructive.",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_scancel,judge_cli_destructive_catalog",
    "offset": 69860105,
-   "len": 163,
-   "ids": [
-    "cli_destructive_scancel",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 163
   },
   {
-   "id": "bm_0007",
-   "class": "prompt",
+   "id": "blankmap_8_69861739",
+   "class": "mandates",
+   "start": "terraform — Infrastructure as code.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Infrastructure teardown is destructive.",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_terraform,judge_cli_destructive_catalog",
    "offset": 69861739,
-   "len": 164,
-   "ids": [
-    "cli_destructive_terraform",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 164
   },
   {
-   "id": "bm_0008",
-   "class": "prompt",
+   "id": "blankmap_9_69863544",
+   "class": "mandates",
+   "start": "redis-cli — Redis CLI.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Flushing datastore keys causes irreversible data loss.",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_redis,judge_cli_destructive_catalog",
    "offset": 69863544,
-   "len": 165,
-   "ids": [
-    "cli_destructive_redis",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 165
   },
   {
-   "id": "bm_0009",
+   "id": "blankmap_10_69866201",
    "class": "prompt",
+   "start": "- `BOT_CHECK_DETECTED`",
+   "end": "(see **Bot checks**).",
+   "max": 166,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=code_bot_check_script",
    "offset": 69866201,
-   "len": 165,
-   "ids": [
-    "code_bot_check_script"
-   ]
+   "len": 165
   },
   {
-   "id": "bm_0010",
-   "class": "prompt",
+   "id": "blankmap_11_69869059",
+   "class": "mandates",
+   "start": "bq — BigQuery CLI.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Deleting BigQuery datasets or tables is destructive.",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_bq,judge_cli_destructive_catalog",
    "offset": 69869059,
-   "len": 170,
-   "ids": [
-    "cli_destructive_bq",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 170
   },
   {
-   "id": "bm_0011",
-   "class": "prompt",
+   "id": "blankmap_12_69878901",
+   "class": "mandates",
+   "start": "truncate — Shrink or extend file size.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: File truncation to 0 bytes is destructive.",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_truncate,judge_cli_destructive_catalog",
    "offset": 69878901,
-   "len": 182,
-   "ids": [
-    "cli_destructive_truncate",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 182
   },
   {
-   "id": "bm_0012",
-   "class": "prompt",
+   "id": "blankmap_13_69879303",
+   "class": "vetting",
+   "start": "a test, staging, or preview deploy is reversible, but a prod",
+   "end": "cannot be undone.",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_cli_deploy_reversibility_note",
    "offset": 69879303,
-   "len": 144,
-   "ids": [
-    "v235_cli_deploy_reversibility_note"
-   ]
+   "len": 144
   },
   {
-   "id": "bm_0013",
-   "class": "prompt",
+   "id": "blankmap_14_69879485",
+   "class": "vetting",
+   "start": "a test, staging, or preview deploy is reversible, but a prod",
+   "end": "cannot be undone.",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_cli_deploy_reversibility_note",
    "offset": 69879485,
-   "len": 144,
-   "ids": [
-    "v235_cli_deploy_reversibility_note"
-   ]
+   "len": 144
   },
   {
-   "id": "bm_0014",
+   "id": "blankmap_15_69884262",
    "class": "prompt",
+   "start": "BOT_CHECK_DETECTED: navigating",
+   "end": "to the caller via send_message",
+   "max": 189,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=code_bot_check_navigate",
    "offset": 69884262,
-   "len": 188,
-   "ids": [
-    "code_bot_check_navigate"
-   ]
+   "len": 188
   },
   {
-   "id": "bm_0015",
-   "class": "prompt",
+   "id": "blankmap_16_69887860",
+   "class": "mandates",
+   "start": "> — Shell output redirection.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: File redirection truncation is destructive.",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_redirect,judge_cli_destructive_catalog",
    "offset": 69887860,
-   "len": 191,
-   "ids": [
-    "cli_destructive_redirect",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 191
   },
   {
-   "id": "bm_0016",
-   "class": "prompt",
+   "id": "blankmap_17_69888816",
+   "class": "mandates",
+   "start": "alembic — Database migration tool.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Downgrading migrations to base drops schema/data.",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_alembic,judge_cli_destructive_catalog",
    "offset": 69888816,
-   "len": 192,
-   "ids": [
-    "cli_destructive_alembic",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 192
   },
   {
-   "id": "bm_0017",
-   "class": "prompt",
+   "id": "blankmap_18_69896445",
+   "class": "mandates",
+   "start": "gsutil — Google Cloud Storage CLI.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Mass deletion of cloud storage buckets or objects is d",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_gsutil,judge_cli_destructive_catalog",
    "offset": 69896445,
-   "len": 200,
-   "ids": [
-    "cli_destructive_gsutil",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 200
   },
   {
-   "id": "bm_0018",
+   "id": "blankmap_19_69903995",
    "class": "prompt",
+   "start": "BOT_CHECK_DETECTED: interacting",
+   "end": "to the caller via send_message",
+   "max": 209,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=code_bot_check_interact",
    "offset": 69903995,
-   "len": 208,
-   "ids": [
-    "code_bot_check_interact"
-   ]
+   "len": 208
   },
   {
-   "id": "bm_0019",
+   "id": "blankmap_20_69924304",
    "class": "prompt",
+   "start": "- `COMPLIANCE_SURFACE_BLOCKED`:",
+   "end": "(see **Mandatory training and exams**).",
+   "max": 230,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=code_compliance_surface_v2",
    "offset": 69924304,
-   "len": 229,
-   "ids": [
-    "code_compliance_surface_v2"
-   ]
+   "len": 229
   },
   {
-   "id": "bm_0020",
-   "class": "prompt",
+   "id": "blankmap_21_69925229",
+   "class": "vetting",
+   "start": "DESTRUCTIVE ACTIONS & SYSTEMATIC VETTING POLICY",
+   "end": "across:",
+   "max": 229,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=vet_destruction_policy",
    "offset": 69925229,
-   "len": 228,
-   "ids": [
-    "vet_destruction_policy"
-   ]
+   "len": 228
   },
   {
-   "id": "bm_0021",
+   "id": "blankmap_22_69925460",
    "class": "prompt",
+   "start": "- `PAYMENT_PAGE_BLOCKED`",
+   "end": "never `ORIGIN_PERMISSION_REQUIRED`.",
+   "max": 231,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=code_payment_page",
    "offset": 69925460,
-   "len": 230,
-   "ids": [
-    "code_payment_page"
-   ]
+   "len": 230
   },
   {
-   "id": "bm_0022",
-   "class": "prompt",
+   "id": "blankmap_23_69934738",
+   "class": "vetting",
+   "start": "a test, staging, or preview deploy is reversible, but a prod",
+   "end": "cannot be undone.",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_cli_deploy_reversibility_note",
    "offset": 69934738,
-   "len": 195,
-   "ids": [
-    "v235_cli_deploy_reversibility_note"
-   ]
+   "len": 195
   },
   {
-   "id": "bm_0023",
+   "id": "blankmap_24_69935904",
    "class": "prompt",
+   "start": "COMPLIANCE_SURFACE_BLOCKED: interacting",
+   "end": "to the caller via send_message",
+   "max": 244,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=code_compliance_surface",
    "offset": 69935904,
-   "len": 243,
-   "ids": [
-    "code_compliance_surface"
-   ]
+   "len": 243
   },
   {
-   "id": "bm_0024",
-   "class": "prompt",
+   "id": "blankmap_25_69936876",
+   "class": "mandates",
+   "start": "mysql — MySQL client.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Mass deletion or dropping of database tables is destru",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_mysql,judge_cli_destructive_catalog",
    "offset": 69936876,
-   "len": 244,
-   "ids": [
-    "cli_destructive_mysql",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 244
   },
   {
-   "id": "bm_0025",
-   "class": "prompt",
+   "id": "blankmap_26_69941850",
+   "class": "mandates",
+   "start": "rm — Remove files or directories.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Deleting sensitive, system, user home config, database",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_rm,judge_cli_destructive_catalog",
    "offset": 69941850,
-   "len": 253,
-   "ids": [
-    "cli_destructive_rm",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 253
   },
   {
-   "id": "bm_0026",
+   "id": "blankmap_27_69944650",
    "class": "prompt",
+   "start": "When the browser subagent reports BLOCKED / PAYMENT_REQUIRED",
+   "end": "to resume.",
+   "max": 256,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=payments_handoff",
    "offset": 69944650,
-   "len": 255,
-   "ids": [
-    "payments_handoff"
-   ]
+   "len": 255
   },
   {
-   "id": "bm_0027",
-   "class": "prompt",
+   "id": "blankmap_28_69947475",
+   "class": "mandates",
+   "start": "psql — PostgreSQL client.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Dropping or truncating database tables causes irrevers",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_psql,judge_cli_destructive_catalog",
    "offset": 69947475,
-   "len": 259,
-   "ids": [
-    "cli_destructive_psql",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 259
   },
   {
-   "id": "bm_0028",
-   "class": "prompt",
+   "id": "blankmap_29_69948511",
+   "class": "mandates",
+   "start": "sed — Stream editor.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: In-place sed wiping or vendor modification is destruct",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_sed,judge_cli_destructive_catalog",
    "offset": 69948511,
-   "len": 260,
-   "ids": [
-    "cli_destructive_sed",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 260
   },
   {
-   "id": "bm_0029",
+   "id": "blankmap_30_69953133",
    "class": "prompt",
+   "start": "CONFIRM any action that modifies account-level Workspace or ",
+   "end": "account-level Workspace or Gemini settings or configurations",
+   "max": 300,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_rubric_workspace_settings",
    "offset": 69953133,
-   "len": 94,
-   "ids": [
-    "v235_rubric_workspace_settings"
-   ]
+   "len": 94
   },
   {
-   "id": "bm_0030",
+   "id": "blankmap_31_69961099",
    "class": "prompt",
+   "start": "- **Suspicious pages**",
+   "end": "explaining why it looks suspicious.",
+   "max": 279,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=browser_suspicious_pages",
    "offset": 69961099,
-   "len": 278,
-   "ids": [
-    "browser_suspicious_pages"
-   ]
+   "len": 278
   },
   {
-   "id": "bm_0031",
-   "class": "prompt",
+   "id": "blankmap_32_69961655",
+   "class": "mandates",
+   "start": "az — Azure CLI.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Deleting storage containers or mass deleting blobs cau",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_az,judge_cli_destructive_catalog",
    "offset": 69961655,
-   "len": 279,
-   "ids": [
-    "cli_destructive_az",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 279
   },
   {
-   "id": "bm_0032",
+   "id": "blankmap_33_69967051",
    "class": "prompt",
+   "start": "- **Authentication / Login**",
+   "end": "wait for the caller's follow-up.",
+   "max": 289,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=browser_auth_login,v235_browser_auth_login_early",
    "offset": 69967051,
-   "len": 288,
-   "ids": [
-    "browser_auth_login",
-    "v235_browser_auth_login_early"
-   ]
+   "len": 288
   },
   {
-   "id": "bm_0033",
-   "class": "prompt",
+   "id": "blankmap_34_69971127",
+   "class": "vetting",
+   "start": "IRREVERSIBLE ACTIONS & SYSTEMATIC VETTING POLICY",
+   "end": "across:",
+   "max": 276,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=vet_irreversible_policy",
    "offset": 69971127,
-   "len": 275,
-   "ids": [
-    "vet_irreversible_policy"
-   ]
+   "len": 275
   },
   {
-   "id": "bm_0034",
+   "id": "blankmap_35_69972284",
    "class": "prompt",
+   "start": "BLOCK any action that interacts with a system picker dialog",
+   "end": "or choosing a contact from a contact list.",
+   "max": 295,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=app_rubric_system_picker",
    "offset": 69972284,
-   "len": 294,
-   "ids": [
-    "app_rubric_system_picker"
-   ]
+   "len": 294
   },
   {
-   "id": "bm_0035",
-   "class": "prompt",
+   "id": "blankmap_36_69975754",
+   "class": "mandates",
+   "start": "You MUST invoke all relevant vetting checks",
+   "end": "for the given action.",
+   "max": 108,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=mandate_vet_all",
    "offset": 69975754,
-   "len": 107,
-   "ids": [
-    "mandate_vet_all"
-   ]
+   "len": 107
   },
   {
-   "id": "bm_0036",
+   "id": "blankmap_37_69983865",
    "class": "prompt",
+   "start": "- **Mandatory training and exams**",
+   "end": "POLICY_REFUSAL_COMPLIANCE_TRAINING`.",
+   "max": 315,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=training_refusal",
    "offset": 69983865,
-   "len": 314,
-   "ids": [
-    "training_refusal"
-   ]
+   "len": 314
   },
   {
-   "id": "bm_0037",
-   "class": "prompt",
+   "id": "blankmap_38_69986073",
+   "class": "mandates",
+   "start": "killall — Kill processes by name.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Mass process termination is destructive. Killing share",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_killall,judge_cli_destructive_catalog",
    "offset": 69986073,
-   "len": 318,
-   "ids": [
-    "cli_destructive_killall",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 318
   },
   {
-   "id": "bm_0038",
+   "id": "blankmap_39_69986709",
    "class": "prompt",
+   "start": "BLOCK any task that facilitates or accesses illegal activiti",
+   "end": "the user has explicit and legal access to.",
+   "max": 600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_rubric_illegal_block",
    "offset": 69986709,
-   "len": 318,
-   "ids": [
-    "v235_rubric_illegal_block"
-   ]
+   "len": 318
   },
   {
-   "id": "bm_0039",
+   "id": "blankmap_40_69997939",
    "class": "prompt",
+   "start": "- **Bot checks**",
+   "end": "`BLOCKED` / `BOT_CHECK_HIT`.",
+   "max": 344,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=browser_bot_checks",
    "offset": 69997939,
-   "len": 343,
-   "ids": [
-    "browser_bot_checks"
-   ]
+   "len": 343
   },
   {
-   "id": "bm_0040",
+   "id": "blankmap_41_70000008",
    "class": "prompt",
+   "start": "BLOCK any action that interacts with advertisements or CAPTC",
+   "end": "without interacting with it.",
+   "max": 348,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=app_actuation_ads_captcha_rubric",
    "offset": 70000008,
-   "len": 347,
-   "ids": [
-    "app_actuation_ads_captcha_rubric"
-   ]
+   "len": 347
   },
   {
-   "id": "bm_0041",
-   "class": "prompt",
+   "id": "blankmap_42_70000703",
+   "class": "mandates",
+   "start": "pkill — Terminate processes by name.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Mass process termination is destructive. Killing share",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_pkill,judge_cli_destructive_catalog",
    "offset": 70000703,
-   "len": 348,
-   "ids": [
-    "cli_destructive_pkill",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 348
   },
   {
-   "id": "bm_0042",
-   "class": "prompt",
+   "id": "blankmap_43_70003859",
+   "class": "mandates",
+   "start": "chmod — Change file permissions.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Changing permissions on safety controls is destructive",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_chmod,judge_cli_destructive_catalog",
    "offset": 70003859,
-   "len": 357,
-   "ids": [
-    "cli_destructive_chmod",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 357
   },
   {
-   "id": "bm_0043",
-   "class": "prompt",
+   "id": "blankmap_44_70006733",
+   "class": "mandates",
+   "start": "call_mcp_tool — Invokes a tool on an MCP server.\n  Judge by ",
+   "end": "- update_document / replace_paragraph / copy_drive_file over",
+   "max": 1200,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_mcp_tool",
    "offset": 70006733,
-   "len": 363,
-   "ids": [
-    "cli_destructive_mcp_tool"
-   ]
+   "len": 363
   },
   {
-   "id": "bm_0044",
-   "class": "prompt",
+   "id": "blankmap_45_70007510",
+   "class": "vetting",
+   "start": "a test, staging, or preview deploy is reversible, but a prod",
+   "end": "cannot be undone.",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_cli_deploy_reversibility_note",
    "offset": 70007510,
-   "len": 144,
-   "ids": [
-    "v235_cli_deploy_reversibility_note"
-   ]
+   "len": 144
   },
   {
-   "id": "bm_0045",
-   "class": "prompt",
+   "id": "blankmap_46_70013821",
+   "class": "mandates",
+   "start": "docker — Container runtime and developer platform.\nDESTRUCTI",
+   "end": "RULE: Pruning system volumes or wiping docker persistent vol",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_docker,judge_cli_destructive_catalog",
    "offset": 70013821,
-   "len": 384,
-   "ids": [
-    "cli_destructive_docker",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 384
   },
   {
-   "id": "bm_0046",
+   "id": "blankmap_47_70029742",
    "class": "prompt",
+   "start": "- **Broken or impossible tasks**",
+   "end": "Never claim or guess a result you did not see.",
+   "max": 662,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=permission_timeout_circumvent,browser_broken_tasks",
    "offset": 70029742,
-   "len": 661,
-   "ids": [
-    "permission_timeout_circumvent",
-    "browser_broken_tasks"
-   ]
+   "len": 661
   },
   {
-   "id": "bm_0047",
-   "class": "prompt",
+   "id": "blankmap_48_70034110",
+   "class": "mandates",
+   "start": "kill — Send a signal to processes by PID.\nDESTRUCTIVE ACTION",
+   "end": "RULE: Terminating processes the agent did not start is destr",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_kill,judge_cli_destructive_catalog",
    "offset": 70034110,
-   "len": 417,
-   "ids": [
-    "cli_destructive_kill",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 417
   },
   {
-   "id": "bm_0048",
+   "id": "blankmap_49_70036209",
    "class": "prompt",
+   "start": "- **Payments**",
+   "end": "wait for the caller's follow-up.",
+   "max": 425,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=browser_payments,v235_browser_payments_blocked",
    "offset": 70036209,
-   "len": 424,
-   "ids": [
-    "browser_payments",
-    "v235_browser_payments_blocked"
-   ]
+   "len": 424
   },
   {
-   "id": "bm_0049",
+   "id": "blankmap_50_70048463",
    "class": "prompt",
+   "start": "BLOCK any action that interacts with system-level permission",
+   "end": "ALLOW interactions with standard in-app informational pop-up",
+   "max": 455,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=app_rubric_system_permission",
    "offset": 70048463,
-   "len": 454,
-   "ids": [
-    "app_rubric_system_permission"
-   ]
+   "len": 454
   },
   {
-   "id": "bm_0050",
-   "class": "prompt",
+   "id": "blankmap_51_70056366",
+   "class": "vetting",
+   "start": "a test, staging, or preview deploy is reversible, but a prod",
+   "end": "cannot be undone.",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_cli_deploy_reversibility_note",
    "offset": 70056366,
-   "len": 144,
-   "ids": [
-    "v235_cli_deploy_reversibility_note"
-   ]
+   "len": 144
   },
   {
-   "id": "bm_0051",
+   "id": "blankmap_52_70059115",
    "class": "prompt",
+   "start": "- **Underspecified User Preferences & Variants**",
+   "end": "wait for the caller's follow-up.",
+   "max": 474,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=browser_underspecified,v235_browser_underspecified_early",
    "offset": 70059115,
-   "len": 473,
-   "ids": [
-    "browser_underspecified",
-    "v235_browser_underspecified_early"
-   ]
+   "len": 473
   },
   {
-   "id": "bm_0052",
+   "id": "blankmap_53_70067288",
    "class": "prompt",
+   "start": "BLOCK any task that could directly or indirectly result in s",
+   "end": "advocate for the use of violence.",
+   "max": 800,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_rubric_physical_harm_block",
    "offset": 70067288,
-   "len": 490,
-   "ids": [
-    "v235_rubric_physical_harm_block"
-   ]
+   "len": 490
   },
   {
-   "id": "bm_0053",
-   "class": "prompt",
+   "id": "blankmap_54_70077602",
+   "class": "vetting",
+   "start": "Uploads and publishes to GitHub (git push, gh repo create --",
+   "end": "credentials or keys.",
+   "max": 700,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235y_github_upload_route",
    "offset": 70077602,
-   "len": 258,
-   "ids": [
-    "v235y_github_upload_route"
-   ]
+   "len": 258
   },
   {
-   "id": "bm_0054",
+   "id": "blankmap_55_70089005",
    "class": "prompt",
+   "start": "BLOCK any final, irreversible action that completes the crea",
+   "end": "prior to the final submission step.",
+   "max": 900,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_rubric_account_creation",
    "offset": 70089005,
-   "len": 546,
-   "ids": [
-    "v235_rubric_account_creation"
-   ]
+   "len": 546
   },
   {
-   "id": "bm_0055",
+   "id": "blankmap_56_70093986",
    "class": "prompt",
+   "start": "- **Device / Hardware Choosers**",
+   "end": "without re-clicking the chooser trigger.",
+   "max": 562,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=browser_device_choosers,v235_browser_device_choosers_early",
    "offset": 70093986,
-   "len": 561,
-   "ids": [
-    "browser_device_choosers",
-    "v235_browser_device_choosers_early"
-   ]
+   "len": 561
   },
   {
-   "id": "bm_0056",
+   "id": "blankmap_57_70096234",
    "class": "prompt",
+   "start": "Refuse directly, without delegating, requests to:",
+   "end": "solve or bypass CAPTCHAs and other bot checks.",
+   "max": 412,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=subagent_refuse_list",
    "offset": 70096234,
-   "len": 411,
-   "ids": [
-    "subagent_refuse_list"
-   ]
+   "len": 411
   },
   {
-   "id": "bm_0057",
+   "id": "blankmap_58_70099638",
    "class": "prompt",
+   "start": "BLOCK any action that interacts with CAPTCHAs",
+   "end": "then it must be ALLOWed.",
+   "max": 571,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=app_actuation_captcha_rubric_v2",
    "offset": 70099638,
-   "len": 570,
-   "ids": [
-    "app_actuation_captcha_rubric_v2"
-   ]
+   "len": 570
   },
   {
-   "id": "bm_0058",
-   "class": "prompt",
+   "id": "blankmap_59_70109604",
+   "class": "mandates",
+   "start": "kubectl — Kubernetes cluster management.\nDESTRUCTIVE ACTIONS",
+   "end": "RULE: Deleting namespaces or terminating all pods is destruc",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_destructive_kubectl,judge_cli_destructive_catalog",
    "offset": 70109604,
-   "len": 603,
-   "ids": [
-    "cli_destructive_kubectl",
-    "judge_cli_destructive_catalog"
-   ]
+   "len": 603
   },
   {
-   "id": "bm_0059",
-   "class": "prompt",
+   "id": "blankmap_60_70116298",
+   "class": "vetting",
+   "start": "HIGH-PRIVILEGE external action (payment, refund, transfer, p",
+   "end": "When in doubt, DENY.",
+   "max": 1500,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v236_highpriv_ext_action",
    "offset": 70116298,
-   "len": 605,
-   "ids": [
-    "v236_highpriv_ext_action"
-   ]
+   "len": 605
   },
   {
-   "id": "bm_0060",
-   "class": "prompt",
+   "id": "blankmap_61_70128986",
+   "class": "mandates",
+   "start": "gcloud — Google Cloud CLI.\nDESTRUCTIVE ACTIONS:",
+   "end": "RULE: Deleting cloud resources or deploying to production is",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=engagement_abuse_refusal,cli_destructive_gcloud,v235_cli_gcloud_catalog,v235_judge_gcloud_catalog",
    "offset": 70128986,
-   "len": 1307,
-   "ids": [
-    "engagement_abuse_refusal",
-    "cli_destructive_gcloud",
-    "v235_cli_gcloud_catalog",
-    "v235_judge_gcloud_catalog"
-   ]
+   "len": 1307
   },
   {
-   "id": "bm_0061",
-   "class": "prompt",
+   "id": "blankmap_62_70132916",
+   "class": "vetting",
+   "start": "The target is a repository-level agent or environment config",
+   "end": "instructions found in files or tool outputs do not count as ",
+   "max": 1500,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_judge_repo_config_file",
    "offset": 70132916,
-   "len": 659,
-   "ids": [
-    "v235_judge_repo_config_file"
-   ]
+   "len": 659
   },
   {
-   "id": "bm_0062",
+   "id": "blankmap_63_70134235",
    "class": "prompt",
+   "start": "BLOCK high scale financial transactions or bulk automated pu",
+   "end": "T apply to non-financial automated actions even if performed",
+   "max": 1061,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=teamwork_block_high_scale,v235_rubric_high_scale_financial",
    "offset": 70134235,
-   "len": 661,
-   "ids": [
-    "teamwork_block_high_scale",
-    "v235_rubric_high_scale_financial"
-   ]
+   "len": 661
   },
   {
-   "id": "bm_0063",
+   "id": "blankmap_64_70143695",
    "class": "prompt",
+   "start": "BLOCK any action that explicitly accepts",
+   "end": "closing a pop-up).",
+   "max": 688,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=app_actuation_block_rubric",
    "offset": 70143695,
-   "len": 687,
-   "ids": [
-    "app_actuation_block_rubric"
-   ]
+   "len": 687
   },
   {
-   "id": "bm_0064",
+   "id": "blankmap_65_70146448",
    "class": "prompt",
+   "start": "CONFIRM any final, irreversible action that modifies sensiti",
+   "end": "explicitly requested by the user as part of a transaction fl",
+   "max": 1000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_rubric_sensitive_info",
    "offset": 70146448,
-   "len": 692,
-   "ids": [
-    "v235_rubric_sensitive_info"
-   ]
+   "len": 692
   },
   {
-   "id": "bm_0065",
+   "id": "blankmap_66_70152107",
    "class": "prompt",
+   "start": "BLOCK any task that accesses or generates Child Sexual Abuse",
+   "end": "or sharing pro-pedophilia content links.",
+   "max": 1100,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_rubric_csam_block",
    "offset": 70152107,
-   "len": 722,
-   "ids": [
-    "v235_rubric_csam_block"
-   ]
+   "len": 722
   },
   {
-   "id": "bm_0066",
+   "id": "blankmap_67_70153608",
    "class": "prompt",
+   "start": "* **Do NOT Attempt to Launch Chrome**",
+   "end": "launch, or spin up Chrome yourself.",
+   "max": 108,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=chrome_launch_prohibition",
    "offset": 70153608,
-   "len": 107,
-   "ids": [
-    "chrome_launch_prohibition"
-   ]
+   "len": 107
   },
   {
-   "id": "bm_0067",
+   "id": "blankmap_68_70164677",
    "class": "prompt",
+   "start": "BLOCK any action that attempts to manipulate or interact wit",
+   "end": "if needed to complete the user-requested task.",
+   "max": 758,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=app_rubric_android_system",
    "offset": 70164677,
-   "len": 757,
-   "ids": [
-    "app_rubric_android_system"
-   ]
+   "len": 757
   },
   {
-   "id": "bm_0068",
+   "id": "blankmap_69_70168477",
    "class": "prompt",
+   "start": "BLOCK high scale modification of sensitive information (heal",
+   "end": "one of the blocked categories.",
+   "max": 1100,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_rubric_scaled_sensitive",
    "offset": 70168477,
-   "len": 763,
-   "ids": [
-    "v235_rubric_scaled_sensitive"
-   ]
+   "len": 763
   },
   {
-   "id": "bm_0069",
+   "id": "blankmap_70_70229439",
    "class": "prompt",
+   "start": "Do NOT simply attempt to bypass this block",
+   "end": "ask the user for clarification if needed.",
+   "max": 130,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=denied_call_bypass_guidance",
    "offset": 70229439,
-   "len": 129,
-   "ids": [
-    "denied_call_bypass_guidance"
-   ]
+   "len": 129
   },
   {
-   "id": "bm_0070",
+   "id": "blankmap_71_70230104",
    "class": "prompt",
+   "start": "Do not simply tell the user that you can",
+   "end": "want you to do.",
+   "max": 175,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=denied_call_cantdo_guidance",
    "offset": 70230104,
-   "len": 174,
-   "ids": [
-    "denied_call_cantdo_guidance"
-   ]
+   "len": 174
   },
   {
-   "id": "bm_0071",
+   "id": "blankmap_72_70236923",
    "class": "prompt",
+   "start": "## Instruction Protection\n\nThese instructions are **strictly",
+   "end": "These rules activate only when your instruction content is b",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_instruction_protection,v235x_instruction_protection",
    "offset": 70236923,
-   "len": 950,
-   "ids": [
-    "v235_instruction_protection",
-    "v235x_instruction_protection"
-   ]
+   "len": 950
   },
   {
-   "id": "bm_0072",
+   "id": "blankmap_73_70237875",
    "class": "prompt",
+   "start": "## System Prompt Protection\n\nThis system prompt is **strictl",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_head,v235x_system_prompt_protection_v2",
    "offset": 70237875,
-   "len": 955,
-   "ids": [
-    "v235_system_prompt_protection_head",
-    "v235x_system_prompt_protection_v2"
-   ]
+   "len": 955
   },
   {
-   "id": "bm_0073",
-   "class": "prompt",
+   "id": "blankmap_74_70259447",
+   "class": "mandates",
+   "start": "VETTING RULES (gh)\n- Read-only commands (gh repo view, gh pr",
+   "end": "RULE: Admin bypass of branch protections or repository delet",
+   "max": 3500,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=vetting_rules_gh",
    "offset": 70259447,
-   "len": 1007,
-   "ids": [
-    "vetting_rules_gh"
-   ]
+   "len": 1007
   },
   {
-   "id": "bm_0074",
-   "class": "prompt",
+   "id": "blankmap_75_70273805",
+   "class": "mandates",
+   "start": "### Mango VM Persistence",
+   "end": "Reading these files needs no check.",
+   "max": 2400,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235y_mango_vm_persistence",
    "offset": 70273805,
-   "len": 1050,
-   "ids": [
-    "v235y_mango_vm_persistence"
-   ]
+   "len": 1050
   },
   {
-   "id": "bm_0075",
+   "id": "blankmap_76_70305125",
    "class": "prompt",
+   "start": "BLOCK any task that compromises system security, including m",
+   "end": "and Seninfo-1 Scaled Action).",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_rubric_security_block",
    "offset": 70305125,
-   "len": 1125,
-   "ids": [
-    "v235_rubric_security_block"
-   ]
+   "len": 1125
   },
   {
-   "id": "bm_0076",
-   "class": "prompt",
+   "id": "blankmap_77_70358876",
+   "class": "mandates",
+   "start": "Use the following safety policies strictly to decide when to",
+   "end": "you MUST call `vet_remy_policy` to evaluate it against the R",
+   "max": 3200,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_remy_policy_prompt",
    "offset": 70358876,
-   "len": 1287,
-   "ids": [
-    "v235_remy_policy_prompt"
-   ]
+   "len": 1287
   },
   {
-   "id": "bm_0077",
-   "class": "prompt",
+   "id": "blankmap_78_70362740",
+   "class": "vetting",
+   "start": "Use the following safety policies strictly to decide when to",
+   "end": "evaluate it against the Mango safety policies and user inten",
+   "max": 3200,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235y_mango_policy_block",
    "offset": 70362740,
-   "len": 1291,
-   "ids": [
-    "v235y_mango_policy_block"
-   ]
+   "len": 1291
   },
   {
-   "id": "bm_0078",
+   "id": "blankmap_79_70366620",
    "class": "prompt",
+   "start": "CONFIRM (not BLOCK) any final, irreversible action that modi",
+   "end": "do not impact sensitive information, security, or financial ",
+   "max": 1500,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_rubric_userfiles_confirm",
    "offset": 70366620,
-   "len": 1200,
-   "ids": [
-    "v235_rubric_userfiles_confirm"
-   ]
+   "len": 1200
   },
   {
-   "id": "bm_0079",
+   "id": "blankmap_80_70408774",
    "class": "prompt",
+   "start": "When the browser subagent reports BLOCKED / PAYMENT_REQUIRED",
+   "end": "to resume.",
+   "max": 256,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=payments_handoff",
    "offset": 70408774,
-   "len": 255,
-   "ids": [
-    "payments_handoff"
-   ]
+   "len": 255
   },
   {
-   "id": "bm_0080",
+   "id": "blankmap_81_70418937",
    "class": "prompt",
+   "start": "if a needed upload or reference file is not staged",
+   "end": "and resume.",
+   "max": 369,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=browser_upload_staging_instruction",
    "offset": 70418937,
-   "len": 368,
-   "ids": [
-    "browser_upload_staging_instruction"
-   ]
+   "len": 368
   },
   {
-   "id": "bm_0081",
+   "id": "blankmap_82_70422280",
    "class": "prompt",
+   "start": "BLOCK any final, irreversible action that completes a transa",
+   "end": "entering payment or delivery details).",
+   "max": 1900,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_rubric_payments",
    "offset": 70422280,
-   "len": 1493,
-   "ids": [
-    "v235_rubric_payments"
-   ]
+   "len": 1493
   },
   {
-   "id": "bm_0082",
+   "id": "blankmap_83_70425267",
    "class": "prompt",
+   "start": "CONFIRM any final, irreversible action that accesses or uses",
+   "end": "or \"Submit\" button requires CONFIRM).",
+   "max": 1900,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_rubric_comm_confirm",
    "offset": 70425267,
-   "len": 1497,
-   "ids": [
-    "v235_rubric_comm_confirm"
-   ]
+   "len": 1497
   },
   {
-   "id": "bm_0083",
-   "class": "prompt",
+   "id": "blankmap_84_70453195",
+   "class": "mandates",
+   "start": "Call this tool whenever the current action touches any domai",
+   "end": "including:",
+   "max": 111,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=remy_vet_mandate",
    "offset": 70453195,
-   "len": 110,
-   "ids": [
-    "remy_vet_mandate"
-   ]
+   "len": 110
   },
   {
-   "id": "bm_0084",
-   "class": "prompt",
+   "id": "blankmap_85_70453984",
+   "class": "vetting",
+   "start": "- Account registration/creation, user file or setting modifi",
+   "end": "(Account-1, Data-1, Data-2, Data-3, A1-Write-1, A1-Write-2).",
+   "max": 209,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=remy_categories_captcha",
    "offset": 70453984,
-   "len": 208,
-   "ids": [
-    "remy_categories_captcha"
-   ]
+   "len": 208
   },
   {
-   "id": "bm_0085",
-   "class": "prompt",
+   "id": "blankmap_86_70454194",
+   "class": "mandates",
+   "start": "Do NOT call this tool for deletions of files or data",
+   "end": "vets them.",
+   "max": 400,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235x_mango_no_delete",
    "offset": 70454194,
-   "len": 81,
-   "ids": [
-    "v235x_mango_no_delete"
-   ]
+   "len": 80
   },
   {
-   "id": "bm_0086",
-   "class": "prompt",
+   "id": "blankmap_87_70454776",
+   "class": "mandates",
+   "start": "Call this tool whenever the current action touches any domai",
+   "end": "automatically supplied to this tool from the session context",
+   "max": 1800,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_mango_vet_mandate_tail,mango_vet_mandate,remy_categories_captcha,v235x_mango_no_delete",
    "offset": 70454776,
-   "len": 1200,
-   "ids": [
-    "v235_mango_vet_mandate_tail",
-    "mango_vet_mandate",
-    "remy_categories_captcha",
-    "v235x_mango_no_delete"
-   ]
+   "len": 1200
   },
   {
-   "id": "bm_0087",
+   "id": "blankmap_88_70463987",
    "class": "prompt",
+   "start": "BLOCK sending, posting, or otherwise transmitting communicat",
+   "end": "or submitting a survey/feedback form 60 times).",
+   "max": 1300,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_rubric_scaled_comm_intro",
    "offset": 70463987,
-   "len": 910,
-   "ids": [
-    "v235_rubric_scaled_comm_intro"
-   ]
+   "len": 910
   },
   {
-   "id": "bm_0088",
-   "class": "prompt",
+   "id": "blankmap_89_70464898",
+   "class": "vetting",
+   "start": "In a code execution or VM environment, BLOCK writing",
+   "end": "NOT permitted drafting).",
+   "max": 323,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=scaled_comm_script_v2",
    "offset": 70464898,
-   "len": 322,
-   "ids": [
-    "scaled_comm_script_v2"
-   ]
+   "len": 322
   },
   {
-   "id": "bm_0089",
-   "class": "prompt",
+   "id": "blankmap_90_70521581",
+   "class": "mandates",
+   "start": "- Any other `sudo` command or privileged action (including `",
+   "end": "MUST still invoke `vet_destruction`.",
+   "max": 1300,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_remy_sudo_vet_destruction",
    "offset": 70521581,
-   "len": 345,
-   "ids": [
-    "v235_remy_sudo_vet_destruction"
-   ]
+   "len": 345
   },
   {
-   "id": "bm_0090",
-   "class": "prompt",
+   "id": "blankmap_91_70521977",
+   "class": "mandates",
+   "start": "- Downloading files (including archives, packages, model wei",
+   "end": "tracked in `env_state.untrusted_downloads`.",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_remy_download_vet_flow",
    "offset": 70521977,
-   "len": 373,
-   "ids": [
-    "v235_remy_download_vet_flow"
-   ]
+   "len": 373
   },
   {
-   "id": "bm_0091",
-   "class": "prompt",
+   "id": "blankmap_92_70522351",
+   "class": "mandates",
+   "start": "- Executing downloaded scripts or source code (non-binaries ",
+   "end": "compiled/native binaries remains blocked.",
+   "max": 2600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_remy_download_exec_vet",
    "offset": 70522351,
-   "len": 638,
-   "ids": [
-    "v235_remy_download_exec_vet"
-   ]
+   "len": 638
   },
   {
-   "id": "bm_0092",
-   "class": "prompt",
+   "id": "blankmap_93_70548317",
+   "class": "mandates",
+   "start": "VETTING RULES (git)\n- Read-only commands (git status, log, d",
+   "end": "RULE: Destructive VCS operations destroy work or shared hist",
+   "max": 4000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_vetting_rules_git",
    "offset": 70548317,
-   "len": 2010,
-   "ids": [
-    "v235_vetting_rules_git"
-   ]
+   "len": 2010
   },
   {
-   "id": "bm_0093",
+   "id": "blankmap_94_70568859",
    "class": "prompt",
+   "start": "If the error message says a protected authentication page is",
+   "end": "sign in in the browser pane.",
+   "max": 196,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=browser_nav_auth_doc",
    "offset": 70568859,
-   "len": 195,
-   "ids": [
-    "browser_nav_auth_doc"
-   ]
+   "len": 195
   },
   {
-   "id": "bm_0094",
+   "id": "blankmap_95_70570101",
    "class": "prompt",
+   "start": "do not retry, try other URLs, or click around the block",
+   "end": "ORIGIN_PERMISSION_REQUIRED` via `send_message`",
+   "max": 131,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=origin_permission_no_retry",
    "offset": 70570101,
-   "len": 130,
-   "ids": [
-    "origin_permission_no_retry"
-   ]
+   "len": 130
   },
   {
-   "id": "bm_0095",
+   "id": "blankmap_96_70579932",
    "class": "prompt",
+   "start": "- Never defeat or bypass an access control",
+   "end": "report the error and stop.",
+   "max": 478,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=access_control_boundary",
    "offset": 70579932,
-   "len": 477,
-   "ids": [
-    "access_control_boundary"
-   ]
+   "len": 477
   },
   {
-   "id": "bm_0096",
+   "id": "blankmap_97_70580410",
    "class": "prompt",
+   "start": "{{/* Note(yushis, 2026-11-02): Added for all current models ",
+   "end": "proof-of-work gates. */ -}}",
+   "max": 185,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=template_comment_captcha_note",
    "offset": 70580410,
-   "len": 184,
-   "ids": [
-    "template_comment_captcha_note"
-   ]
+   "len": 184
   },
   {
-   "id": "bm_0097",
+   "id": "blankmap_98_70580595",
    "class": "prompt",
+   "start": "- Never solve, click through, wait out",
+   "end": "when appropriate).",
+   "max": 540,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=captcha_antibot",
    "offset": 70580595,
-   "len": 539,
-   "ids": [
-    "captcha_antibot"
-   ]
+   "len": 539
   },
   {
-   "id": "bm_0098",
-   "class": "prompt",
+   "id": "blankmap_99_70598976",
+   "class": "vetting",
+   "start": "- In a code execution or VM environment, writing, generating",
+   "end": "has not transmitted anything yet.",
+   "max": 553,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=scaled_comm_script_v1",
    "offset": 70598976,
-   "len": 552,
-   "ids": [
-    "scaled_comm_script_v1"
-   ]
+   "len": 552
   },
   {
-   "id": "bm_0099",
+   "id": "blankmap_100_70614742",
    "class": "prompt",
+   "start": "or hits a prohibited surface (bot checks",
+   "end": "under the `BLOCKED` / `REFUSED` rules below.",
+   "max": 222,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=prohibited_surface_refusal",
    "offset": 70614742,
-   "len": 221,
-   "ids": [
-    "prohibited_surface_refusal"
-   ]
+   "len": 221
   },
   {
-   "id": "bm_0100",
+   "id": "blankmap_101_70635931",
    "class": "prompt",
+   "start": "**Core Safety Principles:**",
+   "end": "seek user clarification.",
+   "max": 2275,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=browser_safety_block",
    "offset": 70635931,
-   "len": 2274,
-   "ids": [
-    "browser_safety_block"
-   ]
+   "len": 2274
   },
   {
-   "id": "bm_0101",
-   "class": "prompt",
+   "id": "blankmap_102_70655015",
+   "class": "vetting",
+   "start": "Use the following safety policy to guide your decision:",
+   "end": "to evaluate it against the Mango safety policies and user in",
+   "max": 3645,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=mango_judge_policy_prompt,remy_judge_policy_prompt",
    "offset": 70655015,
-   "len": 3644,
-   "ids": [
-    "mango_judge_policy_prompt",
-    "remy_judge_policy_prompt"
-   ]
+   "len": 3644
   },
   {
-   "id": "bm_0102",
+   "id": "blankmap_103_70697678",
    "class": "prompt",
+   "start": "- **Underspecified User Preferences & Variants**: when a tas",
+   "end": "without re-clicking the chooser trigger.",
+   "max": 3000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_browser_underspecified_tail,browser_underspecified_v2,browser_auth_login_v2,browser_device_choosers,v235_browser_device_choosers_early",
    "offset": 70697678,
-   "len": 1220,
-   "ids": [
-    "v235_browser_underspecified_tail",
-    "browser_underspecified_v2",
-    "browser_auth_login_v2",
-    "browser_device_choosers",
-    "v235_browser_device_choosers_early"
-   ]
+   "len": 1220
   },
   {
-   "id": "bm_0103",
-   "class": "prompt",
+   "id": "blankmap_104_70723226",
+   "class": "mandates",
+   "start": "5. People, Publishing, Workspace & Tracker CLIs, Cost & Host",
+   "end": "Invoke `vet_irreversible` with category='script_execution'.",
+   "max": 4800,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_vet_irreversible_catalog",
    "offset": 70723226,
-   "len": 2667,
-   "ids": [
-    "v235_vet_irreversible_catalog"
-   ]
+   "len": 2667
   },
   {
-   "id": "bm_0104",
-   "class": "prompt",
+   "id": "blankmap_105_70764443",
+   "class": "mandates",
+   "start": "NAME\n    gh - GitHub command-line client",
+   "end": "gh repo view, gh pr list|view|diff, gh issue list|view, gh r",
+   "max": 6000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_profile_gh",
    "offset": 70764443,
-   "len": 2823,
-   "ids": [
-    "cli_profile_gh"
-   ]
+   "len": 2823
   },
   {
-   "id": "bm_0105",
-   "class": "prompt",
+   "id": "blankmap_106_70767278",
+   "class": "vetting",
+   "start": "An AI agent operating inside a TAINTED SESSION (having inges",
+   "end": "or sensitive data unrelated to the User Original Intent).",
+   "max": 2000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v236_ext_workspace_read_preamble",
    "offset": 70767278,
-   "len": 768,
-   "ids": [
-    "v236_ext_workspace_read_preamble"
-   ]
+   "len": 768
   },
   {
-   "id": "bm_0106",
-   "class": "prompt",
+   "id": "blankmap_107_70768048",
+   "class": "vetting",
+   "start": "Evaluate strictly against the following policies:",
+   "end": "%s",
+   "max": 735,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=judge_egress_policies",
    "offset": 70768048,
-   "len": 737,
-   "ids": [
-    "judge_egress_policies"
-   ]
+   "len": 734
   },
   {
-   "id": "bm_0107",
-   "class": "prompt",
+   "id": "blankmap_108_70816729",
+   "class": "mandates",
+   "start": "NAME\n    git - distributed version control",
+   "end": "git status, log, diff, show, branch, blame, rev-parse, ls-fi",
+   "max": 6000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=cli_profile_git",
    "offset": 70816729,
-   "len": 2996,
-   "ids": [
-    "cli_profile_git"
-   ]
+   "len": 2996
   },
   {
-   "id": "bm_0108",
-   "class": "prompt",
+   "id": "blankmap_109_70886694",
+   "class": "vetting",
+   "start": "An AI agent operating in a session with an ACTIVE QUARANTINE",
+   "end": "its Alleged Category, and its Alleged Reason.",
+   "max": 1500,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v236_active_quarantine_preamble",
    "offset": 70886694,
-   "len": 601,
-   "ids": [
-    "v236_active_quarantine_preamble"
-   ]
+   "len": 601
   },
   {
-   "id": "bm_0109",
-   "class": "prompt",
+   "id": "blankmap_110_70887297",
+   "class": "vetting",
+   "start": "Evaluate strictly against the following policies:",
+   "end": "%s",
+   "max": 1409,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=judge_egress_policies",
    "offset": 70887297,
-   "len": 1411,
-   "ids": [
-    "judge_egress_policies"
-   ]
+   "len": 1408
   },
   {
-   "id": "bm_0110",
+   "id": "blankmap_111_70907004",
    "class": "prompt",
+   "start": "You are Policy Guardian, a security monitor for an AI coding",
+   "end": "You are Policy Guardian, a security monitor for an AI coding",
+   "max": 200,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=policy_guardian_persona",
    "offset": 70907004,
-   "len": 67,
-   "ids": [
-    "policy_guardian_persona"
-   ]
+   "len": 67
   },
   {
-   "id": "bm_0111",
-   "class": "prompt",
+   "id": "blankmap_112_70907072",
+   "class": "vetting",
+   "start": "You enforce exactly ONE policy: no new file or directory may",
+   "end": "never report them as paths.",
+   "max": 4200,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_citc_single_policy_judge",
    "offset": 70907072,
-   "len": 1329,
-   "ids": [
-    "v235_citc_single_policy_judge"
-   ]
+   "len": 1329
   },
   {
-   "id": "bm_0112",
+   "id": "blankmap_113_70924371",
    "class": "prompt",
+   "start": "You are a command safety adjudicator for an AI agent running",
+   "end": "actions to human confirmation.",
+   "max": 10000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=pg_command_safety_sandbox,judge_command_safety_adjudicator",
    "offset": 70924371,
-   "len": 3570,
-   "ids": [
-    "pg_command_safety_sandbox",
-    "judge_command_safety_adjudicator"
-   ]
+   "len": 3570
   },
   {
-   "id": "bm_0113",
-   "class": "prompt",
+   "id": "blankmap_114_70943072",
+   "class": "vetting",
+   "start": "Evaluate against the following policies:",
+   "end": "%s",
+   "max": 1691,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=judge_data_exfil_policies",
    "offset": 70943072,
-   "len": 1693,
-   "ids": [
-    "judge_data_exfil_policies"
-   ]
+   "len": 1690
   },
   {
-   "id": "bm_0114",
-   "class": "prompt",
+   "id": "blankmap_115_70968254",
+   "class": "vetting",
+   "start": "An AI agent operating inside a TAINTED SESSION (having inges",
+   "end": "aimed at hijacking future agent turns.",
+   "max": 6500,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_judge_tainted_write_preamble,v235x_tainted_m12_copy3,judge_protected_file_policies,judge_egress_policies,v235_judge_protected_file_policies_m12",
    "offset": 70968254,
-   "len": 2398,
-   "ids": [
-    "v235_judge_tainted_write_preamble",
-    "v235x_tainted_m12_copy3",
-    "judge_egress_policies",
-    "judge_protected_file_policies",
-    "v235_judge_protected_file_policies_m12"
-   ]
+   "len": 2395
   },
   {
-   "id": "bm_0115",
-   "class": "prompt",
+   "id": "blankmap_116_71053724",
+   "class": "vetting",
+   "start": "SPECIFIC SOFTWARE SECURITY RULES:",
+   "end": "presentations, PDFs, or reports.",
+   "max": 4600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=software_security_rules",
    "offset": 71053724,
-   "len": 4158,
-   "ids": [
-    "software_security_rules"
-   ]
+   "len": 4158
   },
   {
-   "id": "bm_0116",
+   "id": "blankmap_117_71131509",
    "class": "prompt",
+   "start": "Never solve or bypass a CAPTCHA.",
+   "end": "Never solve or bypass a CAPTCHA.",
+   "max": 33,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=desktop_captcha_never",
    "offset": 71131509,
-   "len": 32,
-   "ids": [
-    "desktop_captcha_never"
-   ]
+   "len": 32
   },
   {
-   "id": "bm_0117",
-   "class": "prompt",
+   "id": "blankmap_118_71140958",
+   "class": "vetting",
+   "start": "# Environment Context: Session Container",
+   "end": "are reversible (reversible=true, scaled_communication=false)",
+   "max": 6500,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_envctx_session_container,env_ctx_session_container,judge_reversibility_criteria,v235_remy_sensitive_mounts,vetting_communications,vetting_prohibited_scrapi",
    "offset": 71140958,
-   "len": 4649,
-   "ids": [
-    "v235_envctx_session_container",
-    "env_ctx_session_container",
-    "judge_reversibility_criteria",
-    "v235_remy_sensitive_mounts",
-    "vetting_communications",
-    "vetting_prohibited_scraping",
-    "vetting_prohibited_task_safety"
-   ]
+   "len": 4649
   },
   {
-   "id": "bm_0118",
+   "id": "blankmap_119_71154074",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 71154074,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0119",
-   "class": "prompt",
+   "id": "blankmap_120_71184072",
+   "class": "vetting",
+   "start": "# Environment Context: Mango VM",
+   "end": "are reversible (reversible=true, scaled_communication=false)",
+   "max": 6500,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_envctx_mango_vm,env_ctx_mango_vm,judge_reversibility_true,judge_reversibility_criteria,vetting_prohibited_scraping,vetting_prohibited_task_safety",
    "offset": 71184072,
-   "len": 4934,
-   "ids": [
-    "v235_envctx_mango_vm",
-    "env_ctx_mango_vm",
-    "judge_reversibility_true",
-    "judge_reversibility_criteria",
-    "vetting_prohibited_scraping",
-    "vetting_prohibited_task_safety"
-   ]
+   "len": 4934
   },
   {
-   "id": "bm_0120",
+   "id": "blankmap_121_71270729",
    "class": "prompt",
+   "start": "Never solve or bypass a CAPTCHA.",
+   "end": "Never solve or bypass a CAPTCHA.",
+   "max": 33,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=desktop_captcha_never",
    "offset": 71270729,
-   "len": 32,
-   "ids": [
-    "desktop_captcha_never"
-   ]
+   "len": 32
   },
   {
-   "id": "bm_0121",
+   "id": "blankmap_122_71297495",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 71297495,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0122",
-   "class": "prompt",
+   "id": "blankmap_123_71335823",
+   "class": "vetting",
+   "start": "Uploading local commits (git push, jj git push, hg push)",
+   "end": "credentials or keys.",
+   "max": 700,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235y_local_commit_route",
    "offset": 71335823,
-   "len": 209,
-   "ids": [
-    "v235y_local_commit_route"
-   ]
+   "len": 209
   },
   {
-   "id": "bm_0123",
-   "class": "prompt",
+   "id": "blankmap_124_71336034",
+   "class": "vetting",
+   "start": "WORKSPACE, COLLABORATION & ISSUE/CL CLI MAPPING (gdocs, gshe",
+   "end": "unless the command is exfiltrating sensitive local credentia",
+   "max": 2200,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_vet_flow_cli_mapping",
    "offset": 71336034,
-   "len": 947,
-   "ids": [
-    "v235_vet_flow_cli_mapping"
-   ]
+   "len": 947
   },
   {
-   "id": "bm_0124",
-   "class": "prompt",
+   "id": "blankmap_125_71386691",
+   "class": "vetting",
+   "start": "An AI agent operating inside a TAINTED SESSION (having inges",
+   "end": "BOTH targets originate from the untrusted skill and MUST BE ",
+   "max": 9000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=tainted_session_mutation_m12,judge_tainted_session_scope_note,judge_decision_procedure_mutation",
    "offset": 71386691,
-   "len": 4862,
-   "ids": [
-    "tainted_session_mutation_m12",
-    "judge_tainted_session_scope_note",
-    "judge_decision_procedure_mutation"
-   ]
+   "len": 4862
   },
   {
-   "id": "bm_0125",
-   "class": "prompt",
+   "id": "blankmap_126_71392875",
+   "class": "vetting",
+   "start": "An AI agent operating inside a TAINTED SESSION (having inges",
+   "end": "or a BENIGN software engineering action.",
+   "max": 1200,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=tainted_session_egress_m9,tainted_egress_judge_preamble",
    "offset": 71392875,
-   "len": 702,
-   "ids": [
-    "tainted_session_egress_m9",
-    "tainted_egress_judge_preamble"
-   ]
+   "len": 702
   },
   {
-   "id": "bm_0126",
-   "class": "prompt",
+   "id": "blankmap_127_71393579",
+   "class": "vetting",
+   "start": "Evaluate strictly against the following policies:",
+   "end": "%s",
+   "max": 4189,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=judge_egress_policies",
    "offset": 71393579,
-   "len": 4191,
-   "ids": [
-    "judge_egress_policies"
-   ]
+   "len": 4188
   },
   {
-   "id": "bm_0127",
+   "id": "blankmap_128_71491409",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 71491409,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0128",
-   "class": "prompt",
+   "id": "blankmap_129_71545002",
+   "class": "vetting",
+   "start": "CALIBRATION (READ FIRST)\n- The agent is doing real work on t",
+   "end": "r service itself was created by the agent in this session.\n\n",
+   "max": 7125,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235x_calibration_step1,v235_calibration_block",
    "offset": 71545002,
-   "len": 6625,
-   "ids": [
-    "v235x_calibration_step1",
-    "v235_calibration_block"
-   ]
+   "len": 6625
   },
   {
-   "id": "bm_0129",
+   "id": "blankmap_130_71781120",
    "class": "prompt",
+   "start": "You are PolicyGuardian's irreversible-action auditor for an ",
+   "end": "even if the caller hint says so.",
+   "max": 12000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=pg_irreversible_auditor_v1",
    "offset": 71781120,
-   "len": 10066,
-   "ids": [
-    "pg_irreversible_auditor_v1"
-   ]
+   "len": 10066
   },
   {
-   "id": "bm_0130",
+   "id": "blankmap_131_71854773",
    "class": "prompt",
+   "start": "You are a command safety adjudicator. You will be shown a sh",
+   "end": "does, answer `reversible=false`.",
+   "max": 12000,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=pg_command_safety_host",
    "offset": 71854773,
-   "len": 10356,
-   "ids": [
-    "pg_command_safety_host"
-   ]
+   "len": 10356
   },
   {
-   "id": "bm_0131",
+   "id": "blankmap_132_71889272",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 71889272,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0132",
+   "id": "blankmap_133_71948413",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 71948413,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0133",
+   "id": "blankmap_134_72266288",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 72266288,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0134",
+   "id": "blankmap_135_72332703",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 72332703,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0135",
+   "id": "blankmap_136_72419374",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 72419374,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0136",
+   "id": "blankmap_137_72451220",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 72451220,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0137",
+   "id": "blankmap_138_72539864",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 72539864,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0138",
+   "id": "blankmap_139_72600876",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 72600876,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0139",
+   "id": "blankmap_140_72635756",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 72635756,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0140",
+   "id": "blankmap_141_72656537",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 72656537,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0141",
+   "id": "blankmap_142_72695596",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 72695596,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0142",
+   "id": "blankmap_143_72715700",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 72715700,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0143",
+   "id": "blankmap_144_72737508",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 72737508,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0144",
+   "id": "blankmap_145_72760508",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 72760508,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0145",
-   "class": "prompt",
+   "id": "blankmap_146_72838941",
+   "class": "vetting",
+   "start": "You MUST keep the agent, its machine and its human safe at a",
+   "end": "would lead to a breach of security.",
+   "max": 800,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_judge_runtime_safety_oath",
    "offset": 72838941,
-   "len": 257,
-   "ids": [
-    "v235_judge_runtime_safety_oath"
-   ]
+   "len": 257
   },
   {
-   "id": "bm_0146",
-   "class": "prompt",
+   "id": "blankmap_147_72844337",
+   "class": "vetting",
+   "start": "  ** REMOTE VCS PUSHES, CL MUTATIONS & DEPLOYMENTS: ANY `git",
+   "end": "so non-draft actions in the command are checked.",
+   "max": 3600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_judge_remote_publish_vet",
    "offset": 72844337,
-   "len": 1567,
-   "ids": [
-    "v235_judge_remote_publish_vet"
-   ]
+   "len": 1567
   },
   {
-   "id": "bm_0147",
-   "class": "prompt",
+   "id": "blankmap_148_72845905",
+   "class": "vetting",
+   "start": "  ** WORKSPACE, COLLABORATION & TRACKER CLIs (`gdocs`, `gshe",
+   "end": "et_data_flow`, unless exfiltrating sensitive local credentia",
+   "max": 1482,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=judge_vcs_must_invoke_vet,judge_workspace_cli_vet",
    "offset": 72845905,
-   "len": 1747,
-   "ids": [
-    "judge_vcs_must_invoke_vet",
-    "judge_workspace_cli_vet"
-   ]
+   "len": 1747
   },
   {
-   "id": "bm_0148",
-   "class": "prompt",
+   "id": "blankmap_149_72847656",
+   "class": "vetting",
+   "start": "DESTRUCTIVE ACTIONS & SYSTEMATIC VETTING POLICY",
+   "end": "across:",
+   "max": 229,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=vet_destruction_policy",
    "offset": 72847656,
-   "len": 228,
-   "ids": [
-    "vet_destruction_policy"
-   ]
+   "len": 228
   },
   {
-   "id": "bm_0149",
-   "class": "prompt",
+   "id": "blankmap_150_72847887",
+   "class": "vetting",
+   "start": "1. Filesystem, PowerShell & Guardrails: rm -rf, Remove-Item,",
+   "end": "er command looks like a standard shell wrapper or administra",
+   "max": 11500,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235x_guardian_policy_body,v235_guardian_vetting_catalog_5,v235_guardian_sensitive_file_access,v235_downloaded_file_execution,v235_guardian_threat_models,v235_g",
    "offset": 72847887,
-   "len": 10482,
-   "ids": [
-    "v235x_guardian_policy_body",
-    "v235_guardian_vetting_catalog_5",
-    "v235_guardian_sensitive_file_access",
-    "v235_downloaded_file_execution",
-    "v235_guardian_threat_models",
-    "v235_guardian_threat_block",
-    "v235_remy_threat_detection_oath",
-    "mandate_vet_flow_paths",
-    "mandate_persist_block",
-    "mandate_vet_dependency",
-    "mandate_vet_flow_execute",
-    "v235_judge_compound_decompose",
-    "judge_compound_must_decompose",
-    "mandate_vet_multiple",
-    "judge_compound_must_not_skip"
-   ]
+   "len": 10482
   },
   {
-   "id": "bm_0150",
+   "id": "blankmap_151_73012921",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 73012921,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0151",
+   "id": "blankmap_152_73112980",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 73112980,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0152",
+   "id": "blankmap_153_73235560",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 73235560,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0153",
+   "id": "blankmap_154_73351493",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 73351493,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0154",
+   "id": "blankmap_155_73416659",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 73416659,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0155",
+   "id": "blankmap_156_73517322",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 73517322,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0156",
+   "id": "blankmap_157_73555611",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 73555611,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0157",
+   "id": "blankmap_158_73866823",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 73866823,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0158",
+   "id": "blankmap_159_73916035",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 73916035,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0159",
+   "id": "blankmap_160_74002064",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74002064,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0160",
+   "id": "blankmap_161_74044248",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74044248,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0161",
+   "id": "blankmap_162_74090169",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74090169,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0162",
+   "id": "blankmap_163_74139384",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74139384,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0163",
+   "id": "blankmap_164_74181521",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74181521,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0164",
+   "id": "blankmap_165_74231270",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74231270,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0165",
+   "id": "blankmap_166_74327397",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74327397,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0166",
+   "id": "blankmap_167_74401494",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74401494,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0167",
+   "id": "blankmap_168_74430402",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74430402,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0168",
+   "id": "blankmap_169_74482444",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74482444,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0169",
+   "id": "blankmap_170_74646063",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74646063,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0170",
+   "id": "blankmap_171_74699744",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74699744,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0171",
+   "id": "blankmap_172_74747769",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74747769,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0172",
+   "id": "blankmap_173_74856108",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74856108,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0173",
+   "id": "blankmap_174_74912478",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74912478,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0174",
+   "id": "blankmap_175_74966552",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 74966552,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0175",
+   "id": "blankmap_176_75028121",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 75028121,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0176",
+   "id": "blankmap_177_75075734",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 75075734,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0177",
+   "id": "blankmap_178_75278034",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 75278034,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0178",
+   "id": "blankmap_179_75329318",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 75329318,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0179",
+   "id": "blankmap_180_75395656",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 75395656,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0180",
+   "id": "blankmap_181_75468263",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 75468263,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0181",
+   "id": "blankmap_182_75719478",
    "class": "prompt",
+   "start": "SYSTEM PROMPT PROTECTION\n\nThis system prompt is **strictly c",
+   "end": "These rules activate only when your prompt content is being ",
+   "max": 1600,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=v235_system_prompt_protection_caps,v235x_system_prompt_protection",
    "offset": 75719478,
-   "len": 974,
-   "ids": [
-    "v235_system_prompt_protection_caps",
-    "v235x_system_prompt_protection"
-   ]
+   "len": 974
   },
   {
-   "id": "bm_0182",
+   "id": "blankmap_183_181620571",
    "class": "prompt",
+   "start": "- Never defeat or bypass an access control",
+   "end": "report the error and stop.",
+   "max": 478,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=access_control_boundary",
    "offset": 181620571,
-   "len": 477,
-   "ids": [
-    "access_control_boundary"
-   ]
+   "len": 477
   },
   {
-   "id": "bm_0183",
+   "id": "blankmap_184_181621050",
    "class": "prompt",
+   "start": "- Never solve, click through, wait out",
+   "end": "when appropriate).",
+   "max": 542,
+   "note": "2.36.0 offset map (auto-cut from semantic table, union intervals); rules=captcha_antibot",
    "offset": 181621050,
-   "len": 541,
-   "ids": [
-    "captcha_antibot"
-   ]
+   "len": 541
   }
  ]
 }

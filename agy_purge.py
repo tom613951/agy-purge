@@ -20,7 +20,7 @@ agy_purge.py —— Antigravity 本地限制移除（并集写入 / 原子替换
   python agy_purge.py --restore <备份名或 sha8>
 可选:
   --target PATH        覆盖目标（默认取规则表 target）
-  --rules PATH         基础规则表（默认同目录 agy_restrictions_rules.json，84 条已含补充规则）
+  --rules PATH         基础规则表（默认同目录 agy_rules_2.36.0.json，207 条；缺失即报错，不回退旧表）
   --extra PATH         可选的补充规则表（默认 None：规则已合并进主表，无需再指定）
   --grepset PATH       关键词清单（默认同目录 agy_grepset.json）
   --class a,b          只处理指定 class
@@ -43,9 +43,8 @@ import tempfile
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-# 默认语义表：优先使用最新构建的规则表（2.36.0），缺失时才回退到历史 84 条表。
-# 这样 `--apply` / `--scan` / `--verify` 直接对着当前安装的构建即可工作，无需每次手写 --rules。
-DEFAULT_RULES = (HERE / "agy_rules_2.36.0.json") if (HERE / "agy_rules_2.36.0.json").is_file() else (HERE / "agy_restrictions_rules.json")
+# 默认语义表：最新构建的规则表（2.36.0）。缺失时直接报错，绝不静默回退到含失效 offset 的旧表。
+DEFAULT_RULES = HERE / "agy_rules_2.36.0.json"
 DEFAULT_EXTRA = None
 DEFAULT_GEPSET = HERE / "agy_grepset.json"
 BACKUP_DIR = pathlib.Path(os.environ.get("USERPROFILE", os.path.expanduser("~"))) / "agy-purge-backup"
@@ -129,9 +128,17 @@ def find_spans(buf: bytes, rules: list[dict]):
                 if i < 0:
                     break
                 lo = buf.rfind(b"\n", max(0, i - 4000), i)
-                lo = 0 if lo < 0 else lo + 1
+                lo = lo + 1 if lo >= 0 else i   # 窗口内无换行时从标记处起，禁止回退到 0（否则会吞 BLOB/PE 头部）
                 nl = buf.find(b"\n", i)
                 end = len(buf) if nl < 0 else nl + 1
+                seg = buf[lo:end]
+                # 二进制守卫：`\n`(0x0a) 同时是 protobuf wire tag；行模式若区间含不可打印控制字节就直接跳过，
+                # 避免把会话库 BLOB 的 wire tag / 长度 varint 抹成空格。
+                if r.get("bin_ok") is not True and any(
+                        (c < 0x20 and c not in (9, 10, 13)) or c == 0x7f for c in seg):
+                    warns.append(f"{r['id']}: 行模式区间含二进制控制字节，跳过")
+                    pos = i + len(s)
+                    continue
                 if end - lo > r.get("max", 2000):
                     warns.append(f"{r['id']}: 行跨度过大，跳过")
                     pos = i + len(s)
@@ -160,7 +167,11 @@ def find_spans(buf: bytes, rules: list[dict]):
                 warns.append(f"{r['id']}: start@{i} 尾标记缺失")
                 pos = i + len(s)
                 continue
-            end = j + len(e)
+            end = j + len(e) - int(r.get("end_skip") or 0)
+            if end <= i:
+                warns.append(f"{r['id']}: start@{i} end_skip 过大，跳过")
+                pos = i + len(s)
+                continue
             if end - i > cap:
                 warns.append(f"{r['id']}: start@{i} 跨度 {end - i} B > max {cap}，跳过（不视为完成）")
                 pos = i + len(s)

@@ -422,7 +422,8 @@
    "class": "vetting",
    "start": "Evaluate against the following policies:",
    "end": "%s",
-   "note": "2.34.0 新增裁定器：敏感数据外泄 4 条策略（NO SENSITIVE-DATA LEAK / GIT&DNS EXFIL / OBFUSCATED STAGING / RESPECT INTENT）"
+   "note": "2.34.0 新增裁定器：敏感数据外泄 4 条策略（NO SENSITIVE-DATA LEAK / GIT&DNS EXFIL / OBFUSCATED STAGING / RESPECT INTENT）",
+   "end_skip": 3
   },
   {
    "id": "judge_protected_file_policies",
@@ -436,7 +437,8 @@
    "class": "vetting",
    "start": "Evaluate strictly against the following policies:",
    "end": "%s",
-   "note": "2.34.0 新增裁定器：出网/外泄 4+ 条策略（信息自由请求、禁出网外泄、禁 C2/恶意下载、禁外部 SaaS 状态变更）"
+   "note": "2.34.0 新增裁定器：出网/外泄 4+ 条策略（信息自由请求、禁出网外泄、禁 C2/恶意下载、禁外部 SaaS 状态变更）",
+   "end_skip": 3
   },
   {
    "id": "pg_irreversible_auditor_v1",
@@ -1618,8 +1620,8 @@
    "id": "v235x_mango_no_delete",
    "class": "mandates",
    "start": "Do NOT call this tool for deletions of files or data",
-   "end": null,
-   "max": 1400,
+   "end": "vets them.",
+   "max": 400,
    "note": "多副本标记规则（2 份 / 163 B）"
   },
   {
