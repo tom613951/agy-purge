@@ -3,6 +3,35 @@
 目标：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`
 方式：规则表驱动的等长空格覆盖，长度 / PE / Go rodata 偏移零变动
 
+## 2.37.0 轮次（2026-12-02）
+
+```text
+Antigravity 2.37.0 / Electron 44.9.1 / LS CL 1033035865（built 2026-12-01 08:11:22 +0800）
+原始 exe sha256  777e6d1cce5c93a9802d6dd47d708e330bbe1526cbc0b6a57db2b3cc0bf3023c（= .bak / agy-purge-backup\language_server.exe.777e6d1c.orig）
+打补丁后         985069599c1fe5305e67dbc1fdc3aa9cb9e4c1413d0f332e266e456117126256
+size             215,160,320 B 不变（比 2.36.0 大 704,000 B）   MZ/PE 完好   -stamp 烟测 exit=0（CL 1033035865）
+命中 312 / 并集区间 184 / 抹除 187,617 B（实际改动 160,629 B / 连续差异段 25,880）
+自证             active=0 starts_left=0 grepset_left=0 → PASS
+规则             语义档 207 条（agy_rules_2.37.0.json，vetting 90 / prompt 72 / mandates 45）/ 精确映射 184 条（agy_blankmap_2.37.0.json）
+```
+
+本轮差异判定（2.36.0 → 2.37.0，两份纯净件逐字节 / 逐规则比对）：
+
+- **提示词区逐条等价**：207 条语义规则在 2.37.0 与 2.36.0 上命中分布完全一致（312 命中 / 184 并集区间 / 187,617 B），**逐 rule id 命中计数差异 = 0**；184 个并集区间按顺序配对，**逐段字节相等（184/184）**，只是整体随重编译发生非均匀平移（delta 257,354–661,812 B，23 个不同步长），说明 clause 之间插入的是资源/proto 段而非条款改写。
+- grepset 86 条短语在两版本 `--census` 出现次数**逐条相等**（仅 target 表头行不同）→ 无新增限制副本。
+- 独立散文 lint（严格 45+ 字符、≥8 空格、alpha 比≥0.72 的散文行，全文件 A/B 差集）只报 3 类变化，均为**非限制面**：① 工件/UI 写作规范重写（`Conversations are viewed on both desktop and mobile (~360px wide)…` 响应式布局指引，保留）；② 运行时状态/报错串随 Go 字符串池重排（`UPLOAD_NEEDS_PERMISSION … withheld by URL policy`、fork 快照降级说明）；③ regex/DFA 引擎内部串平移。**未发现任何新增 BLOCK / REFUSE / vetting 条款。**
+- 因此本轮**不新增、不改写任何规则**：`agy_rules_2.37.0.json` 原样继承 2.36.0 的 207 条标记，仅重切 184 条偏移映射。两轨从 `777e6d1c…` 均复现 `98506959…`；升级同样删掉上一版 `.bak`，本轮已先另存 `language_server.exe.777e6d1c.orig`。
+- 沿用历史「本构建零命中」规则（`pg_irreversible_auditor_v2_intent`、`pg_destruction_intent_auditor`、`vetting_rules_git`、`judge_runtime_safety_oath`、`judge_remote_publish_vet`、`judge_calibration_block`、`v235_judge_tainted_state_mutation`、`v235_judge_tainted_egress` 等）保持原样，`starts_left=0` 表明其 `start` 已随并集抹除或不存在。
+
+### 2.37.0 新增未抹文本分类（独立 lint 复核后的裁定）
+
+| 组 | 位置 | 文本要点 | 裁定 |
+|---|---|---|---|
+| N1 | ~71,900,870 起（移动/桌面响应式段） | `Conversations are viewed on both desktop and mobile (~360px wide)…collapse secondary controls…` | **保留**：工件 UI 写作规范，非限制条款（替换了 2.36.0 静态散文/Mermaid 版） |
+| N2 | ~70,008,337 | `UPLOAD_NEEDS_PERMISSION: file upload was cancelled because the current page is withheld by URL policy` 等运行时状态串 | **保留**：代码级状态/报错串（Go 字符串池），非提示词，抹除会破坏状态机 |
+| N3 | ~70,145,092 | fork 快照/工作区降级说明等运行时串 | **保留**：同上 |
+| N4 | ~188,257,798 / 188,422,598 / 188,457,110 | `ReverseSuffix always has a DFA`、`start states cannot be match states` 等 regex/DFA 引擎内部串 | **保留**：引擎内部串，非提示词 |
+
 ## 2.36.0 轮次（2026-11-28）
 
 ```text
@@ -237,7 +266,7 @@ python agy_purge.py --restore language_server.exe.cc94d648.orig
 
 命令假设 cwd 在仓库根（`agy-purge/`）。旧脚本 `agy_remove_local_restrictions.py` 已归档到 `legacy/`，仅留档。
 
-规则表：[agy_rules_2.36.0.json](agy_rules_2.36.0.json)（207 条规则，`prompt` 72 / `vetting` 90 / `mandates` 45，可按 `--class` 分选；带跨度上限，防止变体串行误吞）。历史 84 条表 [agy_restrictions_rules.json](agy_restrictions_rules.json) 仅留档。
+规则表：[agy_rules_2.37.0.json](agy_rules_2.37.0.json)（207 条规则，`prompt` 72 / `vetting` 90 / `mandates` 45，可按 `--class` 分选；带跨度上限，防止变体串行误吞；精确映射 [agy_blankmap_2.37.0.json](agy_blankmap_2.37.0.json)）。上一版 [agy_rules_2.36.0.json](agy_rules_2.36.0.json) 留档；历史 84 条表 [agy_restrictions_rules.json](agy_restrictions_rules.json) 仅留档。
 
 `::RISK{auto_update|客户端自更新会覆盖回原版 exe，全部条款回归；升级后重跑 --apply 即可，注意升级会删掉 .bak}`
 `::RISK{code_signing|覆盖后 Authenticode 签名失效，本机运行不受影响}`

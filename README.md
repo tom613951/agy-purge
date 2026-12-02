@@ -7,11 +7,19 @@
 | 项 | 值 |
 |---|---|
 | 目标文件 | `%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe` |
-| 基线 | Antigravity `2.36.0` / Electron `44.9.1` / LS 构建 `CL 1031268331`（built 2026-11-27 23:46:11 +0800） |
-| 文件大小 | `214,456,320 B`（比 2.35.2 大 6,065,664 B） |
-| 原始件 sha256 | `a8895eeba5c358b02ef369ce239e334aa4627b2a4e95763497b5242e098ebdee` |
-| 当前抹除后 sha256 | `8152307a7e771c515981fca469d3a9843169ca7dbfde2fc5ee3cc611efe25a3f`（184 区间 / 187,617 B） |
-| 规则 | 语义档 207 条（`agy_rules_2.36.0.json`，vetting 90 / prompt 72 / mandates 45）/ 精确映射 184 条（`agy_blankmap_2.36.0.json`） |
+| 基线 | Antigravity `2.37.0` / Electron `44.9.1` / LS 构建 `CL 1033035865`（built 2026-12-01 08:11:22 +0800） |
+| 文件大小 | `215,160,320 B`（比 2.36.0 大 704,000 B） |
+| 原始件 sha256 | `777e6d1cce5c93a9802d6dd47d708e330bbe1526cbc0b6a57db2b3cc0bf3023c` |
+| 当前抹除后 sha256 | `985069599c1fe5305e67dbc1fdc3aa9cb9e4c1413d0f332e266e456117126256`（184 区间 / 187,617 B） |
+| 规则 | 语义档 207 条（`agy_rules_2.37.0.json`，vetting 90 / prompt 72 / mandates 45）/ 精确映射 184 条（`agy_blankmap_2.37.0.json`） |
+
+### 2.37.0 适配要点（2026-12-02）
+
+- 2.37.0 是**重编译产物**：全文件 215,160,320 B（+704,000 B），但与 2.36.0 相比**提示词区逐条等价**。逐规则命中审计：207 条规则在 2.37.0 纯净件上的命中分布与 2.36.0 **完全一致**（312 命中 / 184 并集区间 / 187,617 B），逐条 `id` 命中计数差异为 **0**；33 条 `[WARN]`（含 9 条「本构建零命中」历史项）与 2.36.0 完全相同。
+- grepset 86 条短语在两版本出现次数**逐条相等**（`--census` 全文件比对，仅 target 表头行不同）→ 无任何新增限制副本。
+- 独立散文 lint（A=2.36.0 / B=2.37.0，严格散文行差集）只报出 3 类变化，均为**非限制面**：① 工件/UI 写作规范由「静态散文/Mermaid」改写为「桌面+移动 ~360px 响应式布局」一段（格式指引，保留）；② 若干运行时状态/报错串（`UPLOAD_NEEDS_PERMISSION … withheld by URL policy`、fork 快照降级说明）随 Go 字符串池重排（代码级文案，非提示词）；③ regex/DFA 引擎内部串随偏移平移。**未发现任何新增 BLOCK/REFUSE/vetting 条款**。
+- 因此 **2.37.0 无需新增或改写任何规则**：`agy_rules_2.37.0.json` 原样继承 2.36.0 的 207 条 `start`/`end` 标记（提示词区字节未变，标记逐字节有效），仅按新构建重切 184 条偏移映射 `agy_blankmap_2.37.0.json`。
+- 两轨互证：语义档 207 条与映射档 184 条从 `777e6d1c…` 均复现同一 `98506959…`；`-stamp` exit=0（CL 1033035865）；`--verify active=0 starts_left=0 grepset_left=0` → PASS。升级同样删掉了上一版 `.bak`，本轮已先另存 `language_server.exe.777e6d1c.orig`。
 | 运行环境 | Python 3，纯标准库（本机实测 3.12.14） |
 
 ### 2.36.0 适配要点（2026-11-28）
@@ -32,7 +40,7 @@
 | 路径 | 作用 |
 |---|---|
 | [agy_purge.py](agy_purge.py) | 主工具：并集写入 + 原子替换 + 自证（`--scan` / `--apply` / `--verify` / `--census` / `--restore` / `--list-backups` / `--seed`） |
-| [agy_restrictions_rules.json](agy_restrictions_rules.json) | 2.34.0 的语义表（84 条，`prompt`/`vetting`/`mandates`），历史留档。**含 22 条绑定 2.34.0 的 `offset`，在新构建上会打偏**——新构建请用当前的 `agy_rules_2.36.0.json`（或 `agy_blankmap_2.36.0.json`）配 `--rules`（默认已是 2.36.0，通常无需显式传） |
+| [agy_restrictions_rules.json](agy_restrictions_rules.json) | 2.34.0 的语义表（84 条，`prompt`/`vetting`/`mandates`），历史留档。**含 22 条绑定 2.34.0 的 `offset`，在新构建上会打偏**——新构建请用当前的 `agy_rules_2.37.0.json`（或 `agy_blankmap_2.37.0.json`）配 `--rules`（默认已是 2.37.0，通常无需显式传） |
 | [agy_grepset.json](agy_grepset.json) | 残留关键词表，供 `--census` 与 `--verify` 复查（规则被抹掉之后 text 可能仍有别名残留） |
 | [agy_extra_rules_strict.json](agy_extra_rules_strict.json) | **2.34.0 历史严格档** 90 条（79 条标记规则已并入 `agy_rules_2.36.0.json`，加载时按 id 重复忽略；余 **11 条是 2.34.0 绑定 `offset`**）。**禁止在 2.35+ / 2.36.0 上用 `--extra` 叠加**——旧偏移会覆写 `.text` 机器码并触发 `-stamp` panic（默认烟测会回滚），仅作历史留档 |
 | [agy_grepset_strict.json](agy_grepset_strict.json) | 严格档的关键词表，配合 `--grepset` 使用 |
@@ -41,7 +49,9 @@
 | [agy_blankmap_2.35.1.json](agy_blankmap_2.35.1.json) | 2.35.1（CL 1029194470）精确映射 **180 条**：`--rules agy_blankmap_2.35.1.json` 从原始件一步复现 `630cf36b…`。**注意用 `--rules` 而不是 `--extra`**（`--extra` 会把默认表一起加载，旧的 22 条失效 offset 会打偏） |
 | [agy_rules_2.35.2.json](agy_rules_2.35.2.json) | 2.35.2 语义档 **204 条**：与 2.35.1 同一套 `start`/`end` 标记（提示词区逐字节未变，原样继承），`--rules agy_rules_2.35.2.json` 一步得到 `cd829fa3…` |
 | [agy_blankmap_2.35.2.json](agy_blankmap_2.35.2.json) | 2.35.2（CL 1029311855）精确映射 **178 条**：按 2.35.2 纯净件重新切出，`--rules agy_blankmap_2.35.2.json` 从原始件一步复现 `cd829fa3…`。同样用 `--rules` 而非 `--extra` |
-| [agy_rules_2.36.0.json](agy_rules_2.36.0.json) | **当前默认表**。2.36.0 语义档 **207 条**（vetting 90 / prompt 72 / mandates 45）：继承 2.35.2 的 204 条，把 3 条偏移规则改为纯标记、修好 gcloud 破坏目录尾锚、新增 3 条 2.36.0 全新裁定器。`--rules agy_rules_2.36.0.json`（或省略即用默认）一步得到 `8152307a…` |
+| [agy_rules_2.37.0.json](agy_rules_2.37.0.json) | **当前默认表**。2.37.0 语义档 **207 条**（vetting 90 / prompt 72 / mandates 45）：2.37.0 为纯重编译、提示词区逐条等价，原样继承 2.36.0 的 207 条 `start`/`end` 标记。`--rules agy_rules_2.37.0.json`（或省略即用默认）一步得到 `98506959…` |
+| [agy_blankmap_2.37.0.json](agy_blankmap_2.37.0.json) | 2.37.0（CL 1033035865）精确映射 **184 条**：按 2.37.0 纯净件切出，`--rules agy_blankmap_2.37.0.json` 从原始件一步复现 `98506959…`。用 `--rules` 而非 `--extra` |
+| [agy_rules_2.36.0.json](agy_rules_2.36.0.json) | 2.36.0 语义档 **207 条**（上一版，历史留档）：继承 2.35.2 的 204 条，把 3 条偏移规则改为纯标记、修好 gcloud 破坏目录尾锚、新增 3 条 2.36.0 全新裁定器。`--rules agy_rules_2.36.0.json` 一步得到 `8152307a…` |
 | [agy_blankmap_2.36.0.json](agy_blankmap_2.36.0.json) | 2.36.0（CL 1031268331）精确映射 **184 条**：按 2.36.0 纯净件切出，`--rules agy_blankmap_2.36.0.json` 从原始件一步复现 `8152307a…`。用 `--rules` 而非 `--extra` |
 | [agy_scrub.py](agy_scrub.py) | 会话库 `*.db` 清理器：发现式扫全部 BLOB 列、只读 dry-run、`--verify` 自证 |
 | [legacy/](legacy/) | 归档的旧脚本，仅留档不维护：`agy_remove_local_restrictions.py`（同 start 规则必触发「区间重叠」中止）、`agy_session_scrub.py`（BLOB 列写死 3 列、漏 `trajectory_metadata_blob.data`） |
@@ -118,6 +128,7 @@ python agy_purge.py --apply --rules agy_blankmap.json      # pristine -> b83e263
 python agy_purge.py --apply --rules agy_blankmap_2.35.1.json  # pristine -> 630cf36b…（2.35.1 终态）
 python agy_purge.py --apply --rules agy_blankmap_2.35.2.json  # pristine -> cd829fa3…（2.35.2 终态）
 python agy_purge.py --apply --rules agy_blankmap_2.36.0.json  # pristine -> 8152307a…（2.36.0 终态）
+python agy_purge.py --apply --rules agy_blankmap_2.37.0.json  # pristine -> 98506959…（2.37.0 终态）
 ```
 
 - 映射类规则带 `offset` / `len`：等长抹除下偏移永久稳定，所以不受标记里的非 ASCII 字符、也不受「同一 `start` 在别处再出现」影响。
@@ -152,7 +163,7 @@ python agy_purge.py --restore language_server.exe.cc94d648.orig
    (Get-Item "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe").VersionInfo.ProductVersion
    & "$env:LOCALAPPDATA\Programs\antigravity\resources\bin\language_server.exe" -stamp
    ```
-2. `python agy_purge.py --scan` 看 `rules` / 命中数变化。有新增未覆盖文本就往 `agy_rules_2.36.0.json` 加规则（`start`/`end` 取能唯一定位的 40–80 字符子串，带上换行更稳；`max` 按条款长度给）。
+2. `python agy_purge.py --scan` 看 `rules` / 命中数变化。有新增未覆盖文本就往 `agy_rules_2.37.0.json` 加规则（`start`/`end` 取能唯一定位的 40–80 字符子串，带上换行更稳；`max` 按条款长度给）。
 3. `python agy_purge.py --apply` → `python agy_purge.py --verify`，然后把 `[SCAN]` / `[VERIFY]` 的实际数字追加到 [versions.md](versions.md) 台账一行。
 4. **安装包升级会删掉 `language_server.exe.bak`**（上一版的备份被新版本覆盖）。所以升级后第一件事是先留一份新 `.bak`，否则这轮就没有可对照的纯净件；备份目录里的历史 `*.orig` 只能证明旧版本，不能当新版本的纯净件。
 

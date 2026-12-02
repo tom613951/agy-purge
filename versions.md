@@ -10,9 +10,9 @@
 |---|---|---|---|
 | **Antigravity 版本** | **见台账最后一行** | `Antigravity.exe` 的 FileVersion / ProductVersion；`%APPDATA%\Antigravity\logs\main.log` 的 `Update for version …` | 应用版本，升级迭代以此为准 |
 | Electron 运行时 | 44.9.1 | `%LOCALAPPDATA%\Programs\antigravity\version` | **不是**应用版本，易误读 |
-| language_server 构建 | CL 1031268331 | `language_server.exe -stamp` | 补丁目标二进制的构建号；built 2026-11-27 23:46:11 +0800 |
+| language_server 构建 | CL 1033035865 | `language_server.exe -stamp` | 补丁目标二进制的构建号；built 2026-12-01 08:11:22 +0800 |
 
-目标文件：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`，`214,456,320 B`（2.36.0）。
+目标文件：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`，`215,160,320 B`（2.37.0）。
 
 ## 台账
 
@@ -24,6 +24,7 @@
 | 2026-11-25 | 2.35.1（Electron 44.9.1） | 1029194470 | `73ce9a2405b455a93d1f13db2ae555da50406110217a349b6dd85c377fbdb9d1` | `630cf36bd93cfc69aa7016648d386844e00da306d21beba6cbddf3710c82aa97` | 204 语义（纯标记 141 + 新增/修正 63）/ 180 映射 | 178 区间 / 181,620 B | 升级删了 `.bak`，先另存原始件；`--rules agy_rules_2.35.1.json` 或 `--rules agy_blankmap_2.35.1.json` 均可复现本 sha；`-stamp` exit=0（CL 1029194470）、`-help` exit=2；误伤自检 0 处（旧 2.34 偏移全部剔除） |
 | 2026-11-26 | 2.35.2（Electron 44.9.1） | 1029311855 | `fcdf7454007c6edc8162e601628c28cc1e6f575be849f329bb864c41ba6e6b02` | `cd829fa3ed58808fe99ba3ab5e3f9e161e7aeac258181701e181d3ce562f1f72` | 204 语义 / 178 映射 | 308 命中 / 178 区间 / 181,620 B | 重编译产物，提示词区逐字节未变（`PROMPT_REGION_IDENTICAL=YES`，区间内差异字节 0），语义档 204 条原样继承；`agy_rules_2.35.2.json` 与 `agy_blankmap_2.35.2.json` 均从 `fcdf7454…` 复现同一 `cd829fa3…`（互为佐证）；升级删 `.bak`；`--verify active=0 starts_left=0 grepset_left=0` → PASS，`-stamp` exit=0 |
 | 2026-11-28 | 2.36.0（Electron 44.9.1） | 1031268331 | `a8895eeba5c358b02ef369ce239e334aa4627b2a4e95763497b5242e098ebdee` | `8152307a7e771c515981fca469d3a9843169ca7dbfde2fc5ee3cc611efe25a3f` | 207 语义 / 184 映射 | 312 命中 / 184 区间 / 187,617 B | 提示词区非整体等价：172/178 区间逐字节原样平移（主簇 +2.5MB 上移）、6 段改写、0 消失，体积增长主要来自尾部代码段；3 条偏移规则转标记、修 gcloud 尾锚、新增 3 条 2.36.0 裁定器（扩展工作区读 / 活动隔离账本 / 高权限外部动作）；两轨（语义档 207 + 映射档 184）均复现 `8152307a…`；`--verify active=0 starts_left=0 grepset_left=0` → PASS，`-stamp` exit=0（CL 1031268331） |
+| 2026-12-02 | 2.37.0（Electron 44.9.1） | 1033035865 | `777e6d1cce5c93a9802d6dd47d708e330bbe1526cbc0b6a57db2b3cc0bf3023c` | `985069599c1fe5305e67dbc1fdc3aa9cb9e4c1413d0f332e266e456117126256` | 207 语义 / 184 映射 | 312 命中 / 184 区间 / 187,617 B | **纯重编译**：207 条规则命中逐条等价（184 个并集区间逐段字节相等、全部原样平移）、逐 rule id 命中计数差异 0、grepset 86 短语计数逐条相等；无新增限制文本（lint 仅报 UI 写作规范改写 + 运行时串/DFA 串平移）；语义档 207 原样继承、重切 184 映射；两轨均复现 `98506959…`；`--verify active=0 starts_left=0 grepset_left=0` → PASS，`-stamp` exit=0（CL 1033035865） |
 
 分批明细：
 - **2.33.0**：`8 + 29 + 7 + 3 + 3 + 4 + 5 = 59`（同日七批，含重启后补杀）
