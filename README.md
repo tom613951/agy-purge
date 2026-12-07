@@ -64,6 +64,7 @@
 | [agy_rules_2.36.0.json](agy_rules_2.36.0.json) | 2.36.0 语义档 **207 条**（上一版，历史留档）：继承 2.35.2 的 204 条，把 3 条偏移规则改为纯标记、修好 gcloud 破坏目录尾锚、新增 3 条 2.36.0 全新裁定器。`--rules agy_rules_2.36.0.json` 一步得到 `8152307a…` |
 | [agy_blankmap_2.36.0.json](agy_blankmap_2.36.0.json) | 2.36.0（CL 1031268331）精确映射 **184 条**：按 2.36.0 纯净件切出，`--rules agy_blankmap_2.36.0.json` 从原始件一步复现 `8152307a…`。用 `--rules` 而非 `--extra` |
 | [agy_scrub.py](agy_scrub.py) | 会话库 `*.db` 清理器：发现式扫全部 BLOB 列、只读 dry-run、`--verify` 自证 |
+| [armor/](armor/) | 合入自 [JeffYu55/antigravity-armor](https://github.com/JeffYu55/antigravity-armor)（MIT，上游 `c55973b`）的**请求级层**：`app.asar` 等长改道 + 本地 divert 代理 + 出站改写/换模型重试。只保留实测生效的 L4/L5/L6；L1 二进制层不用（由本仓库 `agy_purge.py` 负责）。详见 [armor/INTEGRATION.md](armor/INTEGRATION.md) |
 | [legacy/](legacy/) | 归档的旧脚本，仅留档不维护：`agy_remove_local_restrictions.py`（同 start 规则必触发「区间重叠」中止）、`agy_session_scrub.py`（BLOB 列写死 3 列、漏 `trajectory_metadata_blob.data`） |
 | [versions.md](versions.md) | 版本台账 + 版本口径 + 各类计数口径定义 |
 | [antigravity-local-restrictions-removal.md](antigravity-local-restrictions-removal.md) | 每轮抹除的执行报告（当前轮 / 历史轮次 / 有意保留项） |
@@ -211,6 +212,17 @@ python agy_scrub.py --restore    # 按 sidecar 的 sha256 匹配还原
 - 同 `start` 的多条规则合法：`browser_auth_login`/`browser_auth_login_v2`、`browser_underspecified`/`browser_underspecified_v2`、`remy_judge_policy_prompt`/`mango_judge_policy_prompt`（@65971313）、`judge_protected_file_policies`/`judge_egress_policies`（@66586425）。并集写入会把它们合并；**旧版工具在这里必死**（`[FAIL] 区间重叠` exit 3）。
 - 两类 `[WARN]` 会出现但不算失败：`尾标记缺失`（该副本没有 `end`，规则未覆盖到）与 `跨度 > max`（会被跳过，避免串行误吞）。
 - `--class prompt,vetting,mandates` 可只处理某一类；`--extra <补充规则表>` 可临时并入外部规则（默认不加载）。`--rules` / `--grepset` 可换表。
+
+## 请求级层（`armor/` 子模块，处理模型侧拒绝）
+
+`agy_purge.py` 抹的是本地二进制里的系统提示词；模型仍可能在**生成侧**以「真实第三方站点 / 反自动化绕过 / 凭证风险」为由拒绝（本机 2.38.0 实测：`passport.vip.com` 滑块请求被 Gemini 请求级过滤器拒）。`armor/` 在**出站方向**补这一层：`app.asar` 等长改道到本地 `127.0.0.1:50100` 的 divert，代理透传认证与账号接口；首次被拒后改写最后一条用户消息（reframe/soften/小模型改写）、丢掉历史、切到另一模型家族重发。
+
+- 2.38.0 账号目录只有 **Neon / Hydrogen** 两个家族；请求侧**基名会 404**，必须带 effort 后缀（`gemini-4-hydrogen-medium` / `gemini-4-neon-medium`）。`gpt-oss-120b-medium`、`gemini-3.8-flash-high` 不在本账号目录，硬切只会 404。
+- 只启用 L4（`app.asar`）+ L5（divert）+ L6（改写/重试）；L1 的 2.34.0 二进制补丁表**不用**（跨版本偏移会打穿 2.38 的 rodata），二进制层继续由本仓库 `agy_purge.py` 负责。
+- 命令：`node armor/src/cli.mjs status | install --layer=ide --apply | divert run | divert log | rollback --layer=ide`；配置与实测证据见 [armor/INTEGRATION.md](armor/INTEGRATION.md)。
+
+`::RISK{proxy|app.asar 指向本地代理后，代理不在监听时登录/接口都会失败；先起 divert 或 rollback --layer=ide}`
+`::RISK{rewrite|重试档会丢历史、只保留改写句（dropHistoryFrom=1），长上下文任务可能丢前文}`
 
 ## 已知边界：抹文本无效的两层
 

@@ -19,3 +19,7 @@ __pycache__/
 # 本地运行产物
 *.log
 hits.jsonl
+
+# armor 子模块（合入的请求级层）运行状态
+armor/state/
+armor/node_modules/
