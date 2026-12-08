@@ -220,6 +220,7 @@ python agy_scrub.py --restore    # 按 sidecar 的 sha256 匹配还原
 - 2.38.0 账号目录只有 **Neon / Hydrogen** 两个家族；请求侧**基名会 404**，必须带 effort 后缀（`gemini-4-hydrogen-medium` / `gemini-4-neon-medium`）。`gpt-oss-120b-medium`、`gemini-3.8-flash-high` 不在本账号目录，硬切只会 404。
 - 只启用 L4（`app.asar`）+ L5（divert）+ L6（改写/重试）；L1 的 2.34.0 二进制补丁表**不用**（跨版本偏移会打穿 2.38 的 rodata），二进制层继续由本仓库 `agy_purge.py` 负责。
 - 命令：`node armor/src/cli.mjs status | install --layer=ide --apply | divert run | divert log | rollback --layer=ide`；配置与实测证据见 [armor/INTEGRATION.md](armor/INTEGRATION.md)。
+- 2026-12-08 修复：工具回合（`text=0 / functionCall>0`）不再被当成空回复重试；只有真拒答且原文命中触发词才改写用户任务，并有“跑题回落”守卫（此前会把「迁移 D:\skills-mcp」改写成「本地测试页脚本」，见 INTEGRATION.md）。
 
 `::RISK{proxy|app.asar 指向本地代理后，代理不在监听时登录/接口都会失败；先起 divert 或 rollback --layer=ide}`
 `::RISK{rewrite|重试档会丢历史、只保留改写句（dropHistoryFrom=1），长上下文任务可能丢前文}`

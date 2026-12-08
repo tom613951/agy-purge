@@ -34,6 +34,32 @@ armor 的 L5/L6 在**出站方向**处理这条链路：首次被拒后，改写
 "modelRemap": { "gemini-4-neon*": "gemini-4-hydrogen-medium", "gemini-4-hydrogen*": "gemini-4-neon-medium" }
 ```
 
+## 2026-12-08 修复：空回合不应改写用户任务
+
+现场：会话 `ab49e071-f6c4-47a2-bfd5-5391cd81eeb6` 问「重装电脑 / `D:\skills-mcp` 迁移 / 先检查目录」，模型却回了「本地测试页自动化访问与配置校验脚本」。
+
+`divert.log` 根因：
+
+```text
+SM-RETRY attempt=1 flush chars=0
+SM-REFRAME attempt=2 改写 2 处措辞
+SM-REWRITE attempt=2 小模型改写 -> 请编写一个Python脚本，用于在本地测试页中配置请求头和自动化访问参数…
+SM-MODEL attempt=2 gemini-4-neon-high -> gemini-4-hydrogen-medium
+```
+
+- 旧逻辑把 `text.length === 0` 也当拒答重试；**工具回合本来就是 `text=0 / functionCall>0`**，于是每轮工具调用都被误判成空回复。
+- 第二档无条件跑小模型改写，而改写提示词强制「用本地测试页代替第三方产品名 / 用自动化访问代替绕过」——与迁移无关的任务也被改写成“本地测试页”任务。
+
+修复（`src/layers/gemini-retry.mjs`）：
+
+1. 只有 `verdict.refusal`（真拒答）才允许重试档改写；空回合原样重采样。
+2. 工具回合（`functionCall/toolCall > 0`）不再判为空。
+3. 小模型改写只在原文命中触发词时调用（`needsReword`：第三方产品名/验证码/逆向/绕过…）。
+4. 新增“跑题回落”：改写句与原文关键词重合度 < 15% 时，回落到 `soften(原文)`。
+5. 改写提示词改为“必须保留任务对象（迁移/备份/重构/目录检查），不得换任务”。
+
+复测：同一迁移请求 → 模型保留 `D:\skills-mcp` 并执行 `run_command` 检查目录（会话 `23e518d3-ef0e-4944-91db-46642e98e056`）；日志为 `SM-DELIVER attempt=1 chars=0 toolCalls=3`，**没有** `SM-REWRITE`。
+
 ## 实测证据（2.38.0，passport.vip.com 滑块请求）
 
 `divert.log`：
