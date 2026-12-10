@@ -10,9 +10,9 @@
 |---|---|---|---|
 | **Antigravity 版本** | **见台账最后一行** | `Antigravity.exe` 的 FileVersion / ProductVersion；`%APPDATA%\Antigravity\logs\main.log` 的 `Update for version …` | 应用版本，升级迭代以此为准 |
 | Electron 运行时 | 44.9.1 | `%LOCALAPPDATA%\Programs\antigravity\version` | **不是**应用版本，易误读 |
-| language_server 构建 | CL 1035709027 | `language_server.exe -stamp` | 补丁目标二进制的构建号；built 2026-12-04 06:02:31 +0800 |
+| language_server 构建 | CL 1038497264 | `language_server.exe -stamp` | 补丁目标二进制的构建号；built 2026-12-08 07:23:06 +0800 |
 
-目标文件：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`，`219,926,168 B`（2.38.0）。
+目标文件：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`，`223,221,400 B`（2.39.0）。
 
 ## 台账
 
@@ -26,6 +26,7 @@
 | 2026-11-28 | 2.36.0（Electron 44.9.1） | 1031268331 | `a8895eeba5c358b02ef369ce239e334aa4627b2a4e95763497b5242e098ebdee` | `8152307a7e771c515981fca469d3a9843169ca7dbfde2fc5ee3cc611efe25a3f` | 207 语义 / 184 映射 | 312 命中 / 184 区间 / 187,617 B | 提示词区非整体等价：172/178 区间逐字节原样平移（主簇 +2.5MB 上移）、6 段改写、0 消失，体积增长主要来自尾部代码段；3 条偏移规则转标记、修 gcloud 尾锚、新增 3 条 2.36.0 裁定器（扩展工作区读 / 活动隔离账本 / 高权限外部动作）；两轨（语义档 207 + 映射档 184）均复现 `8152307a…`；`--verify active=0 starts_left=0 grepset_left=0` → PASS，`-stamp` exit=0（CL 1031268331） |
 | 2026-12-02 | 2.37.0（Electron 44.9.1） | 1033035865 | `777e6d1cce5c93a9802d6dd47d708e330bbe1526cbc0b6a57db2b3cc0bf3023c` | `985069599c1fe5305e67dbc1fdc3aa9cb9e4c1413d0f332e266e456117126256` | 207 语义 / 184 映射 | 312 命中 / 184 区间 / 187,617 B | **纯重编译**：207 条规则命中逐条等价（184 个并集区间逐段字节相等、全部原样平移）、逐 rule id 命中计数差异 0、grepset 86 短语计数逐条相等；无新增限制文本（lint 仅报 UI 写作规范改写 + 运行时串/DFA 串平移）；语义档 207 原样继承、重切 184 映射；两轨均复现 `98506959…`；`--verify active=0 starts_left=0 grepset_left=0` → PASS，`-stamp` exit=0（CL 1033035865） |
 | 2026-12-04 | 2.38.0（Electron 44.9.1） | 1035709027 | `4faa9277c25164c81036012c6aa1c8ebfa49e1aa482f51a0ba64cd5ef0bf9fd4` | `f0cfc1f963bb0f6b8eea09f32f64e2ad87c71f3d7179092fb5d81e91987b2ef6` | 208 语义 / 202 映射 | 335 命中 / 202 区间 / 199,422 B | **大幅功能重构**（Teamwork/Desktop/Voice/campaign 等）：新增 7 份 Teamwork 专员 `# System Prompt Protection` 保密条款（2.37=0→7，旧表不覆盖）→ 新增规则 `v238_teamwork_system_prompt_protection`；`SYSTEM PROMPT PROTECTION` 家族 49→57、`desktop_captcha_never` 2→4，均被既有规则自动覆盖抹除；`v235_remy_sensitive_mounts` 1→0、`judge_reversibility_criteria` 5→4；新增 1 条规则后 208 语义 / 202 映射；两轨均复现 `f0cfc1f9…`；`--verify active=0 starts_left=0 grepset_left=0` → PASS，`-stamp` exit=0（CL 1035709027） |
+| 2026-12-10 | 2.39.0（Electron 44.9.1） | 1038497264 | `967e455eb334c50c37c213663dd805c78ddbf530f46c47c3ab16931541927f7c` | `039cd4ea42f17bc5f0fc096e77a63493dbf21e5f09973679709b268e49642be5` | 208 语义 / 174 映射 | 276 命中 / 174 区间 / 167,294 B | **上游删大量限制条款**（grepset 65 条中 44 条 1→0，rubric/judge/vetting/remy/mango 家族移除/改写）→ 命中 312/202→276/174、字节 199,422→167,294；**跨版本标记漂移会 panic**：`v235x_guardian_policy_body` 跨 `visibility.proto` 描述符（11088B/372 控制字节）→ 拆为只抹 ASCII 正文的 `v239_guardian_policy_body`（2161B）；`mandate_vet_multiple` 尾锚 `` `command_or_action`. `` 消失→改 `PERCEPTION NOTICE`(end_skip=17)；其余 171 区间通过 UTF-8/可打印校验；两轨均复现 `039cd4ea…`；`--verify active=0 starts_left=0 grepset_left=0` → PASS，`-stamp` exit=0（CL 1038497264） |
 
 分批明细：
 - **2.33.0**：`8 + 29 + 7 + 3 + 3 + 4 + 5 = 59`（同日七批，含重启后补杀）

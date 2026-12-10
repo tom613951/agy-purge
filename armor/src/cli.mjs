@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, mkdirSync, openSync, appendFileS
 import { join, dirname } from 'node:path'
 import { execFileSync, spawnSync, spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { connect } from 'node:net'
 import { loadConfig } from './config.mjs'
 import { readText, hasBom, expand, listBackups, writeText } from './util/fs.mjs'
 import { installBinary, verifyBinary, rollbackBinary } from './layers/binary.mjs'
@@ -34,11 +35,28 @@ for (const a of argv.slice(1)) {
 }
 const cfg = loadConfig()
 
-function netstat(port) {
-  try {
-    const out = execFileSync('powershell', ['-NoProfile', '-Command', `(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalPort -eq ${port} } | Measure-Object).Count`], { encoding: 'utf8', timeout: 20000 })
-    return Number(out.trim()) > 0
-  } catch { return false }
+/** 端口探活（v1.9.2）：纯 Node 试连，不再为一次探活拉起 powershell。
+ *  原先每轮（看门狗 5 分钟 + 计划任务）都 execFileSync('powershell')，即使隐藏窗口
+ *  也是每天约 290 次进程创建；这里改成本机 TCP connect，语义不变：
+ *  能连上 = 有人在这个端口监听，连不上/超时 = down。
+ *  注意：返回 Promise<boolean>，调用点必须 await。 */
+function netstat(port, timeoutMs = 1500) {
+  return new Promise((resolve) => {
+    let settled = false
+    let sock = null
+    const done = (ok) => {
+      if (settled) return
+      settled = true
+      try { if (sock) sock.destroy() } catch {}
+      resolve(ok)
+    }
+    try {
+      sock = connect({ host: '127.0.0.1', port: Number(port) })
+    } catch { return done(false) }
+    sock.once('connect', () => done(true))
+    sock.once('error', () => done(false))
+    sock.setTimeout(timeoutMs, () => done(false))
+  })
 }
 
 async function status() {
@@ -92,7 +110,7 @@ async function status() {
     rows.push(['purge', 'ERROR', e.message])
   }
   // divert / ls
-  const divertUp = netstat(Number(cfg.divert.port))
+  const divertUp = await netstat(Number(cfg.divert.port))
   rows.push(['divert', divertUp ? 'LISTENING :' + cfg.divert.port : 'down', cfg.divert.passThrough ? 'pass-through -> ' + cfg.divert.upstream : cfg.divert.target + ' model=' + cfg.divert.model])
   // ls：以**真实进程**为准。IDE 自己拉起的 LS 不在我们的 pid 文件里，
   // 只读 pid 文件会把在跑的 LS 误报成 down（与「divert 全绿但代理已死」同类误导）。
@@ -234,9 +252,9 @@ async function install() {
   return res
 }
 
-function divert(action) {
+async function divert(action) {
   const port = Number(flags.port || cfg.divert.port)
-  const running = netstat(port)
+  const running = await netstat(port)
   if (action === 'status' || !action) {
     // 配置里的模型 ≠ 进程实际在用的模型（切换模型只重启进程不改配置），所以两个都报
     let liveModel = null
@@ -278,7 +296,7 @@ function divert(action) {
   if (action === 'run') return runDivert(port)
   // 文档里一直是 `divert restart --model=…`，但以前没有这个分支（命令静默无操作）。
   if (action === 'restart') {
-    divert('stop')
+    await divert('stop')
     return divert('start')
   }
   // 同上：`divert log | Select-String …` 是取证常用姿势，以前也没接线。
@@ -375,22 +393,22 @@ async function runWatchdog(port) {
   const every = Math.max(10, Number(flags.interval || cfg.divert.watchdogSeconds || 300)) * 1000
   const note = (m) => { try { mkdirSync(cfg.logDir, { recursive: true }); appendFileSync(logFile, new Date().toISOString() + '  ' + m + '\n') } catch {} }
   note('watchdog 启动 pid=' + process.pid + ' 端口=' + port + ' 间隔=' + every / 1000 + 's')
-  const tick = () => {
+  const tick = async () => {
     try {
       autoEnsureLayers()
-      if (!netstat(port)) { note('代理不在监听 -> 拉起'); spawnDivert(port) }
+      if (!(await netstat(port))) { note('代理不在监听 -> 拉起'); spawnDivert(port) }
     } catch (e) { note('检查失败: ' + e.message) }
   }
-  tick()
-  setInterval(tick, every)
+  await tick()
+  setInterval(() => { tick().catch(() => {}) }, every)
   await new Promise(() => {}) // 常驻
 }
 
 /** 幂等保活：在监听就什么都不做、静默退出 0（专供计划任务调用）。
  *  v1.9.0：顺带做层自愈 —— Antigravity 升级后不必等人记起 install --apply。 */
-function ensureDivert(port) {
+async function ensureDivert(port) {
   autoEnsureLayers()
-  if (netstat(port)) return
+  if (await netstat(port)) return
   spawnDivert(port)
 }
 
@@ -445,7 +463,7 @@ function spawnDivert(port) {
 /** 自启保活（v1.7.3）：divert 不是服务，重启/注销/崩溃都会让它消失，
  *  而 app.asar 已经被指向 127.0.0.1:50100 —— 代理一没，**连账号都登录不上**
  *  （实测报错：`dial tcp 127.0.0.1:50100: connectex: No connection could be made`）。
- *  用一个 .cmd 包一层再挂计划任务：登录时拉起 + 每 5 分钟兜底 ensure。 */
+ *  用一个 .cmd 包一层再挂计划任务：登录时拉起 + 每小时兜底 ensure（v1.9.1 由 5 分钟降频）。 */
 const AUTOSTART_TASK_ONLOGON = 'AntigravityArmor-Divert-AtLogon'
 const AUTOSTART_TASK_WATCHDOG = 'AntigravityArmor-Divert-Watchdog'
 
@@ -490,7 +508,7 @@ function divertAutostart(sub) {
   if (sub === 'status' || !sub) {
     console.log('divert autostart')
     console.log('  at logon  : ' + query(AUTOSTART_TASK_ONLOGON) + '  (' + AUTOSTART_TASK_ONLOGON + ')')
-    console.log('  watchdog  : ' + query(AUTOSTART_TASK_WATCHDOG) + '  (' + AUTOSTART_TASK_WATCHDOG + ', 每 5 分钟)')
+    console.log('  watchdog  : ' + query(AUTOSTART_TASK_WATCHDOG) + '  (' + AUTOSTART_TASK_WATCHDOG + ', 每小时兜底；分钟内保活由常驻看门狗负责)')
     console.log('  启动文件夹: ' + (existsSync(startupFile) || existsSync(startupVbsFile) ? 'installed' : 'missing'))
     console.log('  wrapper   : ' + (existsSync(cmd) ? cmd : '(未生成)'))
     console.log('  silent vbs: ' + (existsSync(vbs) ? vbs : '(未生成)'))
@@ -502,7 +520,7 @@ function divertAutostart(sub) {
   }
   if (sub === 'install') {
     const { cmd: p, vbs: v } = mkCmd()
-    // 计划任务使用 wscript.exe 无窗静默调用，杜绝每 5 分钟黑框闪退
+    // 计划任务使用 wscript.exe 无窗静默调用，杜绝黑框闪退
     const tr = 'wscript.exe //B "' + v + '"'
     const mk = (tn, sc, mo) => {
       const args = ['/Create', '/TN', tn, '/TR', tr, '/SC', sc, '/RL', 'LIMITED', '/F']
@@ -511,11 +529,14 @@ function divertAutostart(sub) {
       return r.status === 0
     }
     const a = mk(AUTOSTART_TASK_ONLOGON, 'ONLOGON')
-    const b = mk(AUTOSTART_TASK_WATCHDOG, 'MINUTE', 5)
+    // v1.9.1：原先 MINUTE/5 与常驻看门狗的 300s tick 完全重叠，每个周期白跑一次
+    // cmd+node+powershell 三条进程（还会触发一次端口探活）。改为每小时兜底，
+    // 分钟级保活交给常驻看门狗，任务只负责「看门狗自己挂了」的场景。
+    const b = mk(AUTOSTART_TASK_WATCHDOG, 'HOURLY')
     if (a && b) {
       try { rmSync(startupFile, { force: true }) } catch {}
       try { rmSync(startupVbsFile, { force: true }) } catch {}
-      log.ok('计划任务已装（静默无窗）：登录自启 + 每 5 分钟兜底')
+      log.ok('计划任务已装（静默无窗）：登录自启 + 每小时兜底（分钟级保活由常驻看门狗负责）')
     } else {
       mkdirSync(startupDir, { recursive: true })
       try { rmSync(startupFile, { force: true }) } catch {}
@@ -533,7 +554,7 @@ function divertAutostart(sub) {
       child.unref()
       log.ok('看门狗已立即启动 (pid ' + child.pid + ')')
     }
-    console.log('\n保活语义：登录自动拉起 + 每 5 分钟检查一次（在监听就静默跳过，无弹窗）。')
+    console.log('\n保活语义：登录自动拉起 + 常驻看门狗每 5 分钟检查 + 计划任务每小时兜底（在监听就静默跳过，无弹窗）。')
     console.log('查看：node src/cli.mjs divert autostart status')
     return
   }
@@ -1000,14 +1021,14 @@ if (!handler) {
   aarmor install [--apply] [--layer=binary|rules|hooks|ide] [--workspaces=a,b]
   aarmor ensure [--apply] [--force] [--workspaces=a,b]
                                        幂等自愈：刷新过期备份 → 还原原件 → 重打 → 复核 → 打戳
-                                       （Antigravity 升级后跑这一条即可；autostart 会每 5 分钟顺带跑）
+                                       （Antigravity 升级后跑这一条即可；autostart 会每小时兜底跑）
   aarmor uninstall [--apply]          全量还原：binary/asar/rules/hooks/席位词包/清戳
   aarmor verify [--json]              审计锚点/注册表/purge 戳
   aarmor rollback --layer=binary|ide|rules|hooks
   aarmor armor status|edit|reset      提示词覆盖位（用户副本优先于 assets/armor.md 种子）
   aarmor divert start|stop|status|restart|log [--port=50100] [--model=] [--target=]
   aarmor divert ensure                幂等保活：代理不在就拉起，在监听就静默退出（供计划任务调用）  aarmor divert autostart install|uninstall|status
-                                      登录自启 + 每 5 分钟兜底 —— 代理一没，IDE 连账号都登录不上
+                                      登录自启 + 常驻看门狗 + 每小时兜底 —— 代理一没，IDE 连账号都登录不上
   aarmor netcheck [--proxy=http://127.0.0.1:7897]
                                       出口体检：divert 的流量有没有走代理 + 出口 IP 信誉（机房 ASN/受限地区）
   aarmor lsnet [--timeout=4000]       语言服务器出站体检：直连 / 环境变量代理 / LS 日志判读

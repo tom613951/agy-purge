@@ -20,6 +20,13 @@ armor 的 L5/L6 在**出站方向**处理这条链路：首次被拒后，改写
 | L5 divert 代理 | **生效** | 127.0.0.1:50100；透传认证与账号接口；出站剥自家装甲；拦截拒答并重发 |
 | L6 改写 / 重试 | **生效** | reframe + soften + 小模型改写 + 丢历史 + 模型阶梯（Neon ↔ Hydrogen） |
 
+## 2026-12-10 2.39.0 宿主核对
+
+- Antigravity 升级 2.39.0（LS CL 1038497264）后，`app.asar` 又被覆盖回官方：`install --layer=ide --apply` 重新等长改道（`daily-cloudcode-pa` ×1），备份 `state/backup/20261210013349-pre-ide-app.asar`。
+- 模型目录仍含 `gemini-4-neon` / `gemini-4-hydrogen` / `gemini-4-carbon`（`-medium` 变体齐全），`armor.config.json` 的 Neon/Hydrogen `-medium` 阶梯继续有效。
+- divert 仍从仓库内副本运行；`http://127.0.0.1:50100/` 有响应。
+- 借鉴上游 PR#6（未并入 main）：`gemini-retry.mjs` 改写段增加 `&& d.rewriteModel` 开关，避免未配置改写模型时每次重试多发一次上游调用。
+
 ## 2.38.0 适配结论（本机实测）
 
 - `app.asar` 端点锚点仍为 1 处，等长改道可用。

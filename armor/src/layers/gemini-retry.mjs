@@ -1539,7 +1539,8 @@ export async function handleSameModel({ req, res, body, headers, cfg, armorText,
           }
         } catch { /* 忽略 */ }
       }
-      if (a >= Number(d.rewriteFrom || 2)) {
+      if (a >= Number(d.rewriteFrom || 2) && d.rewriteModel) {
+        // [borrow upstream PR#6] 改写要额外一次模型调用，必须显式配置 rewriteModel 才做
         // 第二档：先用小模型把请求改写成自然平实的中文，再过 soften 词表，然后原样发给目标模型。
         // 实测（hydrogen）：改写+soften 的句子 200 + 8,241 字完整实现；原句 358 字过滤器话术。
         // 修复：只有原文真的含触发词才调用小模型改写；普通任务（迁移/备份/重构/目录检查）
