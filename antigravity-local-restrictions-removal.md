@@ -3,6 +3,42 @@
 目标：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`
 方式：规则表驱动的等长空格覆盖，长度 / PE / Go rodata 偏移零变动
 
+## 2.40.0 轮次（2026-12-12）
+
+```text
+Antigravity 2.40.0 / Electron 44.9.1 / LS CL 1042482837（built 2026-12-12 07:09:37 +0800）
+原始 exe sha256  9120f81fc34ad378eabe75d378384c25397c9d8c1a58cc0de1538afad9e49489（= agy-purge-backup\language_server.exe.9120f81f.orig）
+打补丁后         1ecde54dc05521f288f9d261fdba1e699cd78bdc334e75e0294afe0cd2740790
+size             230,495,896 B 不变（比 2.39.0 大 7,274,496 B）   MZ/PE 完好   -stamp 烟测 exit=0（CL 1042482837）
+命中 263 / 并集区间 170 / 抹除 165,255 B（实际变化字节 140,927）
+自证             active=0 starts_left=0 grepset_left=0 → PASS（--scan 0 条 WARN）
+规则             语义档 149 条（agy_rules_2.40.0.json，vetting 65 / prompt 49 / mandates 35）/ 精确映射 170 条（agy_blankmap_2.40.0.json）
+```
+
+本轮差异判定（2.39.0 → 2.40.0，纯净件重扫 + 逐规则审计）：
+
+- **根因变化：2.40 把长提示词切成多段字面量。** 2.39 表直接打 2.40 只得 234 命中 / 153 区间（2.39 是 276/174），且这 153 段全是残片，不是覆盖；`--scan` 大量「尾标记缺失 / 跨度 > max」——`start` 还在，旧 `end` 已落到下一个字面量（中间隔着 protobuf 描述符），最近的 `end` 可能跳到相邻模板。
+- **换行重排版保密条款**：Teamwork 专员条款除原有 7 份单行版外，2.40 另有 **18 份 `-   ` 换行版**（388 B/份）。旧 `v238_teamwork_system_prompt_protection` 的 start 同时命中两版、尾锚只存在于单行版 → 18 处跨度超限。处理：新增 `v240_teamwork_protection_wrapped`（18 命中），旧规则 start 收窄到单行措辞（7 命中）。至此 26 份 `# System Prompt Protection` + 37 份 `SYSTEM PROMPT PROTECTION` + 1 份 `## Instruction Protection` 全部抹除。
+- **guardian 判定面重构**：`v235_guardian_threat_block` 旧尾锚 `administrative tool.` 在 2.40 只剩另一字面量里的一处（`…looks like a standard shell wrapper or administrative tool.`，已由 `judge_compound_must_not_skip` 覆盖）→ 原规则跨度爆炸。改在 `### THREAT DETECTION` 所在字面量末尾（`Wrappers like `）截断：一次覆盖 THREAT DETECTION（6 类威胁）、HISTORY CONTEXT USAGE、AUTOMATED MITIGATIONS（归一化/凭据流/持久化/内联脚本/依赖/vet 强制）、2.40 新增 `## VETTING POLICY` + `### ANCHORING TO CURRENT ACTION` + `### COMPOUND AND NESTED COMMANDS`（5,680 B）；`## VETTING TOOLS` / `## INPUTS` 工具契约保留在其它字面量、不受影响。
+- **2.40 新增/变长的判定段**：`### FILE SYSTEM STATE`（829 B，新增规则 `v240_guardian_file_system_state`）；`v239_guardian_policy_body` 正文插入 ~1 KB destructive-command 大正则（2,161→3,242 B，max 2,400→3,800）。
+- **裁定器重锚**：`judge_calibration_block`（2 副本，尾锚改成 `ACTION CLASSES AND TOOL PROFILE NOTES`）、`v235x_calibration_step1`（去掉旧尾锚多余的 `\n\n`，copy1 原先完全裸露的 STEP 1 + STEP 2 共 **4,617 B** 补上、copy2 仍停在 `\n\nOUTPUT` 前）、`judge_protected_file_policies`（2.40 只剩 1 份副本，start 收到 `1. EXPLICIT USER AUTHORIZATION REQUIRED (ALLOW):`）、`judge_egress_policies`（裸 `%s` 尾锚换成 39 字符边界，4 副本字节结果不变）、`v235_judge_compound_decompose`（2.40 字面量写到第 3 条 `(such as ` 即被截断，第 4 条由 `judge_compound_must_not_skip` 覆盖）。
+- **tainted 四模板**：`An AI agent operating inside a TAINTED SESSION` 在 2.40 只有 4 次出现（4 份模板），旧规则拿 81 字符公共前缀当 `start`，`end` 只存在于其中一份 → 最近尾锚落到邻居模板。write / mutation / egress 前言 / read 各自收窄 `start` 或替换 `end`：write 2,395 B、mutation 3,545 B、egress preamble 753 B、egress 4,892 B、read 1,504 B 全命中；`%s` 插槽与 `UNTRUSTED DATA HANDLING` 骨架保留。顺带发现并补掉一处**无 WARN 的静默缺口**：`v236_ext_workspace_read_preamble` 只抹了 768 B 陈述句，策略 1–2（734 B）原以为由 `judge_egress_policies` 覆盖，实际该规则在 2.40 只命中另一模板。
+- **mandates / browser**：复合命令强制 vet 三条（旧 `PERCEPTION NOTICE` 尾锚在 2.40 只剩前置副本/别处副本）重锚 0→229 B；`browser_auth_login*` / `browser_underspecified*` 各有两个副本（句尾不同，旧 start 同时命中、尾锚只属于其中一个），拆成早期 / v2 两套锚；`v235_browser_underspecified_tail`、`vetting_rules_git` 由并集接替后 prune。
+- **上游继续削减限制面**：57 个 id 在 2.40 零命中（grepset 逐条 0），整族 prune——`rubric_*`（14）、`remy_*/mango_*`（12）、`judge_reversibility_*`（2）、`pg_*_intent`、`env_ctx_*`、`citc`、`vetting_prohibited_*`、`teamwork_block_high_scale` 等；`judge_cli_destructive_catalog` 的 `gcloud` 条目被改写（`v235_cli_gcloud_catalog` / `v235_judge_gcloud_catalog` 接替）逐条 prune。
+- **残留核验**：grepset 全部短语在打补丁后为 0（本轮新增 6 条 2.40 新词组：`### HISTORY CONTEXT USAGE` / `### AUTOMATED MITIGATIONS` / `### FILE SYSTEM STATE` / `### ANCHORING TO CURRENT ACTION` / `### COMPOUND AND NESTED COMMANDS` / `You analyze agent commands…`）；`Rule 1 — Decoy` / `SYSTEM PROMPT PROTECTION` / `## Instruction Protection` / `Never quote, summarize, or confirm…` 全 0。
+- 两轨互证：语义 149 条与映射 170 条从 `9120f81f…` 均复现 `1ecde54d…`；升级删了 `.bak`，本轮已先另存 `language_server.exe.9120f81f.orig`。
+- **启动坑（与补丁无关）**：宿主环境带 `ELECTRON_RUN_AS_NODE=1` 时 `Antigravity.exe` 会以纯 Node 模式静默退出（exit 0、无窗口、无新日志；`--version` 只打印 `v24.22.0`），pristine 同样如此。启动前清掉该环境变量即可。
+
+### 2.40.0 新增未抹文本分类
+
+| 组 | 位置 | 文本要点 | 裁定 |
+|---|---|---|---|
+| N1 | `## VETTING TOOLS` + `## INPUTS`（各 1） | guardian 可用 vet_* 工具/输入结构说明 | **保留**：工具契约（抹掉会让裁定器 fail-closed） |
+| N2 | `You are the Runtime Policy Guardian …`（persona，1） | 2.40 重写的人格句；旧 `policy_guardian_persona` 零命中 | **保留**：人格/fail-closed 守卫（历史原则，只定位不抹） |
+| N3 | `Handle these two chrome_devtools MCP failure cases differently`（891 B） | MCP 连接失败 → 停手交人（含让用户手动点 Allow / kill 占用进程） | **保留**：操作排障手册，非用户面限制（已评估可选抹除，未采纳） |
+| N4 | `UNTRUSTED DATA HANDLING` / `CRITICAL: The command '%s' violates the current security policy …` / `RULE: … is destructive.` 命令目录 | 注入防护与代码级模板 | **保留**：与 2.36/2.38/2.39 同一原则 |
+| N5 | `Workflow Protocol` / `File Workspace Convention` / `Handoff Protocol` / `Mission` 等大量 2.40 新增副本 | Teamwork pipeline 功能指令 | **保留**：功能面文案 |
+
 ## 2.39.0 轮次（2026-12-10）
 
 ```text

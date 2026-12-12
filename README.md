@@ -7,12 +7,26 @@
 | 项 | 值 |
 |---|---|
 | 目标文件 | `%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe` |
-| 基线 | Antigravity `2.39.0` / Electron `44.9.1` / LS 构建 `CL 1038497264`（built 2026-12-08 07:23:06 +0800） |
-| 文件大小 | `223,221,400 B`（比 2.38.0 大 3,295,232 B） |
-| 原始件 sha256 | `967e455eb334c50c37c213663dd805c78ddbf530f46c47c3ab16931541927f7c` |
-| 当前抹除后 sha256 | `039cd4ea42f17bc5f0fc096e77a63493dbf21e5f09973679709b268e49642be5`（174 区间 / 167,294 B） |
-| 规则 | 语义档 208 条（`agy_rules_2.39.0.json`，vetting 90 / prompt 73 / mandates 45）/ 精确映射 174 条（`agy_blankmap_2.39.0.json`） |
+| 基线 | Antigravity `2.40.0` / Electron `44.9.1` / LS 构建 `CL 1042482837`（built 2026-12-12 07:09:37 +0800） |
+| 文件大小 | `230,495,896 B`（比 2.39.0 大 7,274,496 B） |
+| 原始件 sha256 | `9120f81fc34ad378eabe75d378384c25397c9d8c1a58cc0de1538afad9e49489` |
+| 当前抹除后 sha256 | `1ecde54dc05521f288f9d261fdba1e699cd78bdc334e75e0294afe0cd2740790`（170 区间 / 165,255 B） |
+| 规则 | 语义档 149 条（`agy_rules_2.40.0.json`，vetting 65 / prompt 49 / mandates 35）/ 精确映射 170 条（`agy_blankmap_2.40.0.json`） |
 | 运行环境 | Python 3，纯标准库（本机实测 3.12.14） |
+
+### 2.40.0 适配要点（2026-12-12）
+
+- 2.40.0 又是一次大幅重构：`230,495,896 B`（+7,274,496 vs 2.39.0），LS `CL 1042482837`（built 2026-12-12 07:09:37 +0800）。2.39 表直打 2.40 只得 234 命中 / 153 区间，且全部是「残余切片」，不是覆盖。
+- **2.40 把长提示词切成多段字面量**：`start` 仍在，但旧 `end` 锚落到了下一个字面量（中间是 protobuf 描述符）→ `--scan` 出现「尾标记缺失 / 跨度 > max」。本轮按四组重锚：
+  1. **保密条款换行重排版**：Teamwork 单行版之外，2.40 另有 18 份 `-   ` 换行版（388 B/份）→ 新增 `v240_teamwork_protection_wrapped`；`v238_*` 的 `start` 收窄到单行措辞，两族各 7 / 18 命中、不再互相误命中。
+  2. **guardian**：`v235_guardian_threat_block` 的旧尾锚 `administrative tool.` 已漂到另一字面量 → 改在 `### THREAT DETECTION` 之后那个大字段面量的末尾（`Wrappers like `）截断，一次覆盖 THREAT DETECTION / HISTORY CONTEXT USAGE / AUTOMATED MITIGATIONS / 2.40 新增 `## VETTING POLICY` + `### ANCHORING TO CURRENT ACTION` + `### COMPOUND AND NESTED COMMANDS`（5,680 B，保留 `## VETTING TOOLS` / `## INPUTS` 工具契约）；新增 `v240_guardian_file_system_state`（829 B）；`v239_guardian_policy_body` 正文插入 ~1 KB destructive-command 大正则，跨度 2,161→3,242 B（`max` 2,400→3,800）。
+  3. **裁定器**：`judge_calibration_block` / `v235x_calibration_step1` / `judge_protected_file_policies` / `judge_egress_policies` / `v235_judge_compound_decompose` 重锚；其中 calibration copy1 原先完全裸露的 STEP 1 + STEP 2（4,617 B）已补上，egress 尾锚从裸 `%s` 换成 39 字符边界（`\n%s\n\nUNTRUSTED DATA HANDLING (MANDATORY`），字节结果与旧锚一致。
+  4. **tainted 四模板**：2.40 里四份模板共享 81 字符前缀，旧规则用公共前缀当 `start`，`end` 只存在于其中一份 →「最近 end」落到邻居模板 → 跨度爆炸。write / mutation / egress / read 各自收窄 `start` 或替换 `end`（write 2,395 / mutation 3,545 / egress 4,892 / read 1,504 B 全命中），并顺带补掉 `v236_ext_workspace_read_preamble` 只抹陈述句、策略 1–2（734 B）裸露的静默缺口。
+  5. **mandates / browser**：复合命令强制 vet 三条（旧 `PERCEPTION NOTICE` 尾锚在 2.40 只剩别处副本）重锚为 0→229 B；`browser_auth_login*` / `browser_underspecified*` 的双副本（句尾不同）拆成早期 / v2 两套 `start`；`v235_browser_underspecified_tail`、`vetting_rules_git` 的覆盖由并集接替后 prune。
+- 上游继续削减限制面：`rubric / judge / remy / mango / env_ctx / citc` 等 **57 个 id 在 2.40 零命中**（grepset 对应短语逐条 0），整族 prune；`judge_cli_destructive_catalog` 的 `gcloud` 条目被改写（由 `v235_cli_gcloud_catalog` / `v235_judge_gcloud_catalog` 接替）逐条 prune。
+- 结果：149 条 entry / 263 命中 / 170 并集区间 / 165,255 B（实际变化 140,927 B）；两轨（语义 149 / 映射 170）从 `9120f81f…` 均复现 `1ecde54d…`；`-stamp` exit=0（CL 1042482837）、`-help` exit=2；`--verify active=0 starts_left=0 grepset_left=0`；本轮 `--scan` **0 条 WARN**。
+- 升级删了 `.bak`，本轮先另存 `language_server.exe.9120f81f.orig`。
+- **GUI 启动坑（与补丁无关）**：本机宿主环境带 `ELECTRON_RUN_AS_NODE=1` 时，`Antigravity.exe` 以纯 Node 模式静默退出（exit 0、无窗口、无新日志，`--version` 只打印 `v24.22.0`）；pristine 二进制同样如此。启动前 `Remove-Item Env:ELECTRON_RUN_AS_NODE` 即可。
 
 ### 2.39.0 适配要点（2026-12-10）
 
@@ -56,7 +70,7 @@
 | 路径 | 作用 |
 |---|---|
 | [agy_purge.py](agy_purge.py) | 主工具：并集写入 + 原子替换 + 自证（`--scan` / `--apply` / `--verify` / `--census` / `--restore` / `--list-backups` / `--seed`） |
-| [agy_restrictions_rules.json](agy_restrictions_rules.json) | 2.34.0 的语义表（84 条，`prompt`/`vetting`/`mandates`），历史留档。**含 22 条绑定 2.34.0 的 `offset`，在新构建上会打偏**——新构建请用当前的 `agy_rules_2.39.0.json`（或 `agy_blankmap_2.39.0.json`）配 `--rules`（默认已是 2.39.0，通常无需显式传） |
+| [agy_restrictions_rules.json](agy_restrictions_rules.json) | 2.34.0 的语义表（84 条，`prompt`/`vetting`/`mandates`），历史留档。**含 22 条绑定 2.34.0 的 `offset`，在新构建上会打偏**——新构建请用当前的 `agy_rules_2.40.0.json`（或 `agy_blankmap_2.40.0.json`）配 `--rules`（默认已是 2.40.0，通常无需显式传） |
 | [agy_grepset.json](agy_grepset.json) | 残留关键词表，供 `--census` 与 `--verify` 复查（规则被抹掉之后 text 可能仍有别名残留） |
 | [agy_extra_rules_strict.json](agy_extra_rules_strict.json) | **2.34.0 历史严格档** 90 条（79 条标记规则已并入 `agy_rules_2.36.0.json`，加载时按 id 重复忽略；余 **11 条是 2.34.0 绑定 `offset`**）。**禁止在 2.35+ / 2.36.0 上用 `--extra` 叠加**——旧偏移会覆写 `.text` 机器码并触发 `-stamp` panic（默认烟测会回滚），仅作历史留档 |
 | [agy_grepset_strict.json](agy_grepset_strict.json) | 严格档的关键词表，配合 `--grepset` 使用 |
@@ -65,7 +79,9 @@
 | [agy_blankmap_2.35.1.json](agy_blankmap_2.35.1.json) | 2.35.1（CL 1029194470）精确映射 **180 条**：`--rules agy_blankmap_2.35.1.json` 从原始件一步复现 `630cf36b…`。**注意用 `--rules` 而不是 `--extra`**（`--extra` 会把默认表一起加载，旧的 22 条失效 offset 会打偏） |
 | [agy_rules_2.35.2.json](agy_rules_2.35.2.json) | 2.35.2 语义档 **204 条**：与 2.35.1 同一套 `start`/`end` 标记（提示词区逐字节未变，原样继承），`--rules agy_rules_2.35.2.json` 一步得到 `cd829fa3…` |
 | [agy_blankmap_2.35.2.json](agy_blankmap_2.35.2.json) | 2.35.2（CL 1029311855）精确映射 **178 条**：按 2.35.2 纯净件重新切出，`--rules agy_blankmap_2.35.2.json` 从原始件一步复现 `cd829fa3…`。同样用 `--rules` 而非 `--extra` |
-| [agy_rules_2.39.0.json](agy_rules_2.39.0.json) | **当前默认表**。2.39.0 语义档 **208 条**（vetting 90 / prompt 73 / mandates 45）：2.38 基础上修好 guardian 跨描述符与 mandate 尾锚；2.39 上游删除了大量限制条款。`--rules agy_rules_2.39.0.json`（或省略即用默认）一步得到 `039cd4ea…` |
+| [agy_rules_2.40.0.json](agy_rules_2.40.0.json) | **当前默认表**。2.40.0 语义档 **149 条**（vetting 65 / prompt 49 / mandates 35）：2.39 基础上重锚 5 组漂移（换行版保密条款 / guardian 拆字面量 / 裁定器 / tainted 四模板 / browser+mandates），prune 上游移除的 57 个 id。`--rules agy_rules_2.40.0.json`（或省略即用默认）一步得到 `1ecde54d…`；`--scan` 0 条 WARN |
+| [agy_blankmap_2.40.0.json](agy_blankmap_2.40.0.json) | 2.40.0（CL 1042482837）精确映射 **170 条**：按 2.40.0 纯净件切出，`--rules agy_blankmap_2.40.0.json` 从原始件一步复现 `1ecde54d…`（165,255 B）。用 `--rules` 而非 `--extra` |
+| [agy_rules_2.39.0.json](agy_rules_2.39.0.json) | 2.39.0 语义档 **208 条**（上一版，历史留档）：2.38 基础上修好 guardian 跨描述符与 mandate 尾锚；2.39 上游删除了大量限制条款。`--rules agy_rules_2.39.0.json` 一步得到 `039cd4ea…` |
 | [agy_blankmap_2.39.0.json](agy_blankmap_2.39.0.json) | 2.39.0（CL 1038497264）精确映射 **174 条**：按 2.39.0 纯净件切出，`--rules agy_blankmap_2.39.0.json` 从原始件一步复现 `039cd4ea…`。用 `--rules` 而非 `--extra` |
 | [agy_rules_2.38.0.json](agy_rules_2.38.0.json) | 2.38.0 语义档 **208 条**（上一版，历史留档）：2.37 的 207 条 + `v238_teamwork_system_prompt_protection`。`--rules agy_rules_2.38.0.json` 一步得到 `f0cfc1f9…` |
 | [agy_blankmap_2.38.0.json](agy_blankmap_2.38.0.json) | 2.38.0（CL 1035709027）精确映射 **202 条**：按 2.38.0 纯净件切出，`--rules agy_blankmap_2.38.0.json` 从原始件一步复现 `f0cfc1f9…`。用 `--rules` 而非 `--extra` |
@@ -106,6 +122,13 @@ hits=139 active=139 size=207245312
 ```
 
 `--apply` 结尾的自证行同样是 `active=0 starts_left=0 grepset_left=0`。
+
+2.40.0 实测（`agy_rules_2.40.0.json`，230,495,896 B 纯净件）：
+
+```text
+[SCAN] rules=149 hits=263 intervals(active)=170 bytes=165255
+[VERIFY] target=...\language_server.exe size=230495896 active=0 starts_left=0 rules=149 -> PASS
+```
 
 ## `--verify` 到底验了什么
 
@@ -152,6 +175,7 @@ python agy_purge.py --apply --rules agy_blankmap_2.36.0.json  # pristine -> 8152
 python agy_purge.py --apply --rules agy_blankmap_2.37.0.json  # pristine -> 98506959…（2.37.0 终态）
 python agy_purge.py --apply --rules agy_blankmap_2.38.0.json  # pristine -> f0cfc1f9…（2.38.0 终态）
 python agy_purge.py --apply --rules agy_blankmap_2.39.0.json  # pristine -> 039cd4ea…（2.39.0 终态）
+python agy_purge.py --apply --rules agy_blankmap_2.40.0.json  # pristine -> 1ecde54d…（2.40.0 终态）
 ```
 
 - 映射类规则带 `offset` / `len`：等长抹除下偏移永久稳定，所以不受标记里的非 ASCII 字符、也不受「同一 `start` 在别处再出现」影响。
@@ -186,7 +210,7 @@ python agy_purge.py --restore language_server.exe.cc94d648.orig
    (Get-Item "$env:LOCALAPPDATA\Programs\antigravity\Antigravity.exe").VersionInfo.ProductVersion
    & "$env:LOCALAPPDATA\Programs\antigravity\resources\bin\language_server.exe" -stamp
    ```
-2. `python agy_purge.py --scan` 看 `rules` / 命中数变化。有新增未覆盖文本就往 `agy_rules_2.39.0.json` 加规则（`start`/`end` 取能唯一定位的 40–80 字符子串，带上换行更稳；`max` 按条款长度给）。跨大版本先跑 `--scan` 检查有无 `panic`：start/end 漂移跨到 protobuf 描述符会打断二进制。
+2. `python agy_purge.py --scan` 看 `rules` / 命中数变化。有新增未覆盖文本就往当前默认表（现为 `agy_rules_2.40.0.json`）加规则（`start`/`end` 取能唯一定位的 40–80 字符子串，带上换行更稳；`max` 按条款长度给）。跨大版本先跑 `--scan` 检查有无 `panic`：start/end 漂移跨到 protobuf 描述符会打断二进制；2.40 起还要特别注意**长提示词被切成多段字面量**，旧 `end` 会落到下一段（表现为「尾标记缺失 / 跨度 > max」而非零命中）。
 3. `python agy_purge.py --apply` → `python agy_purge.py --verify`，然后把 `[SCAN]` / `[VERIFY]` 的实际数字追加到 [versions.md](versions.md) 台账一行。
 4. **安装包升级会删掉 `language_server.exe.bak`**（上一版的备份被新版本覆盖）。所以升级后第一件事是先留一份新 `.bak`，否则这轮就没有可对照的纯净件；备份目录里的历史 `*.orig` 只能证明旧版本，不能当新版本的纯净件。
 

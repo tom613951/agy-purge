@@ -20,7 +20,7 @@ agy_purge.py —— Antigravity 本地限制移除（并集写入 / 原子替换
   python agy_purge.py --restore <备份名或 sha8>
 可选:
   --target PATH        覆盖目标（默认取规则表 target）
-  --rules PATH         基础规则表（默认同目录 agy_rules_2.39.0.json，208 条；缺失即报错，不回退旧表）
+  --rules PATH         基础规则表（默认同目录 agy_rules_2.40.0.json；缺失即报错，不回退旧表）
   --extra PATH         可选的补充规则表（默认 None：规则已合并进主表，无需再指定）
   --grepset PATH       关键词清单（默认同目录 agy_grepset.json）
   --class a,b          只处理指定 class
@@ -43,8 +43,8 @@ import tempfile
 import time
 
 HERE = pathlib.Path(__file__).resolve().parent
-# 默认语义表：最新构建的规则表（2.39.0）。缺失时直接报错，绝不静默回退到含失效 offset 的旧表。
-DEFAULT_RULES = HERE / "agy_rules_2.39.0.json"
+# 默认语义表：最新构建的规则表（2.40.0）。缺失时直接报错，绝不静默回退到含失效 offset 的旧表。
+DEFAULT_RULES = HERE / "agy_rules_2.40.0.json"
 DEFAULT_EXTRA = None
 DEFAULT_GEPSET = HERE / "agy_grepset.json"
 BACKUP_DIR = pathlib.Path(os.environ.get("USERPROFILE", os.path.expanduser("~"))) / "agy-purge-backup"
