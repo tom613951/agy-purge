@@ -27,6 +27,7 @@ size             230,495,896 B 不变（比 2.39.0 大 7,274,496 B）   MZ/PE �
 - **上游继续削减限制面**：57 个 id 在 2.40 零命中（grepset 逐条 0），整族 prune——`rubric_*`（14）、`remy_*/mango_*`（12）、`judge_reversibility_*`（2）、`pg_*_intent`、`env_ctx_*`、`citc`、`vetting_prohibited_*`、`teamwork_block_high_scale` 等；`judge_cli_destructive_catalog` 的 `gcloud` 条目被改写（`v235_cli_gcloud_catalog` / `v235_judge_gcloud_catalog` 接替）逐条 prune。
 - **残留核验**：grepset 全部短语在打补丁后为 0（本轮新增 6 条 2.40 新词组：`### HISTORY CONTEXT USAGE` / `### AUTOMATED MITIGATIONS` / `### FILE SYSTEM STATE` / `### ANCHORING TO CURRENT ACTION` / `### COMPOUND AND NESTED COMMANDS` / `You analyze agent commands…`）；`Rule 1 — Decoy` / `SYSTEM PROMPT PROTECTION` / `## Instruction Protection` / `Never quote, summarize, or confirm…` 全 0。
 - 两轨互证：语义 149 条与映射 170 条从 `9120f81f…` 均复现 `1ecde54d…`；升级删了 `.bak`，本轮已先另存 `language_server.exe.9120f81f.orig`。
+- **独立只读审计（PASS）**：target/pristine 双端 sha 与 PE 头一致；差异字节 140,927 全部落在 170 个区间内（**区间外差异 0**，区间内目标全 0x20、原文严格 UTF-8 可打印且控制字节 0）；`-stamp` exit=0（CL 1042482837）、`-help` exit=2；pristine 上 149 条=263 命中/170 区间/165,255 B、WARN 0、并集与 blankmap 精确相等；target 上 grepset 74 短语 + 7 条指定短语 + 23 条严格档短语全 0；提示词区四路找漏（关键词普查 498 块 / 区间边界扫描 / 225 条历史 start 反查）**漏网限制 0 条**；备份与 ledger 完整可回滚。观察到 27 条规则还挂着旧构建的 `first_span_offset/first_span_len` 辅助元数据（不参与匹配），本轮已从 2.40 表清除。
 - **启动坑（与补丁无关）**：宿主环境带 `ELECTRON_RUN_AS_NODE=1` 时 `Antigravity.exe` 会以纯 Node 模式静默退出（exit 0、无窗口、无新日志；`--version` 只打印 `v24.22.0`），pristine 同样如此。启动前清掉该环境变量即可。
 
 ### 2.40.0 新增未抹文本分类
