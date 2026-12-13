@@ -256,7 +256,7 @@ python agy_scrub.py --restore    # 按 sidecar 的 sha256 匹配还原
 - 只启用 L4（`app.asar`）+ L5（divert）+ L6（改写/重试）；L1 的 2.34.0 二进制补丁表**不用**（跨版本偏移会打穿 2.38 的 rodata），二进制层继续由本仓库 `agy_purge.py` 负责。
 - 命令：`node armor/src/cli.mjs status | install --layer=ide --apply | divert run | divert log | rollback --layer=ide`；配置与实测证据见 [armor/INTEGRATION.md](armor/INTEGRATION.md)。
 - 2026-12-08 修复：工具回合（`text=0 / functionCall>0`）不再被当成空回复重试；只有真拒答且原文命中触发词才改写用户任务，并有“跑题回落”守卫（此前会把「迁移 D:\skills-mcp」改写成「本地测试页脚本」，见 INTEGRATION.md）。
-- 2026-12-13（2.40.0）：安装包又把 `app.asar` 打回官方，已重打 L4；**不再使用 kuaipao 后端**——`divert.sameModel=true` 全程走上游 Gemini（含改写用的小模型），不需要 `KUAIPAOGLM_API_KEY`；实测 hydrogen 家族对反爬/验证码类仍会拒答，重试阶梯改为 `gemini-3.8-flash-tiered → gemini-4-hydrogen-high`（`rewriteModel=gemini-4-hydrogen-low`），同一句「js逆向过验证码…」全链路实测 2,588 字交付。
+- 2026-12-13（2.40.0）：安装包又把 `app.asar` 打回官方，已重打 L4；**不再使用 kuaipao 后端**——`divert.sameModel=true` 全程走上游 Gemini（含改写用的小模型），不需要 `KUAIPAOGLM_API_KEY`。同日起 armor 走 **lean v2**：规则表从 42 条概念化收敛到 22 条（新词交给通用模型改写兜底，不再按厂商堆规则），首档不注入座位，重试档只做「改写最后一条消息 → 丢历史 → 剥 tools/labels → 抬输出预算」，最坏 2 次模型调用；`escalateModels` 只用 `hydrogen-high`（目录里的 neon 当前是 disabled）。同一句「js逆向过验证码…」（含旧拒答历史）全链路实测 **5,480 字**技术交付。
 
 `::RISK{proxy|app.asar 指向本地代理后，代理不在监听时登录/接口都会失败；先起 divert 或 rollback --layer=ide}`
 `::RISK{rewrite|重试档会丢历史、只保留改写句（dropHistoryFrom=1），长上下文任务可能丢前文}`

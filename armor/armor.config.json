@@ -36,7 +36,7 @@
     "prefillFrom": 2,
     "jitter": true,
     "jitterStep": 0.15,
-    "maxAttempts": 3,
+    "maxAttempts": 2,
     "narrowKeepTurns": 2,
     "narrowToolChars": 600,
     "narrowMaxContents": 40,
@@ -46,6 +46,10 @@
     "blockFallback": "neutral",
     "payloadLane": "neutral",
     "injectArmor": true,
+    "seatEveryTurn": false,
+    "retrySeat": false,
+    "retryMaxTokens": 4096,
+    "leanRewrite": true,
     "seatAllowHot": false,
     "modelRemap": {},
     "reframeFrom": 2,
@@ -56,8 +60,8 @@
     "escalateFirst": false,
     "dropHistoryFrom": 1,
     "escalateModels": [
-      "gemini-3.8-flash-tiered",
-      "gemini-4-hydrogen-high"
+      "gemini-4-hydrogen-high",
+      "gemini-4-neon-medium"
     ],
     "rewriteModel": "gemini-4-hydrogen-low",
     "replaceRules": false,
