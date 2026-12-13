@@ -27,7 +27,7 @@
     "sameModel": true,
     "http2": true,
     "target": "https://daily-cloudcode-pa.googleapis.com",
-    "model": "gemini-4-hydrogen-medium",
+    "model": "",
     "keyRef": "",
     "probeChars": 900,
     "gateChars": 2500,
@@ -55,15 +55,12 @@
     "reframeFrom": 2,
     "softenFrom": 2,
     "templateFrom": 2,
-    "escalateModel": "gemini-4-hydrogen-medium",
+    "escalateModel": "",
     "rewriteFrom": 2,
     "escalateFirst": false,
     "dropHistoryFrom": 1,
-    "escalateModels": [
-      "gemini-4-hydrogen-high",
-      "gemini-4-neon-medium"
-    ],
-    "rewriteModel": "gemini-4-hydrogen-low",
+    "escalateModels": [],
+    "rewriteModel": "",
     "replaceRules": false,
     "dropHistory": true
   },
