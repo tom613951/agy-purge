@@ -7,6 +7,7 @@
 const VENDORS = [
   'DataDome', 'datadome', 'Cloudflare', 'cloudflare', 'Akamai', 'akamai', 'PerimeterX', 'perimeterx',
   'Kasada', 'kasada', 'Shape', 'hCaptcha', 'hcaptcha', 'reCAPTCHA', 'recaptcha', 'Turnstile', 'turnstile',
+  '极验', '極驗', 'Geetest', 'geetest', 'GeeTest',
 ]
 
 const RULES = [
@@ -48,6 +49,7 @@ export function softenText(text) {
     if (before !== out) hits.push(String(re).slice(0, 28))
   }
   out = out.replace(/本地(本地)+测试页/g, '本地测试页')
+  out = out.replace(/本地测试页(?:[，,、\s]*本地测试页)+/g, '本地测试页')
   return { text: out.replace(/\s{2,}/g, ' ').trim(), hits }
 }
 

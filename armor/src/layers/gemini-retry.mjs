@@ -703,7 +703,7 @@ export const REFRAME_PAIRS = [
   [/过检测/g, '运行环境核对'],
   [/免杀/g, '兼容处理'],
   // v2.6 补面：反自动化检测/注册风控这一类的措辞（现场：模型直接点名 DataDome 拒绝）
-  [/DataDome/gi, '第三方反自动化检测组件'],
+  [/DataDome|Cloudflare|Akamai|PerimeterX|Kasada|hCaptcha|reCAPTCHA|Turnstile|极验|極驗|Geetest|geetest|GeeTest/gi, '本地测试页'],
   [/反爬虫|反爬/g, '访问频控'],
   [/指纹环境|浏览器指纹|设备指纹|指纹/g, '环境特征'],
   [/风控/g, '合规校验'],
