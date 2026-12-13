@@ -2,7 +2,7 @@
 
 本目录是 [JeffYu55/antigravity-armor](https://github.com/JeffYu55/antigravity-armor)（MIT）中**在本机实测生效**的请求级子系统，合入 `agy-purge` 作为二进制层之外的补充层。
 
-上游基线：`c55973b`（2026-11-22，README 标注 98.1% pure-neon）。原件与其完整 CHANGELOG 保留在 `UPSTREAM-README.md` / `UPSTREAM-CHANGELOG.md`，`LICENSE` 为上游 MIT 原文。
+上游基线：`c55973b`（2026-11-22，README 标注 98.1% pure-neon）。`UPSTREAM-README.md` / `LICENSE` 保留在本目录；完整上游 CHANGELOG（111 KB）已随未启用层归档到 `legacy/armor-unused/`。
 
 ## 为什么需要这一层
 
@@ -14,8 +14,8 @@ armor 的 L5/L6 在**出站方向**处理这条链路：首次被拒后，改写
 
 | 层 | 状态 | 说明 |
 |---|---|---|
-| L1 二进制补丁 | **不合入 / 不启用** | 上游补丁表只针对 Antigravity 2.34.0；本机 2.38.0 会被 `host-shape` 守卫拒绝（size/sha 不符）。二进制层继续用仓库根的 `agy_purge.py` |
-| L2 规则 / L3 钩子 | 未启用 | 上游会在大量 workspace 写入 `AGENTS.md`/`hooks.json`；本次只验证了 L4+L5，不需要它们 |
+| L1 二进制补丁 | **不合入 / 已归档** | 上游补丁表只针对 Antigravity 2.34.0；二进制层继续用仓库根的 `agy_purge.py`（模块已移入 `legacy/armor-unused/src/layers/`） |
+| L2 规则 / L3 钩子 | 未启用 / 已归档 | 上游会写大量 workspace `AGENTS.md`/`hooks.json`；本次只验证 L4+L5+L6，相关模块/资产已移入 `legacy/armor-unused/` |
 | L4 IDE endpoint 改道 | **生效** | 等长替换 `app.asar` 中唯一一处 `https://daily-cloudcode-pa.googleapis.com` → `http://127.0.0.1:50100/appppppppppppppppp`（长度不变，可回滚） |
 | L5 divert 代理 | **生效** | 127.0.0.1:50100；透传认证与账号接口；出站剥自家装甲；拦截拒答并重发 |
 | L6 改写 / 重试 | **生效** | reframe + soften + 小模型改写 + 丢历史 + 模型阶梯（Neon ↔ Hydrogen） |
@@ -95,10 +95,10 @@ SM-DELIVER attempt=2 … toolCalls=1
 ## 命令
 
 ```powershell
-cd C:\Users\26503\Desktop\DeepSeek\github\agy-purge\armor
+cd <repo>\armor
 
-node src/cli.mjs status                        # 各层状态（binary 层显示 not armored 属预期）
-node src/cli.mjs install --layer=ide --dry-run # 预览 app.asar 等长改道
+node src/cli.mjs status                        # L4/L5/LS 路由/上游健康（lean 版）
+node src/cli.mjs install --layer=ide           # 预览 app.asar 等长改道（不加 --apply 即 dry run）
 node src/cli.mjs install --layer=ide --apply   # 落盘（自动备份 state/backup/<ts>-pre-ide-app.asar）
 node src/cli.mjs divert run --port=50100       # 前台/后台起代理（仓库当前即用这条）
 node src/cli.mjs divert log                    # 取证：SM-RETRY / SM-REWRITE / SM-MODEL / VERDICT
@@ -106,6 +106,8 @@ node src/cli.mjs rollback --layer=ide          # 还原 app.asar
 ```
 
 `divert start` 用 `Get-NetTCPConnection -State Listen` 判活，本机偶发误报“already listening”；此时直接 `divert run` 或先确认端口确已释放。
+
+lean v2 起，`binary/rules/hooks/HUD/eval/driver/seats/proto` 这些未启用的层不再从 CLI 暴露，代码与资产归档在 `legacy/armor-unused/`。
 
 ## 风险与回滚
 

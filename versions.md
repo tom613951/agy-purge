@@ -14,6 +14,11 @@
 
 目标文件：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`，`230,495,896 B`（2.40.0）。
 
+## 仓库归档（2026-12-13）
+
+- 历史版本规则表 / 精确映射（2.34.0–2.38.0，含严格档）移到 [legacy/versions/](legacy/versions/)，根目录只保留当前 2.40.0 与上一版 2.39.0 的表。
+- armor 未启用层（L1 二进制 / L2 规则 / L3 钩子 / HUD / eval / driver / seats / proto）移到 [legacy/armor-unused/](legacy/armor-unused/)；armor 只保留 L4/L5/L6 的 runtime 模块与精简 CLI。
+
 ## 台账
 
 | 日期 | Antigravity | LS 构建 CL | 原始 exe sha256 | 打补丁后 sha256 | 规则数 | 命中 / 区间 | 结果 |

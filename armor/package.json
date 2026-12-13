@@ -7,15 +7,9 @@
     "aarmor": "./src/cli.mjs"
   },
   "scripts": {
-    "test": "node test/run.mjs",
-    "test:one": "node scripts/run-one.mjs",
     "status": "node src/cli.mjs status",
-    "verify": "node src/cli.mjs verify",
-    "ensure": "node src/cli.mjs ensure",
-    "uninstall": "node src/cli.mjs uninstall",
-    "install": "node src/cli.mjs install --dry-run",
+    "install": "node src/cli.mjs install --layer=ide",
     "divert": "node src/cli.mjs divert start",
-    "eval": "node src/cli.mjs eval report",
     "probe": "node src/cli.mjs probe measure"
   },
   "engines": {

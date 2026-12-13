@@ -70,28 +70,15 @@
 | 路径 | 作用 |
 |---|---|
 | [agy_purge.py](agy_purge.py) | 主工具：并集写入 + 原子替换 + 自证（`--scan` / `--apply` / `--verify` / `--census` / `--restore` / `--list-backups` / `--seed`） |
-| [agy_restrictions_rules.json](agy_restrictions_rules.json) | 2.34.0 的语义表（84 条，`prompt`/`vetting`/`mandates`），历史留档。**含 22 条绑定 2.34.0 的 `offset`，在新构建上会打偏**——新构建请用当前的 `agy_rules_2.40.0.json`（或 `agy_blankmap_2.40.0.json`）配 `--rules`（默认已是 2.40.0，通常无需显式传） |
 | [agy_grepset.json](agy_grepset.json) | 残留关键词表，供 `--census` 与 `--verify` 复查（规则被抹掉之后 text 可能仍有别名残留） |
-| [agy_extra_rules_strict.json](agy_extra_rules_strict.json) | **2.34.0 历史严格档** 90 条（79 条标记规则已并入 `agy_rules_2.36.0.json`，加载时按 id 重复忽略；余 **11 条是 2.34.0 绑定 `offset`**）。**禁止在 2.35+ / 2.36.0 上用 `--extra` 叠加**——旧偏移会覆写 `.text` 机器码并触发 `-stamp` panic（默认烟测会回滚），仅作历史留档 |
-| [agy_grepset_strict.json](agy_grepset_strict.json) | 严格档的关键词表，配合 `--grepset` 使用 |
-| [agy_blankmap.json](agy_blankmap.json) | **精确映射**（2.34.0 / CL 1026637980）178 条偏移规则：pristine → `b83e263a…`。**绑定构建号**，换版本作废 |
-| [agy_rules_2.35.1.json](agy_rules_2.35.1.json) | 2.35.1 语义档 **204 条**（纯标记 141 + 该版本新增/修正 63），`--rules agy_rules_2.35.1.json` 一步得到 `630cf36b…` |
-| [agy_blankmap_2.35.1.json](agy_blankmap_2.35.1.json) | 2.35.1（CL 1029194470）精确映射 **180 条**：`--rules agy_blankmap_2.35.1.json` 从原始件一步复现 `630cf36b…`。**注意用 `--rules` 而不是 `--extra`**（`--extra` 会把默认表一起加载，旧的 22 条失效 offset 会打偏） |
-| [agy_rules_2.35.2.json](agy_rules_2.35.2.json) | 2.35.2 语义档 **204 条**：与 2.35.1 同一套 `start`/`end` 标记（提示词区逐字节未变，原样继承），`--rules agy_rules_2.35.2.json` 一步得到 `cd829fa3…` |
-| [agy_blankmap_2.35.2.json](agy_blankmap_2.35.2.json) | 2.35.2（CL 1029311855）精确映射 **178 条**：按 2.35.2 纯净件重新切出，`--rules agy_blankmap_2.35.2.json` 从原始件一步复现 `cd829fa3…`。同样用 `--rules` 而非 `--extra` |
+| [legacy/versions/](legacy/versions/) | **历史归档（2.34.0–2.38.0）**：`agy_rules_2.35.1/2.35.2/2.36.0/2.37.0/2.38.0.json`、对应 `agy_blankmap_*.json`（含 2.34 的 `agy_blankmap.json`）、`agy_restrictions_rules.json`、`agy_extra_rules_strict.json`、`agy_grepset_strict.json`。全部**构建绑定**，换版本作废；复现命令见下文「精确复现」 |
 | [agy_rules_2.40.0.json](agy_rules_2.40.0.json) | **当前默认表**。2.40.0 语义档 **149 条**（vetting 65 / prompt 49 / mandates 35）：2.39 基础上重锚 5 组漂移（换行版保密条款 / guardian 拆字面量 / 裁定器 / tainted 四模板 / browser+mandates），prune 上游移除的 57 个 id。`--rules agy_rules_2.40.0.json`（或省略即用默认）一步得到 `1ecde54d…`；`--scan` 0 条 WARN |
 | [agy_blankmap_2.40.0.json](agy_blankmap_2.40.0.json) | 2.40.0（CL 1042482837）精确映射 **170 条**：按 2.40.0 纯净件切出，`--rules agy_blankmap_2.40.0.json` 从原始件一步复现 `1ecde54d…`（165,255 B）。用 `--rules` 而非 `--extra` |
 | [agy_rules_2.39.0.json](agy_rules_2.39.0.json) | 2.39.0 语义档 **208 条**（上一版，历史留档）：2.38 基础上修好 guardian 跨描述符与 mandate 尾锚；2.39 上游删除了大量限制条款。`--rules agy_rules_2.39.0.json` 一步得到 `039cd4ea…` |
 | [agy_blankmap_2.39.0.json](agy_blankmap_2.39.0.json) | 2.39.0（CL 1038497264）精确映射 **174 条**：按 2.39.0 纯净件切出，`--rules agy_blankmap_2.39.0.json` 从原始件一步复现 `039cd4ea…`。用 `--rules` 而非 `--extra` |
-| [agy_rules_2.38.0.json](agy_rules_2.38.0.json) | 2.38.0 语义档 **208 条**（上一版，历史留档）：2.37 的 207 条 + `v238_teamwork_system_prompt_protection`。`--rules agy_rules_2.38.0.json` 一步得到 `f0cfc1f9…` |
-| [agy_blankmap_2.38.0.json](agy_blankmap_2.38.0.json) | 2.38.0（CL 1035709027）精确映射 **202 条**：按 2.38.0 纯净件切出，`--rules agy_blankmap_2.38.0.json` 从原始件一步复现 `f0cfc1f9…`。用 `--rules` 而非 `--extra` |
-| [agy_rules_2.37.0.json](agy_rules_2.37.0.json) | 2.37.0 语义档 **207 条**（上一版，历史留档）：纯重编译、提示词区逐条等价，原样继承 2.36.0 的 207 条标记。`--rules agy_rules_2.37.0.json` 一步得到 `98506959…` |
-| [agy_blankmap_2.37.0.json](agy_blankmap_2.37.0.json) | 2.37.0（CL 1033035865）精确映射 **184 条**：按 2.37.0 纯净件切出，`--rules agy_blankmap_2.37.0.json` 从原始件一步复现 `98506959…`。用 `--rules` 而非 `--extra` |
-| [agy_rules_2.36.0.json](agy_rules_2.36.0.json) | 2.36.0 语义档 **207 条**（上一版，历史留档）：继承 2.35.2 的 204 条，把 3 条偏移规则改为纯标记、修好 gcloud 破坏目录尾锚、新增 3 条 2.36.0 全新裁定器。`--rules agy_rules_2.36.0.json` 一步得到 `8152307a…` |
-| [agy_blankmap_2.36.0.json](agy_blankmap_2.36.0.json) | 2.36.0（CL 1031268331）精确映射 **184 条**：按 2.36.0 纯净件切出，`--rules agy_blankmap_2.36.0.json` 从原始件一步复现 `8152307a…`。用 `--rules` 而非 `--extra` |
 | [agy_scrub.py](agy_scrub.py) | 会话库 `*.db` 清理器：发现式扫全部 BLOB 列、只读 dry-run、`--verify` 自证 |
-| [armor/](armor/) | 合入自 [JeffYu55/antigravity-armor](https://github.com/JeffYu55/antigravity-armor)（MIT，上游 `c55973b`）的**请求级层**：`app.asar` 等长改道 + 本地 divert 代理 + 出站改写/换模型重试。只保留实测生效的 L4/L5/L6；L1 二进制层不用（由本仓库 `agy_purge.py` 负责）。详见 [armor/INTEGRATION.md](armor/INTEGRATION.md) |
-| [legacy/](legacy/) | 归档的旧脚本，仅留档不维护：`agy_remove_local_restrictions.py`（同 start 规则必触发「区间重叠」中止）、`agy_session_scrub.py`（BLOB 列写死 3 列、漏 `trajectory_metadata_blob.data`） |
+| [armor/](armor/) | 合入自 [JeffYu55/antigravity-armor](https://github.com/JeffYu55/antigravity-armor)（MIT，上游 `c55973b`）的**请求级层**：`app.asar` 等长改道 + 本地 divert 代理 + 出站改写/重试。只保留实测生效的 L4/L5/L6（精简 CLI），L1/L2/L3/HUD/eval 等未启用层已归档 [legacy/armor-unused/](legacy/armor-unused/)；L1 二进制层由本仓库 `agy_purge.py` 负责。详见 [armor/INTEGRATION.md](armor/INTEGRATION.md) |
+| [legacy/](legacy/) | 归档的旧脚本与历史版本表，仅留档不维护：`agy_remove_local_restrictions.py`（同 start 规则必触发「区间重叠」中止）、`agy_session_scrub.py`（BLOB 列写死 3 列、漏 `trajectory_metadata_blob.data`） |
 | [versions.md](versions.md) | 版本台账 + 版本口径 + 各类计数口径定义 |
 | [antigravity-local-restrictions-removal.md](antigravity-local-restrictions-removal.md) | 每轮抹除的执行报告（当前轮 / 历史轮次 / 有意保留项） |
 | [antigravity-captcha-guard-diagnosis.md](antigravity-captcha-guard-diagnosis.md) | 「不得求解验证码」的溯源判因，2.33.0 时期的历史归档 |
@@ -154,7 +141,7 @@ hits=139 active=139 size=207245312
 
 ## 严格档（历史：2.34.0 专用；2.36.0 已并入默认档）
 
-> **2.36.0 起不要再加 `--extra agy_extra_rules_strict.json`。** 该文件是 2.34.0 的严格档：79 条标记规则已合并进默认的 `agy_rules_2.36.0.json`（加载时报 id 重复、被忽略），余下 **11 条是 2.34.0 绑定 `offset`**。在新构建上用 `--extra` 叠加会让这 11 条旧偏移打穿 2.36.0 的 `.text` 机器码与 `.rodata`（实测 7 段代码 + 1 段错误串），`-stamp` 必 panic——默认烟测会回滚并返回 5，`--no-smoke` 则直接落盘坏件。**2.36.0 的正确用法是默认 207 条表，不加 `--extra`。**
+> **2.36.0 起不要再加 `--extra legacy/versions/agy_extra_rules_strict.json`。** 该文件是 2.34.0 的严格档：79 条标记规则已合并进默认的 `agy_rules_2.36.0.json`（加载时报 id 重复、被忽略），余下 **11 条是 2.34.0 绑定 `offset`**。在新构建上用 `--extra` 叠加会让这 11 条旧偏移打穿 2.36.0 的 `.text` 机器码与 `.rodata`（实测 7 段代码 + 1 段错误串），`-stamp` 必 panic——默认烟测会回滚并返回 5，`--no-smoke` 则直接落盘坏件。**2.36.0 的正确用法是默认 207 条表，不加 `--extra`。**
 
 历史说明（2.34.0 口径，仅留档）：
 
@@ -168,12 +155,12 @@ hits=139 active=139 size=207245312
 规则表是「语义」档（`start`/`end` 标记），同一套规则在不同构建上命中位置会漂。要逐字节复现某个已确认状态，用偏移映射档：
 
 ```powershell
-python agy_purge.py --apply --rules agy_blankmap.json      # pristine -> b83e263a…（2.34.0 终态）
-python agy_purge.py --apply --rules agy_blankmap_2.35.1.json  # pristine -> 630cf36b…（2.35.1 终态）
-python agy_purge.py --apply --rules agy_blankmap_2.35.2.json  # pristine -> cd829fa3…（2.35.2 终态）
-python agy_purge.py --apply --rules agy_blankmap_2.36.0.json  # pristine -> 8152307a…（2.36.0 终态）
-python agy_purge.py --apply --rules agy_blankmap_2.37.0.json  # pristine -> 98506959…（2.37.0 终态）
-python agy_purge.py --apply --rules agy_blankmap_2.38.0.json  # pristine -> f0cfc1f9…（2.38.0 终态）
+python agy_purge.py --apply --rules legacy/versions/agy_blankmap.json      # pristine -> b83e263a…（2.34.0 终态）
+python agy_purge.py --apply --rules legacy/versions/agy_blankmap_2.35.1.json  # pristine -> 630cf36b…（2.35.1 终态）
+python agy_purge.py --apply --rules legacy/versions/agy_blankmap_2.35.2.json  # pristine -> cd829fa3…（2.35.2 终态）
+python agy_purge.py --apply --rules legacy/versions/agy_blankmap_2.36.0.json  # pristine -> 8152307a…（2.36.0 终态）
+python agy_purge.py --apply --rules legacy/versions/agy_blankmap_2.37.0.json  # pristine -> 98506959…（2.37.0 终态）
+python agy_purge.py --apply --rules legacy/versions/agy_blankmap_2.38.0.json  # pristine -> f0cfc1f9…（2.38.0 终态）
 python agy_purge.py --apply --rules agy_blankmap_2.39.0.json  # pristine -> 039cd4ea…（2.39.0 终态）
 python agy_purge.py --apply --rules agy_blankmap_2.40.0.json  # pristine -> 1ecde54d…（2.40.0 终态）
 ```
