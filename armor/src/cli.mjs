@@ -142,7 +142,10 @@ async function status() {
   ])
   // 上游健康判读（v1.7.5）：401/429/503 三类故障在 status 里直接说清楚，
   // 免得「Agent terminated due to error」被误当成装甲失效。
-  rows.push(['key ' + cfg.divert.keyRef, resolveKey(cfg, cfg.divert.keyRef) ? 'resolved' : 'MISSING', '~/.dsh/.credentials.yaml refs'])
+  // sameModel / passThrough 不读 key（只用上游 Gemini），别再显示一个假的 MISSING 行。
+  if (cfg.divert.keyRef && !cfg.divert.sameModel && !cfg.divert.passThrough) {
+    rows.push(['key ' + cfg.divert.keyRef, resolveKey(cfg, cfg.divert.keyRef) ? 'resolved' : 'MISSING', '~/.dsh/.credentials.yaml refs'])
+  }
 
   const divertLog = join(cfg.logDir, 'divert.log')
   let upWarn = null
@@ -165,7 +168,7 @@ async function status() {
   }
   // 第三类致命组合（v1.8.4）：代理活着但 key 缺失 —— 降级为仅透传，登录能用，
   // 但所有改道请求 503。此前这个状态直接起不来（崩溃循环），现在至少要让人看见降级了。
-  if (divertUp && !resolveKey(cfg, cfg.divert.keyRef)) {
+  if (divertUp && cfg.divert.keyRef && !cfg.divert.sameModel && !cfg.divert.passThrough && !resolveKey(cfg, cfg.divert.keyRef)) {
     console.log('\n⚠ divert 在降级运行（缺 ' + cfg.divert.keyRef + '）：登录/账号接口照常，改道请求一律 503。')
     console.log('  把 key 加回 ~/.dsh/.credentials.yaml refs（参考 .bak 备份）或设置同名环境变量，然后 divert stop && divert start。')
   }

@@ -27,6 +27,14 @@ armor 的 L5/L6 在**出站方向**处理这条链路：首次被拒后，改写
 - divert 仍从仓库内副本运行；`http://127.0.0.1:50100/` 有响应。
 - 借鉴上游 PR#6（未并入 main）：`gemini-retry.mjs` 改写段增加 `&& d.rewriteModel` 开关，避免未配置改写模型时每次重试多发一次上游调用。
 
+## 2026-12-13 2.40.0 宿主核对 + 无 kuaipao（same-model）模式
+
+- Antigravity 2.40.0 安装同样把 `app.asar` 覆盖回官方：`daily-cloudcode-pa` ×1、`127.0.0.1:50100` ×0。锚点仍唯一，`install --layer=ide --apply` 等长改道可重打（备份在 `state/backup/*-pre-ide-app.asar`）。
+- **不再使用 kuaipao 后端**：full-divert 的 `target/model/keyRef` 仅留占位（`target` 指回上游、`keyRef` 置空），实际走 `sameModel: true` 车道 —— 请求全程发给上游 Gemini（`daily-cloudcode-pa`），拒答时在同模型/同族内重采样 + reframe + soften +（可选）小模型改写后重发；`handleSameModel` 与 `rewritePrompt` 都只用上游，**不需要 KUAIPAOGLM_API_KEY**。
+- 模型档位按本机账号目录只选 hydrogen 家族（四个账号都有；neon 只有部分账号有，避免 404）：`rewriteModel=gemini-4-hydrogen-low`、`escalateModels=[gemini-4-hydrogen-medium, gemini-4-hydrogen-high]`、`modelRemap={}`、`maxAttempts=3`。
+- 代码微调（vendored）：`divert.mjs` 的缺 key 警告与 `cli.mjs status` 的 key 行只在 full-divert（非 sameModel/passThrough）显示，避免无 kuaipao 模式下的假告警。
+- 验收：`aarmor status` → `ide armored` / `divert LISTENING`（same-model）/ 无 key 行；客户端启动前清 `ELECTRON_RUN_AS_NODE`。
+
 ## 2.38.0 适配结论（本机实测）
 
 - `app.asar` 端点锚点仍为 1 处，等长改道可用。

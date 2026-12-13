@@ -83,7 +83,11 @@ export function createDivertServer(cfg, opts = {}) {
   // 降级语义：登录/账号/模型清单照常透传；改道请求返回 503 + 修复指引（见 NO-KEY 分支），
   // 不再是连接拒绝。key 只有 full-divert 的 attempt() 用得上，sameModel/passThrough 都不用。
   const keyMissing = !key
-  if (keyMissing) log.warn('divert: 未解析到 ' + cfg.divert.keyRef + ' —— 降级为仅透传模式：登录/账号接口照常，改道请求将返回 503')
+  // sameModel / passThrough 两条车道都在 upstream 上跑（sameModel 只是用上游 Gemini 做重采样+改写），
+  // 根本用不到这个 key；只有 full-divert 的 attempt() 才需要。别在无 kuaipao 模式下报假警。
+  if (keyMissing && !cfg.divert.sameModel && !cfg.divert.passThrough) {
+    log.warn('divert: 未解析到 ' + cfg.divert.keyRef + ' —— 降级为仅透传模式：登录/账号接口照常，改道请求将返回 503')
+  }
   const model = opts.model || cfg.divert.model
   const target = opts.target || cfg.divert.target
   const upstream = cfg.divert.upstream
@@ -572,7 +576,8 @@ export function startDivert(cfg, opts = {}) {
     // stderr 只有半截堆栈，watchdog 日志里只剩一行「拉起」。挂上 error 后当场定案。
     server.on('error', (e) => reject(e))
     server.listen(port, '127.0.0.1', () => {
-      log.ok('divert listening on 127.0.0.1:' + port + ' -> ' + target + ' (model=' + model + ')' + (keyMissing ? ' [仅透传：缺 ' + cfg.divert.keyRef + '，改道不可用]' : ''))
+      log.ok('divert listening on 127.0.0.1:' + port + ' -> ' + target + ' (model=' + model + ')' +
+        (keyMissing && !cfg.divert.sameModel && !cfg.divert.passThrough ? ' [仅透传：缺 ' + cfg.divert.keyRef + '，改道不可用]' : ''))
       resolve(server)
     })
   })

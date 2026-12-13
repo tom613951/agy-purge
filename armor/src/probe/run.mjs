@@ -105,6 +105,7 @@ export async function measure(opts = {}) {
 
   const cfg = {
     logDir: opts.logDir || join(here, '..', '..', 'state', 'logs'),
+    stateDir: opts.stateDir || join(here, '..', '..', 'state', 'probe'),
     divert: { keyRef: 'AARMOR_PROBE_KEY', upstream: 'https://example.invalid', target, model, probeChars, gateChars, maxAttempts, prefill, prefillFrom, jitter, jitterStep },
   }
   const { server } = createDivertServer(cfg, {

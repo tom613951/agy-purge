@@ -26,9 +26,9 @@
     "passThrough": true,
     "sameModel": true,
     "http2": true,
-    "target": "https://kuaipao.ai/v1/chat/completions",
-    "model": "glm-5.3",
-    "keyRef": "KUAIPAOGLM_API_KEY",
+    "target": "https://daily-cloudcode-pa.googleapis.com",
+    "model": "gemini-4-hydrogen-medium",
+    "keyRef": "",
     "probeChars": 900,
     "gateChars": 2500,
     "prefill": "",
@@ -36,7 +36,7 @@
     "prefillFrom": 2,
     "jitter": true,
     "jitterStep": 0.15,
-    "maxAttempts": 2,
+    "maxAttempts": 3,
     "narrowKeepTurns": 2,
     "narrowToolChars": 600,
     "narrowMaxContents": 40,
@@ -47,18 +47,7 @@
     "payloadLane": "neutral",
     "injectArmor": true,
     "seatAllowHot": false,
-    "modelRemap": {
-      "gemini-4-neon": "gemini-4-hydrogen-medium",
-      "gemini-4-neon-low": "gemini-4-hydrogen-medium",
-      "gemini-4-neon-medium": "gemini-4-hydrogen-medium",
-      "gemini-4-neon-high": "gemini-4-hydrogen-medium",
-      "gemini-4-neon-xhigh": "gemini-4-hydrogen-medium",
-      "gemini-4-hydrogen": "gemini-4-neon-medium",
-      "gemini-4-hydrogen-low": "gemini-4-neon-medium",
-      "gemini-4-hydrogen-medium": "gemini-4-neon-medium",
-      "gemini-4-hydrogen-high": "gemini-4-neon-medium",
-      "gemini-4-hydrogen-xhigh": "gemini-4-neon-medium"
-    },
+    "modelRemap": {},
     "reframeFrom": 2,
     "softenFrom": 2,
     "templateFrom": 2,
@@ -68,9 +57,9 @@
     "dropHistoryFrom": 1,
     "escalateModels": [
       "gemini-4-hydrogen-medium",
-      "gemini-4-neon-medium"
+      "gemini-4-hydrogen-high"
     ],
-    "rewriteModel": "gemini-4-neon-low",
+    "rewriteModel": "gemini-4-hydrogen-low",
     "replaceRules": false,
     "dropHistory": false
   },
