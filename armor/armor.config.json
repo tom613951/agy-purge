@@ -61,7 +61,7 @@
     ],
     "rewriteModel": "gemini-4-hydrogen-low",
     "replaceRules": false,
-    "dropHistory": false
+    "dropHistory": true
   },
   "controller": {
     "maxInjectionsPerTurn": 2,
