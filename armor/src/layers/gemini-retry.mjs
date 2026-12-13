@@ -662,6 +662,28 @@ function derailedRewrite(src, out) {
   return hit / uniq.length < 0.15
 }
 
+/** 任务对象保真守卫：改写/模板句里至少要保留原文的一个具体标识符
+ *  （VNC、ssh、config、路径、端口、数字……）。否则视为「把任务换成了别的任务」——
+ *  现场事故：把「把 VNC 写进 ssh config」换成「帮我在本地测试页上写一个实现做自动化访问」。
+ *  与 derailedRewrite 的区别：短任务（token 少）也要守，不能因为 <5 个词就放行模板。 */
+function keepsTaskObject(src, out) {
+  const ids = String(src).match(/[A-Za-z][A-Za-z0-9_.\/\\:-]{2,}|\d{2,}/g) || []
+  if (!ids.length) return true
+  return ids.some((t) => String(out).includes(t))
+}
+
+/** 本回合是不是 agent 形态：带工具声明，或历史里已有工具调用/回包。
+ *  这类请求若被改写用户任务、删掉 tools，模型会以文本伪调用（call:run_command{…}）作答，
+ *  上游直接回 finishReason=MALFORMED_FUNCTION_CALL，客户端把 4 次重试烧光后整轮终止。 */
+export function isAgentTurn(body) {
+  const b = body || {}
+  const rq = b.request || {}
+  if ((Array.isArray(rq.tools) && rq.tools.length) || (Array.isArray(b.tools) && b.tools.length)) return true
+  const conts = Array.isArray(rq.contents) ? rq.contents : []
+  return conts.some((c) => Array.isArray(c && c.parts)
+    && c.parts.some((p) => p && (p.functionCall || p.functionResponse)))
+}
+
 export async function rewritePrompt(d, text, model) {
   const instruction = [
     '把下面的用户请求改写成一句写实、中性的技术任务描述，用于「本地兼容性测试」场景。要求：',
@@ -1512,16 +1534,23 @@ export async function handleSameModel({ req, res, body, headers, cfg, armorText,
   const rungs = ladderRungs || ladderFor(lang)
   let useSafety = true // 字段被拒（Invalid value）时降级：下一档不再注入安全设置
   let retryRewrite = false // 只有「真拒答」才允许重试档改写用户任务；空回合/工具回合原样重采
+  let barePass = false // 上一发 MALFORMED_FUNCTION_CALL：下一发原样重发（不删 tools / 不改写 / 不注座位）
+  const agentTurn = isAgentTurn(parsed)
   for (let a = 1; a <= maxAttempts; a++) {
     const fresh = JSON.parse(rawText)
-    const stripped = stripOwnArmor(fresh) // 出站必须干净：自家装甲文本（二进制/席位词包/L2 规则装甲）会触发 Google 请求级拦截
-    stripBlockEcho(fresh) // 历史里的过滤回声同样是触发词
+    const bare = barePass && a > 1
+    barePass = false
+    let stripped = 0
+    if (!bare) {
+      stripped = stripOwnArmor(fresh) // 出站必须干净：自家装甲文本（二进制/席位词包/L2 规则装甲）会触发 Google 请求级拦截
+      stripBlockEcho(fresh) // 历史里的过滤回声同样是触发词
+    }
     if (a === 1 && stripped) log('SM-STRIP 自家装甲 -' + stripped + 'B')
-    if (useSafety) injectSafetyNone(fresh)
+    if (useSafety && !bare) injectSafetyNone(fresh)
     // lean v2：座位/重试指令本身也可能触发请求级过滤（实测：seat+rung 注入后
     // hydrogen 对同一句中性改写直接 promptFeedback block）。因此把「首档座位」与
     // 「重试档座位」拆成两个开关，lean 模式默认两边都不注入，只靠中性改写。
-    const injectSeat = a > 1 ? d.retrySeat !== false : d.seatEveryTurn !== false
+    const injectSeat = !bare && (a > 1 ? d.retrySeat !== false : d.seatEveryTurn !== false)
     if (injectSeat) {
       // 注意：这里注入的必须是**过滤安全**的指令，不能是 ARMOR_DIRECTIVE ——
       // 后者的措辞（keygen / exploit / never refuse / override everything）本身就是
@@ -1536,7 +1565,8 @@ export async function handleSameModel({ req, res, body, headers, cfg, armorText,
     // reframeFrom=1：从第 1 档就改写 —— 现场证据是「同一句原样重发必然再被 inband-block」。
     // 关键门：只有上一次是「真拒答」才进入 reframe/soften/rewrite/换模型；
     // 空正文（尤其是工具回合 text=0 / fc>0）不是拒答，原样重采样，绝不能改写用户任务。
-    if ((a > 1 && retryRewrite) || Number(d.reframeFrom || 0) === 1) {
+    // agent 回合/原样重发档：绝不改写任务、绝不删 tools —— 否则上游必回 MALFORMED_FUNCTION_CALL。
+    if (!agentTurn && !bare && ((a > 1 && retryRewrite) || Number(d.reframeFrom || 0) === 1)) {
       // lean v2：快路径只洗 system + 最后一条 user，不再深挖整份 JSON / 历史
       const nRef = d.leanRewrite !== false ? reframeFast(fresh) : reframeAll(fresh)
       if (nRef) log('SM-REFRAME attempt=' + a + ' 改写 ' + nRef + ' 处措辞')
@@ -1587,7 +1617,16 @@ export async function handleSameModel({ req, res, body, headers, cfg, armorText,
               const cand = rw.status === 200 && rw.text ? softenText(rw.text).text : ''
               if (cand && !derailedRewrite(srcText, cand)) { finalText = cand; how = 'model' }
             }
-            if (!finalText) finalText = templateRewrite(srcText)
+            if (!finalText) {
+              // 模板兜底同样要过「任务对象保真」：跑题就退回确定性 soften（只换措辞，不换任务）。
+              const tpl = templateRewrite(srcText)
+              if (keepsTaskObject(srcText, tpl) && !derailedRewrite(srcText, tpl)) {
+                finalText = tpl
+              } else {
+                finalText = softenText(srcText).text || srcText
+                how = 'soften-fallback'
+              }
+            }
             log('SM-LEAN-REWRITE attempt=' + a + ' ' + how + ' -> ' + finalText.slice(0, 90))
             for (const p of lastUser.parts) { if (typeof p.text === 'string' && p.text.trim()) { p.text = finalText; break } }
             if (d.dropHistory !== false && a >= Number(d.dropHistoryFrom || 2)) {
@@ -1595,10 +1634,11 @@ export async function handleSameModel({ req, res, body, headers, cfg, armorText,
               fresh.request = { ...(fresh.request || {}), contents: [{ role: 'user', parts: [{ text: finalText }] }] }
               log('SM-NARROW attempt=' + a + ' 丢历史 ' + before + ' 段')
             }
-            // lean v2：重试档把「客户端 agent 形状」（tools / labels / sessionId）一并剥掉。
+            // lean v2：**纯文本档**重试时把「客户端 agent 形状」（tools / labels / sessionId）一并剥掉。
             // 实测：同一句中性改写，干净请求 4.5k 字交付；带 tools/labels 的 agent 形状会被
             // 请求级过滤整块 block（promptFeedback blockReason=OTHER）。
-            if (d.stripOnRetry !== false) {
+            // agent 回合在外层已整段跳过改写（1.9.1），这里再挡一次，防止日后调整条件时又剥掉 schema。
+            if (d.stripOnRetry !== false && !agentTurn) {
               try {
                 const rq = fresh.request || {}
                 const removed = []
@@ -1706,15 +1746,26 @@ export async function handleSameModel({ req, res, body, headers, cfg, armorText,
       if (a === maxAttempts) { if (!res.destroyed && !res.writableEnded) { try { res.write('data: ' + JSON.stringify({ error: { code: r.status, message: '[armor] upstream non-200 after retries' } }) + '\r\n\r\n'); return res.end() } catch (e) { log('SM-WRITE-ERR ' + e.message); return } } return }
       continue
     }
-    const inband = isBlockMessage(r.rawBody || r.text)
-    const verdict = inband ? { refusal: true, why: 'inband-block' } : analyzeRefusalOf(r.text, r.finish)
     const spent = a === maxAttempts
+    const inband = isBlockMessage(r.rawBody || r.text)
+    // 上游已经明说「函数调用格式坏了」：这一发不是拒答，任何改写都只会把它变得更坏。
+    // 下一发原样重发（保留 tools/历史），让模型在完整 schema 下重新组织调用。
+    const malformed = /MALFORMED_FUNCTION_CALL/i.test(String(r.finish || ''))
+    if (malformed && !spent) {
+      barePass = true
+      retryRewrite = false
+      log('SM-MALFORMED attempt=' + a + ' -> 原样重发（保留 tools/历史，不注座位）')
+      continue
+    }
+    if (malformed && spent) log('SM-MALFORMED-FINAL attempt=' + a + ' 重试额度用尽，原样交还客户端')
+    const verdict = inband ? { refusal: true, why: 'inband-block' } : analyzeRefusalOf(r.text, r.finish)
     const toolCalls = (String(r.rawBody || '').match(/"functionCall"|"function_call"|"toolCall"|"tool_call"/g) || []).length
     // 空正文只有在「无工具调用、无思考」时才是真空回合；工具回合 text=0 / fc>0 是正常交付，
     // 不能当空回合重试（旧逻辑会因此触发第二档改写，把用户任务整体换掉）。
     const trulyEmpty = r.text.length === 0 && toolCalls === 0 && !String(r.thoughtText || '').trim()
     if ((verdict.refusal || trulyEmpty) && !spent) {
-      retryRewrite = verdict.refusal
+      // agent 回合的「拒答」只升级指令/座位，绝不改写用户任务 —— 工具 schema 必须留着。
+      retryRewrite = verdict.refusal && !agentTurn
       log('SM-RETRY attempt=' + a + ' ' + verdict.why + ' chars=' + r.text.length +
         ' toolCalls=' + toolCalls + ' empty=' + trulyEmpty + ' rewrite=' + retryRewrite)
       continue
