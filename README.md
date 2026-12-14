@@ -7,12 +7,19 @@
 | 项 | 值 |
 |---|---|
 | 目标文件 | `%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe` |
-| 基线 | Antigravity `2.40.0` / Electron `44.9.1` / LS 构建 `CL 1042482837`（built 2026-12-12 07:09:37 +0800） |
-| 文件大小 | `230,495,896 B`（比 2.39.0 大 7,274,496 B） |
-| 原始件 sha256 | `9120f81fc34ad378eabe75d378384c25397c9d8c1a58cc0de1538afad9e49489` |
-| 当前抹除后 sha256 | `1ecde54dc05521f288f9d261fdba1e699cd78bdc334e75e0294afe0cd2740790`（170 区间 / 165,255 B） |
-| 规则 | 语义档 149 条（`agy_rules_2.40.0.json`，vetting 65 / prompt 49 / mandates 35）/ 精确映射 170 条（`agy_blankmap_2.40.0.json`） |
+| 基线 | Antigravity `2.40.1` / Electron `44.9.1` / LS 构建 `CL 1044234510`（built 2026-12-15 03:05:05 +0800） |
+| 文件大小 | `230,508,696 B`（比 2.40.0 大 12,800 B） |
+| 原始件 sha256 | `ba3ffebc12424e1232275f1b64f5b580ccd0fa7faef214943442697865748feb` |
+| 当前抹除后 sha256 | `eb0e5795e34a1edfd0f68da268319605f0ec85bce52ab65f3d667ea4da680e5c`（170 区间 / 165,255 B） |
+| 规则 | 语义档 149 条（`agy_rules_2.40.1.json`，vetting 65 / prompt 49 / mandates 35）/ 精确映射 170 条（`agy_blankmap_2.40.1.json`） |
 | 运行环境 | Python 3，纯标准库（本机实测 3.12.14） |
+
+### 2.40.1 适配要点（2026-12-15）
+
+- 2.40.1 是补丁版：LS `230,508,696 B`（+12,800 vs 2.40.0），CL `1044234510`，built `2026-12-15 03:05:05 +0800`；Electron 仍 `44.9.1`。
+- 提示词区与 2.40.0 等价：149 条规则命中 **263 / 170 区间 / 165,255 B**，WARN 0。语义表原样继承为 `agy_rules_2.40.1.json`；按新构建重切 `agy_blankmap_2.40.1.json`（170 条，由 pristine `ba3ffebc…` 生成）。
+- 升级覆盖了旧补丁：先退出客户端再 `--apply`。备份 `ba3ffebc…orig`，终态 `eb0e5795…`；`-stamp` exit=0，`--verify active=0 starts_left=0 grepset_left=0`。
+- L4 同步重打：`app.asar` 内 `daily ×0 / 127.0.0.1:50100 ×1`；重启客户端加载 patched LS。
 
 ### 2.40.0 适配要点（2026-12-12）
 

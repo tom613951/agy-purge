@@ -3,6 +3,22 @@
 目标：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`
 方式：规则表驱动的等长空格覆盖，长度 / PE / Go rodata 偏移零变动
 
+## 2.40.1 轮次（2026-12-15）
+
+```text
+Antigravity 2.40.1 / Electron 44.9.1 / LS CL 1044234510（built 2026-12-15 03:05:05 +0800）
+原始 exe sha256  ba3ffebc12424e1232275f1b64f5b580ccd0fa7faef214943442697865748feb（= agy-purge-backup\language_server.exe.ba3ffebc.orig）
+打补丁后         eb0e5795e34a1edfd0f68da268319605f0ec85bce52ab65f3d667ea4da680e5c
+size             230,508,696 B 不变（比 2.40.0 大 12,800 B）   MZ/PE 完好   -stamp exit=0（CL 1044234510）
+命中 263 / 并集区间 170 / 抹除 165,255 B
+自证             active=0 starts_left=0 grepset_left=0 → PASS（--scan 0 WARN）
+规则             语义档 149 条（agy_rules_2.40.1.json）/ 精确映射 170 条（agy_blankmap_2.40.1.json）
+```
+
+- 2.40.1 是补丁版：提示词区与 2.40.0 **逐规则等价**（263 命中 / 170 区间 / 165,255 B，WARN 0）；语义表原样继承，仅按新构建重切偏移映射。
+- 升级覆盖了旧补丁；退出客户端后 `--apply`，先备份 pristine `ba3ffebc…`，再生成 `eb0e5795…`。
+- L4 同步重打：`app.asar` `daily ×0 / 127.0.0.1:50100 ×1`；重启客户端加载 patched LS。
+
 ## 2.40.0 轮次（2026-12-12）
 
 ```text
