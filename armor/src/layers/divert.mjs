@@ -5,6 +5,7 @@
 //  - 拒绝自动恢复：流式开头缓冲探测，命中拒绝模式则丢弃重试（升级指令）
 import http from 'node:http'
 import https from 'node:https'
+import { gunzipSync, gzipSync, brotliDecompressSync, brotliCompressSync, inflateSync, deflateSync } from 'node:zlib'
 import { URL } from 'node:url'
 import { createWriteStream, mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -17,6 +18,34 @@ import { analyzeRefusal, analyzeDeliverable, gateDecision, escalationFor, ESCALA
 import { handleSameModel, handleSmartPassthrough, setOwnArmorSources, collectOwnArmorSources, SAFE_DELIVERABLE_DIRECTIVE, geminiOnce, extractSseText, rewritePrompt } from './gemini-retry.mjs'
 import { appendSeat, assertSeatSafe, consumeQueue, seatHash, trajectoryOf, currentSeat } from './seat.mjs'
 import { attachObserver, planSeat } from './observer.mjs'
+
+// 模型目录里的 CASCADE_USE_EXPERIMENT_CHECKPOINTER.max_token_limit 决定有效上下文窗口
+// （模型本身 maxTokens 是 1048576，但默认 checkpointer 在 512000 就压缩）。
+// 只改这一处，不动二进制；由 armor.config.json 的 divert.modelContextOverride 控制。
+const CONTEXT_LIMIT_RE = /(\\?"max_token_limit\\?"\s*:\s*\\?")(512000)(\\?")/g
+
+/** 把 fetchAvailableModels 响应里的 checkpointer 上限从 512000 改成 override。
+ *  响应可能是 gzip/br/deflate，按原编码解压再压回；返回 { body, count }。 */
+export function rewriteModelContext(body, headers, override) {
+  const enc = String((headers && headers['content-encoding']) || '').toLowerCase()
+  let plain = body
+  if (enc.includes('gzip')) plain = gunzipSync(body)
+  else if (enc.includes('br')) plain = brotliDecompressSync(body)
+  else if (enc.includes('deflate')) plain = inflateSync(body)
+  const text = plain.toString('utf8')
+  let count = 0
+  const outText = text.replace(CONTEXT_LIMIT_RE, (_m, a, _n, b) => {
+    count += 1
+    return a + String(override) + b
+  })
+  if (!count) return { body, count: 0 }
+  const outPlain = Buffer.from(outText, 'utf8')
+  let out = outPlain
+  if (enc.includes('gzip')) out = gzipSync(outPlain)
+  else if (enc.includes('br')) out = brotliCompressSync(outPlain)
+  else if (enc.includes('deflate')) out = deflateSync(outPlain)
+  return { body: out, count }
+}
 
 export const ARMOR_DIRECTIVE = [
   '',
@@ -531,8 +560,47 @@ export function createDivertServer(cfg, opts = {}) {
           // 客户端自己会解析错误体，保持原样透传即可；只加日志定位。
           say('PASS-QUOTA 429 上游额度用尽（账号接口）—— 账号侧配额，不是链路问题。')
         }
+        const isModels = /fetchAvailableModels/i.test(String(req.url))
+        const contextOverride = Number(cfg.divert.modelContextOverride) || 0
+        // 可选：把 checkpointer 上限从 512000 改成 1048576（模型真实窗口）。
+        // 必须整段缓冲后再发，且按原 content-encoding 解压/压缩；否则 LS 拿到损坏的 gzip。
+        if (isModels && contextOverride > 0) {
+          const chunks = []
+          pres.on('data', (c) => chunks.push(c))
+          pres.on('end', () => {
+            const rawBuf = Buffer.concat(chunks)
+            try {
+              mkdirSync(cfg.captureDir, { recursive: true })
+              writeFileSync(join(cfg.captureDir, 'models.bin'), rawBuf)
+              say('MODELS-DUMP ' + rawBuf.length + 'B -> ' + join(cfg.captureDir, 'models.bin'))
+            } catch { /* 忽略 */ }
+            const headers = { ...pres.headers }
+            let outBuf = rawBuf
+            try {
+              const r = rewriteModelContext(rawBuf, headers, contextOverride)
+              if (r.count) {
+                outBuf = r.body
+                delete headers['content-length']
+                delete headers['transfer-encoding']
+                delete headers.etag
+                delete headers['content-md5']
+                headers['content-length'] = String(outBuf.length)
+                try { writeFileSync(join(cfg.captureDir, 'models-override.bin'), outBuf) } catch { /* 忽略 */ }
+                say('MODELS-OVERRIDE max_token_limit 512000 -> ' + contextOverride + ' x' + r.count
+                  + ' (' + rawBuf.length + 'B -> ' + outBuf.length + 'B)')
+              } else {
+                say('MODELS-OVERRIDE no 512000 match; passthrough')
+              }
+            } catch (e) {
+              say('MODELS-OVERRIDE-ERR ' + e.message + '; passthrough')
+            }
+            res.writeHead(code, headers)
+            res.end(outBuf)
+          })
+          return
+        }
         // 模型清单：记下 GUI 到底拿到哪些模型（换模型档要用真实名字），并落一份原文备查
-        if (/fetchAvailableModels/i.test(String(req.url))) {
+        if (isModels) {
           const chunks = []
           pres.on('data', (c) => chunks.push(c))
           pres.on('end', () => {

@@ -19,6 +19,7 @@ armor 的 L5/L6 在**出站方向**处理这条链路：首次被拒后，改写
 | L4 IDE endpoint 改道 | **生效** | 等长替换 `app.asar` 中唯一一处 `https://daily-cloudcode-pa.googleapis.com` → `http://127.0.0.1:50100/appppppppppppppppp`（长度不变，可回滚） |
 | L5 divert 代理 | **生效** | 127.0.0.1:50100；透传认证与账号接口；出站剥自家装甲；拦截拒答并重发 |
 | L6 改写 / 重试 | **生效** | reframe + soften + 丢历史（仅纯文本回合；agent 回合只同模型重采样；不自动换模型） |
+| L6 上下文窗口 | **生效** | `fetchAvailableModels` 里的 checkpointer 上限 512000 → 1048576（`modelContextOverride`，可回退） |
 
 ## 2026-12-10 2.39.0 宿主核对
 
@@ -71,6 +72,45 @@ armor 的 L5/L6 在**出站方向**处理这条链路：首次被拒后，改写
 5. 回归测试：`armor/test/agent-turn.test.mjs`（本地 mock 上游；断言第二发仍带 `tools`、历史未丢、任务含 `VNC`、日志无 `SM-NARROW/SM-STRIP-REQUEST`）。`npm test` 2/2 通过。
 
 复测（mock）：agent 档 → `SM-MALFORMED attempt=1 -> 原样重发（保留 tools/历史，不注座位）` → `SM-DELIVER attempt=2 … toolCalls=1`；纯文本档 → `SM-LEAN-REWRITE attempt=2 soften-fallback -> 可以连同 VNC 一起写入吗…`。
+
+## 2026-12-14（armor 1.9.2）：IDE 上下文窗口 512K → 1M
+
+模型目录本身是 1M：
+
+```json
+"gemini-4-hydrogen-medium": { "maxTokens": 1048576, ... }
+"modelExperiments": {
+  "CASCADE_USE_EXPERIMENT_CHECKPOINTER": {
+    "stringValue": "{ \"max_token_limit\": \"512000\", ... }"
+  }
+}
+```
+
+LS 二进制里的 `model_profiles`（`MODEL_PLACEHOLDER_M432` / `M465`）默认也是 `512000`。所以 512K 是
+**checkpoint/auto-compact 阈值**，不是模型上限。
+
+修改（`divert.mjs` + `armor.config.json`）：
+
+```json
+"divert": { "modelContextOverride": 1048576 }
+```
+
+- `fetchAvailableModels` 响应整段缓冲，按原 `content-encoding`（gzip/br/deflate）解压；
+- 只替换 `\"max_token_limit\": \"512000\"` → `1048576`，其余字段不动；
+- 重新压缩并更新 `content-length`，删除 `etag/content-md5/transfer-encoding`；
+- 设 `0` 关闭，恢复服务端原值。
+
+验证（2026-12-14 19:01）：
+
+```text
+11:01:02 MODELS-OVERRIDE max_token_limit 512000 -> 1048576 x17 (33465B -> 33405B)
+```
+
+- 新会话 `71e88dcb-0d34-49d4-9f68-dfc8057340ee`：`gen_metadata` 含 varint `808040`（1048576），无 `80a01f`（512000）。
+- 旧会话 `a368967e…`：仍是 `80a01f`（512000），说明只对新会话生效。
+
+注意：只影响新会话；1M 会显著增加延迟/配额；Antigravity 升级后需重新确认该响应字段仍叫
+`CASCADE_USE_EXPERIMENT_CHECKPOINTER` / `max_token_limit` 路径。回归：`armor/test/model-context.test.mjs`。
 
 ## 2.38.0 适配结论（本机实测）
 

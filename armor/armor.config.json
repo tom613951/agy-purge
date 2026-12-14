@@ -28,6 +28,7 @@
     "http2": true,
     "target": "https://daily-cloudcode-pa.googleapis.com",
     "model": "",
+    "modelContextOverride": 1048576,
     "keyRef": "",
     "probeChars": 900,
     "gateChars": 2500,
