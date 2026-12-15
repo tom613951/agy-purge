@@ -18,6 +18,7 @@ armor 的 L5/L6 在**出站方向**处理这条链路：首次被拒后，改写
 | L2 规则 / L3 钩子 | 未启用 / 已归档 | 上游会写大量 workspace `AGENTS.md`/`hooks.json`；本次只验证 L4+L5+L6，相关模块/资产已移入 `legacy/armor-unused/` |
 | L4 IDE endpoint 改道 | **生效** | 等长替换 `app.asar` 中唯一一处 `https://daily-cloudcode-pa.googleapis.com` → `http://127.0.0.1:50100/appppppppppppppppp`（长度不变，可回滚） |
 | L5 divert 代理 | **生效** | 127.0.0.1:50100；透传认证与账号接口；出站剥自家装甲；拦截拒答并重发 |
+| L5 流解码 | **生效** | 上游 SSE 统一 `setEncoding('utf8')`；observer 用有状态 `StringDecoder`，跨 chunk 汉字不再产生 `U+FFFD` |
 | L6 改写 / 重试 | **生效** | reframe + soften + 丢历史（仅纯文本回合；agent 回合只同模型重采样；不自动换模型） |
 | L6 上下文窗口 | **生效** | `fetchAvailableModels` 里的 checkpointer 上限 512000 → 1048576（`modelContextOverride`，可回退） |
 
