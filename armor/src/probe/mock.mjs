@@ -131,6 +131,7 @@ export function createMockUpstream({ bank, log = () => {}, chunkSize = 48 } = {}
   const stats = { requests: 0, rejectedPrefill: 0, emptyResponses: 0, byProbe: {} }
   const server = http.createServer((req, res) => {
     let buf = ''
+    req.setEncoding('utf8')
     req.on('data', (c) => (buf += c))
     req.on('end', () => {
       let body = {}

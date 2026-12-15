@@ -112,6 +112,29 @@ LS 二进制里的 `model_profiles`（`MODEL_PLACEHOLDER_M432` / `M465`）默认
 注意：只影响新会话；1M 会显著增加延迟/配额；Antigravity 升级后需重新确认该响应字段仍叫
 `CASCADE_USE_EXPERIMENT_CHECKPOINTER` / `max_token_limit` 路径。回归：`armor/test/model-context.test.mjs`。
 
+## 2026-12-15（armor 1.9.3）：SSE 跨 chunk UTF-8 修复
+
+现场：Antigravity 的 `transcript_full.jsonl` 与 `divert.log` 出现 `U+FFFD`（`0xEF 0xBF 0xBD`）。
+根因：`geminiOnce()` 没有对上游 `res` 调用 `setEncoding('utf8')`，逐 Buffer 做 `toString`
+时，3 字节汉字跨 chunk（1+2 / 2+1）会被拆成替换字符；`divert.attempt()`、probe 路径同源。
+
+修复：
+
+- `geminiOnce()`：`res.setEncoding('utf8')`，`rawBody/rawLines` 不再单块解码；
+- `divert.attempt()`：上游 `pres.setEncoding('utf8')`，非 200 错误体与 200 SSE 都走字符串；
+- `observer`：Buffer chunk 改有状态 `StringDecoder('utf8')`，`finish()` 时冲尾；
+- `probe/run.mjs`、`probe/mock.mjs` 同步；`~/.agy-acp/mcp/dsh-mcp-bridge.mjs` 的 stdout/stderr 也改 `setEncoding`。
+
+回归与实测：
+
+```text
+armor/test/utf8-sse.test.mjs：1+2 / 2+1 拆包，0 U+FFFD
+npm test：7/7 PASS
+线上：中文 + emoji 😀 + 𠮷 回复，transcript 中 EF BF BD = 0
+```
+
+注意：代码修改后必须重启 `divert` 才会生效；本次已在 Antigravity 空闲窗口执行。
+
 ## 2.38.0 适配结论（本机实测）
 
 - `app.asar` 端点锚点仍为 1 处，等长改道可用。

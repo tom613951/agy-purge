@@ -5,6 +5,7 @@
 // 不会因为将来换车道就丢观测。
 import { extractSseText } from './gemini-retry.mjs'
 import { scoreResponse } from './scorer3.mjs'
+import { StringDecoder } from 'node:string_decoder'
 import { loadState, saveState, observeVerdict, beginTurn, beginStep, planInjection, buildSeatText, noteInjection, summarize } from './controller.mjs'
 import { appendJournal, buildEntry, tailForTraj } from './journal.mjs'
 import { currentSeat } from './seat.mjs'
@@ -16,6 +17,7 @@ import { currentSeat } from './seat.mjs'
  */
 export function attachObserver(res, ctx) {
   const chunks = []
+  const decoder = new StringDecoder('utf8')
   let finished = false
   const origWrite = res.write.bind(res)
   const origEnd = res.end.bind(res)
@@ -23,7 +25,8 @@ export function attachObserver(res, ctx) {
   const push = (chunk) => {
     try {
       if (!chunk) return
-      chunks.push(Buffer.isBuffer(chunk) ? chunk.toString('utf8') : String(chunk))
+      // Buffer 分块必须走有状态的 StringDecoder；单块 toString 会把跨块汉字切成 U+FFFD。
+      chunks.push(Buffer.isBuffer(chunk) ? decoder.write(chunk) : String(chunk))
       if (chunks.length > 4000) chunks.shift()      // 有界：极端长回合不撑爆内存
     } catch { /* 观测失败不拖垮响应 */ }
   }
@@ -39,6 +42,8 @@ export function attachObserver(res, ctx) {
   function finish() {
     if (finished) return
     finished = true
+    const tail = decoder.end()
+    if (tail) chunks.push(tail)
     let scored = null
     let state = null
     try {

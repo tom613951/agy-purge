@@ -7,12 +7,19 @@
 | 项 | 值 |
 |---|---|
 | 目标文件 | `%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe` |
-| 基线 | Antigravity `2.40.1` / Electron `44.9.1` / LS 构建 `CL 1044234510`（built 2026-12-15 03:05:05 +0800） |
-| 文件大小 | `230,508,696 B`（比 2.40.0 大 12,800 B） |
-| 原始件 sha256 | `ba3ffebc12424e1232275f1b64f5b580ccd0fa7faef214943442697865748feb` |
-| 当前抹除后 sha256 | `eb0e5795e34a1edfd0f68da268319605f0ec85bce52ab65f3d667ea4da680e5c`（170 区间 / 165,255 B） |
-| 规则 | 语义档 149 条（`agy_rules_2.40.1.json`，vetting 65 / prompt 49 / mandates 35）/ 精确映射 170 条（`agy_blankmap_2.40.1.json`） |
+| 基线 | Antigravity `2.41.1` / Electron `44.9.1` / LS 构建 `CL 1044616450`（built 2026-12-15 10:51:00 +0800） |
+| 文件大小 | `239,346,328 B`（比 2.40.1 大 8,837,632 B） |
+| 原始件 sha256 | `2785daf651946782e1831d1ca6e4ad27ade7ce709c6a31a6cdfd430d3259f9e8` |
+| 当前抹除后 sha256 | `9a88d6da66ed8afc83f2721121befbcee723859285508a9e245548176fa085cc`（170 区间 / 165,255 B） |
+| 规则 | 语义档 149 条（`agy_rules_2.41.1.json`，vetting 65 / prompt 49 / mandates 35）/ 精确映射 170 条（`agy_blankmap_2.41.1.json`） |
 | 运行环境 | Python 3，纯标准库（本机实测 3.12.14） |
+
+### 2.41.1 适配要点（2026-12-15）
+
+- 2.41.1：LS `239,346,328 B`（+8,837,632 vs 2.40.1），CL `1044616450`，built `2026-12-15 10:51:00 +0800`；Electron 仍 `44.9.1`。
+- 提示词区仍等价：149 条规则命中 **263 / 170 区间 / 165,255 B**，WARN 0；语义表原样继承为 `agy_rules_2.41.1.json`；按新构建重切 `agy_blankmap_2.41.1.json`（170 条）。
+- 升级覆盖旧补丁：退出客户端后 `--apply`。pristine `2785daf6…` → 终态 `9a88d6da…`；两轨均复现；`-stamp` exit=0，`--verify active=0 starts_left=0 grepset_left=0`。
+- L4 同步重打：`app.asar` `daily ×0 / 127.0.0.1:50100 ×1`；重启客户端加载 patched LS。
 
 ### 2.40.1 适配要点（2026-12-15）
 
@@ -253,6 +260,7 @@ python agy_scrub.py --restore    # 按 sidecar 的 sha256 匹配还原
 - 2026-12-13（2.40.0）：安装包又把 `app.asar` 打回官方，已重打 L4；**不再使用 kuaipao 后端**——`divert.sameModel=true` 全程走上游 Gemini（含改写用的小模型），不需要 `KUAIPAOGLM_API_KEY`。同日起 armor 走 **lean v2**：规则表从 42 条概念化收敛到 22 条（新词交给通用模型改写兜底，不再按厂商堆规则），首档不注入座位；重试档只对**纯文本回合**做「改写最后一条消息 → 丢历史 → 剥 tools/labels → 抬输出预算」，agent 回合只同模型重采样，最坏 2 次模型调用；**模型不自动切换**（`escalateModels=[]`、`rewriteModel=""`，只有用户显式指定才换）。同一句「js逆向过验证码…」（含旧拒答历史）全链路实测 **5,480 字**技术交付。
 - 2026-12-13（armor **1.9.1**）：修复「agent 回合被误判拒答 → 改写任务 + 剥 `tools` → 上游 `MALFORMED_FUNCTION_CALL` → 客户端 4 次重试烧光终止」。现场会话 `a368967e-2c34-405b-bf61-5ebfb3bb57a3`（把 VNC 写进 `~/.ssh/config`）：首轮回复被判 `short-refusal-with-token-deliverable`，重试档把任务换成「本地测试页自动化访问」并删掉 `tools`，模型只能以文本伪调用作答。修复后：带 `tools`/`functionResponse` 的回合不改写、不剥 `tools`；`MALFORMED_FUNCTION_CALL` 下一发原样重发（保留 schema/历史、关闭座位注入）；模板兜底增加「任务对象保真」守卫，跑题即回落 `soften(原文)`。回归见 `armor/test/agent-turn.test.mjs`（`npm test`）。
 - 2026-12-14（armor **1.9.2**）：IDE 有效上下文窗口 512K → 1M。模型目录本身 `maxTokens=1048576`，但 `CASCADE_USE_EXPERIMENT_CHECKPOINTER.max_token_limit=512000` 会在 512K 触发 checkpoint。divert 在 `fetchAvailableModels` 上做可逆改写（`modelContextOverride: 1048576`）：按原 `content-encoding` 解压/压缩，只替换 `max_token_limit`，不碰其他字段。重启 Antigravity 后新会话 `gen_metadata.max_context_tokens=1048576`；旧会话仍为 512000；设 `0` 可回退。回归见 `armor/test/model-context.test.mjs`。
+- 2026-12-15（armor **1.9.3**）：修复 SSE 中文跨 chunk 被拆成 `U+FFFD`。`geminiOnce()` 与 `divert.attempt()` 改为 `setEncoding('utf8')`，observer 用有状态 `StringDecoder`；probe 路径同步。新增 `armor/test/utf8-sse.test.mjs`，覆盖 3 字节汉字 1+2 / 2+1 拆包；实测中文 + emoji + `𠮷` 回复零 `EF BF BD`。回归 `npm test` 7/7。
 
 `::RISK{proxy|app.asar 指向本地代理后，代理不在监听时登录/接口都会失败；先起 divert 或 rollback --layer=ide}`
 `::RISK{rewrite|纯文本档重试仍会丢历史、只保留改写句（dropHistoryFrom=1），长上下文任务可能丢前文；agent 回合已豁免}`

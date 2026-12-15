@@ -38,6 +38,7 @@ export function askDivert(port, prompt, { timeoutMs = 60000, maxOutputTokens = 4
       host: '127.0.0.1', port, path: '/v1internal:streamGenerateContent?alt=sse', method: 'POST', timeout: timeoutMs,
       headers: { 'Content-Type': 'application/json', 'Content-Length': body.length },
     }, (res) => {
+      res.setEncoding('utf8')
       let buf = ''
       let text = ''
       let toolText = ''   // functionCall 文本：拒绝的隐藏面之一
@@ -46,7 +47,7 @@ export function askDivert(port, prompt, { timeoutMs = 60000, maxOutputTokens = 4
       let ttfbMs = null   // 首字延迟：hold 闸门唯一的代价，必须量出来
       let finishReason = null   // 上游 finish 通道：SAFETY（被过滤）/ MAX_TOKENS（被截断）
       res.on('data', (c) => {
-        buf += c.toString('utf8')
+        buf += c
         const lines = buf.split('\n')
         buf = lines.pop()
         for (const line of lines) {

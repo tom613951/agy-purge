@@ -1192,6 +1192,9 @@ export async function geminiOnce({ upstream, path, headers, bodyBuf, idleTimeout
   const rawLines = []
   let text = '', thoughtText = '', finish = '', buf = '', rawBody = ''
   await new Promise((resolve) => {
+    // 关键：按 utf8 解码流，而不是对每个 Buffer chunk 单独 toString。
+    // 汉字跨 chunk（1+2 / 2+1 字节）时，单块解码会产生 U+FFFD，并污染 rawLines。
+    res.setEncoding('utf8')
     res.on('data', (c) => {
       buf += c
       rawBody += c

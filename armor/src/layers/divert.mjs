@@ -186,6 +186,8 @@ export function createDivertServer(cfg, opts = {}) {
       host: u.hostname, port: u.port || undefined, path: u.pathname + (u.search || ''), method: 'POST', timeout: 300000,
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key, 'Content-Length': payload.length, Accept: 'text/event-stream' },
     }, (pres) => {
+      // 上游是文本协议（JSON / SSE）；按 utf8 解码，避免汉字跨 chunk 被单块 toString 切坏。
+      pres.setEncoding('utf8')
       if (pres.statusCode !== 200) {
         let e = ''
         pres.on('data', (c) => (e += c))
@@ -224,7 +226,7 @@ export function createDivertServer(cfg, opts = {}) {
         if (probe) res.write('data: ' + JSON.stringify(geminiEvent([{ text: probe }], { model })) + '\n\n')
       }
       pres.on('data', (chunk) => {
-        buf += chunk.toString('utf8')
+        buf += chunk
         const lines = buf.split('\n'); buf = lines.pop()
         for (const line of lines) {
           if (!line.startsWith('data:')) continue
