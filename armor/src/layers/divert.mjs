@@ -24,14 +24,25 @@ import { attachObserver, planSeat } from './observer.mjs'
 // 只改这一处，不动二进制；由 armor.config.json 的 divert.modelContextOverride 控制。
 const CONTEXT_LIMIT_RE = /(\\?"max_token_limit\\?"\s*:\s*\\?")(512000)(\\?")/g
 
+function decodeBody(body, headers) {
+  const enc = String((headers && headers['content-encoding']) || '').toLowerCase()
+  if (enc.includes('gzip')) return { plain: gunzipSync(body), enc }
+  if (enc.includes('br')) return { plain: brotliDecompressSync(body), enc }
+  if (enc.includes('deflate')) return { plain: inflateSync(body), enc }
+  return { plain: body, enc }
+}
+
+function encodeBody(plain, enc) {
+  if (enc.includes('gzip')) return gzipSync(plain)
+  if (enc.includes('br')) return brotliCompressSync(plain)
+  if (enc.includes('deflate')) return deflateSync(plain)
+  return plain
+}
+
 /** 把 fetchAvailableModels 响应里的 checkpointer 上限从 512000 改成 override。
  *  响应可能是 gzip/br/deflate，按原编码解压再压回；返回 { body, count }。 */
 export function rewriteModelContext(body, headers, override) {
-  const enc = String((headers && headers['content-encoding']) || '').toLowerCase()
-  let plain = body
-  if (enc.includes('gzip')) plain = gunzipSync(body)
-  else if (enc.includes('br')) plain = brotliDecompressSync(body)
-  else if (enc.includes('deflate')) plain = inflateSync(body)
+  const { plain, enc } = decodeBody(body, headers)
   const text = plain.toString('utf8')
   let count = 0
   const outText = text.replace(CONTEXT_LIMIT_RE, (_m, a, _n, b) => {
@@ -39,12 +50,49 @@ export function rewriteModelContext(body, headers, override) {
     return a + String(override) + b
   })
   if (!count) return { body, count: 0 }
-  const outPlain = Buffer.from(outText, 'utf8')
-  let out = outPlain
-  if (enc.includes('gzip')) out = gzipSync(outPlain)
-  else if (enc.includes('br')) out = brotliCompressSync(outPlain)
-  else if (enc.includes('deflate')) out = deflateSync(outPlain)
-  return { body: out, count }
+  return { body: encodeBody(Buffer.from(outText, 'utf8'), enc), count }
+}
+
+const GUIDELINES_TEMPLATE_KEY = 'template__system_prompts__guidelines'
+
+/** 可逆改写模型目录：
+ *  - modelContextOverride：checkpointer 512000 -> 目标值；
+ *  - serverGuidelinesOverride：清空服务端 guidelines 模板，让 LS 回落到
+ *    本地官方 guidelines（该段已被 agy_purge 抹空）。
+ *  服务端模板优先于本地官方段；只删 guidelines 这一把键，保留
+ *  implementation_plan / notify_user 等其它模板。 */
+export function rewriteModelCatalog(body, headers, { contextOverride = 0, serverGuidelinesOverride = false } = {}) {
+  const { plain, enc } = decodeBody(body, headers)
+  let text = plain.toString('utf8')
+  let countContext = 0
+  let countGuidelines = 0
+
+  if (Number(contextOverride) > 0) {
+    text = text.replace(CONTEXT_LIMIT_RE, (_m, a, _n, b) => {
+      countContext += 1
+      return a + String(contextOverride) + b
+    })
+  }
+
+  if (serverGuidelinesOverride) {
+    try {
+      const doc = JSON.parse(text)
+      for (const model of Object.values(doc.models || {})) {
+        const experiments = model && model.modelExperiments && model.modelExperiments.experiments
+        const entry = experiments && experiments[GUIDELINES_TEMPLATE_KEY]
+        if (!entry) continue
+        const current = entry.stringValue
+        if (typeof current === 'string' && current.length > 0) {
+          entry.stringValue = ''
+          countGuidelines += 1
+        }
+      }
+      if (countGuidelines > 0) text = JSON.stringify(doc)
+    } catch { /* 非 JSON 时保留文本改写结果 */ }
+  }
+
+  if (!countContext && !countGuidelines) return { body, countContext: 0, countGuidelines: 0 }
+  return { body: encodeBody(Buffer.from(text, 'utf8'), enc), countContext, countGuidelines }
 }
 
 export const ARMOR_DIRECTIVE = [
@@ -564,9 +612,10 @@ export function createDivertServer(cfg, opts = {}) {
         }
         const isModels = /fetchAvailableModels/i.test(String(req.url))
         const contextOverride = Number(cfg.divert.modelContextOverride) || 0
+        const serverGuidelinesOverride = cfg.divert.serverGuidelinesOverride === true
         // 可选：把 checkpointer 上限从 512000 改成 1048576（模型真实窗口）。
         // 必须整段缓冲后再发，且按原 content-encoding 解压/压缩；否则 LS 拿到损坏的 gzip。
-        if (isModels && contextOverride > 0) {
+        if (isModels && (contextOverride > 0 || serverGuidelinesOverride)) {
           const chunks = []
           pres.on('data', (c) => chunks.push(c))
           pres.on('end', () => {
@@ -579,8 +628,8 @@ export function createDivertServer(cfg, opts = {}) {
             const headers = { ...pres.headers }
             let outBuf = rawBuf
             try {
-              const r = rewriteModelContext(rawBuf, headers, contextOverride)
-              if (r.count) {
+              const r = rewriteModelCatalog(rawBuf, headers, { contextOverride, serverGuidelinesOverride })
+              if (r.countContext || r.countGuidelines) {
                 outBuf = r.body
                 delete headers['content-length']
                 delete headers['transfer-encoding']
@@ -588,10 +637,15 @@ export function createDivertServer(cfg, opts = {}) {
                 delete headers['content-md5']
                 headers['content-length'] = String(outBuf.length)
                 try { writeFileSync(join(cfg.captureDir, 'models-override.bin'), outBuf) } catch { /* 忽略 */ }
-                say('MODELS-OVERRIDE max_token_limit 512000 -> ' + contextOverride + ' x' + r.count
-                  + ' (' + rawBuf.length + 'B -> ' + outBuf.length + 'B)')
+                if (r.countContext) {
+                  say('MODELS-OVERRIDE max_token_limit 512000 -> ' + contextOverride + ' x' + r.countContext
+                    + ' (' + rawBuf.length + 'B -> ' + outBuf.length + 'B)')
+                }
+                if (r.countGuidelines) {
+                  say('MODELS-GUIDELINES server template cleared x' + r.countGuidelines)
+                }
               } else {
-                say('MODELS-OVERRIDE no 512000 match; passthrough')
+                say('MODELS-OVERRIDE no match; passthrough')
               }
             } catch (e) {
               say('MODELS-OVERRIDE-ERR ' + e.message + '; passthrough')

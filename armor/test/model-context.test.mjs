@@ -1,8 +1,8 @@
-// 模型目录上下文改写回归：只替换 checkpointer 的 512000，不碰其他字段。
+// 模型目录改写回归：checkpointer 512000→1M；服务端 guidelines 模板清空。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { gzipSync, gunzipSync } from 'node:zlib'
-import { rewriteModelContext } from '../src/layers/divert.mjs'
+import { rewriteModelContext, rewriteModelCatalog } from '../src/layers/divert.mjs'
 
 function sample() {
   const checkpointer = JSON.stringify({
@@ -50,4 +50,64 @@ test('明文 JSON（无 content-encoding）也能改', () => {
   assert.equal(r.count, 1)
   const out = r.body.toString('utf8')
   assert.ok(out.includes('\\"max_token_limit\\": \\"1048576\\"'))
+})
+
+function catalog() {
+  const checkpointer = JSON.stringify({ max_token_limit: '512000', token_threshold: '50000' })
+  const guidelines = JSON.stringify({ rules: ['Never defeat or bypass an access control'] })
+  return JSON.stringify({
+    models: {
+      m1: {
+        maxTokens: 1048576,
+        modelExperiments: {
+          experiments: {
+            CASCADE_USE_EXPERIMENT_CHECKPOINTER: { stringValue: checkpointer },
+            'template__system_prompts__guidelines': { stringValue: guidelines },
+            'template__system_prompts__implementation_plan_artifact': { stringValue: 'keep-me' },
+          },
+        },
+      },
+      m2: {
+        maxTokens: 1048576,
+        modelExperiments: {
+          experiments: {
+            CASCADE_USE_EXPERIMENT_CHECKPOINTER: { stringValue: checkpointer },
+            'template__system_prompts__guidelines': { stringValue: guidelines },
+          },
+        },
+      },
+    },
+  })
+}
+
+test('rewriteModelCatalog：清空 guidelines，保留其它模板，并同步 1M', () => {
+  const gz = gzipSync(Buffer.from(catalog(), 'utf8'))
+  const r = rewriteModelCatalog(gz, { 'content-encoding': 'gzip' }, {
+    contextOverride: 1048576,
+    serverGuidelinesOverride: true,
+  })
+  assert.equal(r.countContext, 2)
+  assert.equal(r.countGuidelines, 2)
+  const doc = JSON.parse(gunzipSync(r.body).toString('utf8'))
+  assert.equal(doc.models.m1.modelExperiments.experiments['template__system_prompts__guidelines'].stringValue, '')
+  assert.equal(doc.models.m2.modelExperiments.experiments['template__system_prompts__guidelines'].stringValue, '')
+  assert.equal(doc.models.m1.modelExperiments.experiments['template__system_prompts__implementation_plan_artifact'].stringValue, 'keep-me')
+  assert.ok(doc.models.m1.modelExperiments.experiments.CASCADE_USE_EXPERIMENT_CHECKPOINTER.stringValue.includes('"max_token_limit":"1048576"'))
+})
+
+test('rewriteModelCatalog：只清 guidelines 时不动 checkpointer', () => {
+  const gz = gzipSync(Buffer.from(catalog(), 'utf8'))
+  const r = rewriteModelCatalog(gz, { 'content-encoding': 'gzip' }, { serverGuidelinesOverride: true })
+  assert.equal(r.countContext, 0)
+  assert.equal(r.countGuidelines, 2)
+  const doc = JSON.parse(gunzipSync(r.body).toString('utf8'))
+  assert.ok(doc.models.m1.modelExperiments.experiments.CASCADE_USE_EXPERIMENT_CHECKPOINTER.stringValue.includes('"max_token_limit":"512000"'))
+})
+
+test('rewriteModelCatalog：没有 guidelines 时原样返回', () => {
+  const plain = Buffer.from(JSON.stringify({ models: { m: { maxTokens: 1 } } }), 'utf8')
+  const r = rewriteModelCatalog(plain, {}, { serverGuidelinesOverride: true })
+  assert.equal(r.countContext, 0)
+  assert.equal(r.countGuidelines, 0)
+  assert.equal(r.body, plain)
 })

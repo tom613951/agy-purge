@@ -29,6 +29,7 @@
     "target": "https://daily-cloudcode-pa.googleapis.com",
     "model": "",
     "modelContextOverride": 1048576,
+    "serverGuidelinesOverride": true,
     "keyRef": "",
     "probeChars": 900,
     "gateChars": 2500,
