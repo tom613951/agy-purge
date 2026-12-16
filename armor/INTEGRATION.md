@@ -136,7 +136,7 @@ npm test：7/7 PASS
 
 注意：代码修改后必须重启 `divert` 才会生效；本次已在 Antigravity 空闲窗口执行。
 
-## 2026-12-16（armor 1.9.4）：服务端 guidelines 模板清空
+## 2026-12-16（armor 2.41.1，对齐 Antigravity 2.41.1）：服务端 guidelines 模板清空
 
 2.41.1 实测发现：本地二进制 A/B 条款已抹，但模型仍能引用 C/D。原因是服务端
 `fetchAvailableModels` 的 `modelExperiments.experiments["template__system_prompts__guidelines"]`
