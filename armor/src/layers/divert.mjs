@@ -702,6 +702,8 @@ export function startDivert(cfg, opts = {}) {
     server.listen(port, '127.0.0.1', () => {
       log.ok('divert listening on 127.0.0.1:' + port + ' -> ' + target + ' (model=' + model + ')' +
         (keyMissing && !cfg.divert.sameModel && !cfg.divert.passThrough ? ' [仅透传：缺 ' + cfg.divert.keyRef + '，改道不可用]' : ''))
+      log.info('divert timeouts: idle=' + (Number(cfg.divert.idleTimeoutMs) || 180000) + 'ms total='
+        + (Number(cfg.divert.totalTimeoutMs) || 900000) + 'ms')
       resolve(server)
     })
   })

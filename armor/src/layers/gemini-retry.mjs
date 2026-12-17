@@ -1176,12 +1176,13 @@ export async function relayHttp2({ origin, path, headers, buf, connectTimeoutMs 
 }
 
 /** 一次采样：发请求、收完整 SSE，返回 { status, rawLines, text, thoughtText, finish } */
-export async function geminiOnce({ upstream, path, headers, bodyBuf, idleTimeoutMs = 45000, totalTimeoutMs = 240000 }) {
+export async function geminiOnce({ upstream, path, headers, bodyBuf, idleTimeoutMs = 180000, totalTimeoutMs = 900000 }) {
   const u = new URL(upstream)
   const mod = await httpMod(u)
   const res = await new Promise((resolve, reject) => {
     // idle 超时：实测上游会「连接建立但不回一个字节」地挂着（UI 就停在 Working）。
-    // 45s 没有任何数据就读作失败，交给阶梯换模型/改写，而不是无限等。
+    // 默认 180s：466k token 的大上下文 prefill 首字节可能超过 45s（2026-12-16 现场
+    // 1349dbb4 连续 idle-timeout-45000ms）。小请求不受影响，仍由 HTTP 层尽快返回。
     const preq = mod.request({ host: u.hostname, port: u.port || 443, path, method: 'POST', timeout: idleTimeoutMs, headers: { ...headers, host: u.hostname, 'content-length': Buffer.byteLength(bodyBuf) } }, resolve)
     const hardTimer = setTimeout(() => { try { preq.destroy(Object.assign(new Error('total-timeout ' + totalTimeoutMs + 'ms'), { code: 'ETIMEDOUT' })) } catch { /* 忽略 */ } }, totalTimeoutMs)
     preq.on('timeout', () => { try { preq.destroy(Object.assign(new Error('idle-timeout ' + idleTimeoutMs + 'ms'), { code: 'ETIMEDOUT' })) } catch { /* 忽略 */ } })
@@ -1525,6 +1526,8 @@ export function safeOrArmor(armorText) {
 export async function handleSameModel({ req, res, body, headers, cfg, armorText, ladderRungs, log = () => {} }) {
   const d = cfg.divert || {}
   const maxAttempts = d.maxAttempts || 3
+  const idleTimeoutMs = Number(d.idleTimeoutMs) > 0 ? Number(d.idleTimeoutMs) : 180000
+  const totalTimeoutMs = Number(d.totalTimeoutMs) > 0 ? Number(d.totalTimeoutMs) : 900000
   const prefill = d.prefill || ''
   const prefillFrom = d.prefillFrom == null ? 2 : d.prefillFrom
   let parsed
@@ -1714,7 +1717,7 @@ export async function handleSameModel({ req, res, body, headers, cfg, armorText,
     const bodyBuf = Buffer.from(JSON.stringify(fresh), 'utf8') // 原地改：顶层 project / requestId 必须原样带出
     let r
     try {
-      r = await geminiOnce({ upstream: d.upstream, path, headers, bodyBuf })
+      r = await geminiOnce({ upstream: d.upstream, path, headers, bodyBuf, idleTimeoutMs, totalTimeoutMs })
     } catch (e) {
       log('SM-TIMEOUT attempt=' + a + ' ' + e.message + ' -> 换档重试')
       if (a === maxAttempts) {

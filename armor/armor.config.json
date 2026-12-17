@@ -39,6 +39,8 @@
     "jitter": true,
     "jitterStep": 0.15,
     "maxAttempts": 2,
+    "idleTimeoutMs": 180000,
+    "totalTimeoutMs": 900000,
     "narrowKeepTurns": 2,
     "narrowToolChars": 600,
     "narrowMaxContents": 40,
