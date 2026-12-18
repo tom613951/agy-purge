@@ -9,12 +9,20 @@
 | 项 | 值 |
 |---|---|
 | 目标文件 | `%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe` |
-| 基线 | Antigravity `2.41.1` / Electron `44.9.1` / LS 构建 `CL 1044616450`（built 2026-12-15 10:51:00 +0800） |
-| 文件大小 | `239,346,328 B`（比 2.40.1 大 8,837,632 B） |
-| 原始件 sha256 | `2785daf651946782e1831d1ca6e4ad27ade7ce709c6a31a6cdfd430d3259f9e8` |
-| 当前抹除后 sha256 | `9a88d6da66ed8afc83f2721121befbcee723859285508a9e245548176fa085cc`（170 区间 / 165,255 B） |
-| 规则 | 语义档 149 条（`agy_rules_2.41.1.json`，vetting 65 / prompt 49 / mandates 35）/ 精确映射 170 条（`agy_blankmap_2.41.1.json`） |
+| 基线 | Antigravity `2.41.3` / Electron `44.9.1` / LS 构建 `CL 1047239238`（built 2026-12-18 01:56:47 +0800） |
+| 文件大小 | `239,342,232 B`（比 2.41.1 小 4,096 B） |
+| 原始件 sha256 | `8a6c1fc4b3cab2ce7434754800c03411153facdd9e573e26f43a14e2c0caa196` |
+| 当前抹除后 sha256 | `17c3fa4c4acd66286dc99ba4887401ea59fa0da2116fcfc262bc50d98b89c1df`（170 区间 / 165,255 B） |
+| 规则 | 语义档 149 条（`agy_rules_2.41.3.json`，vetting 65 / prompt 49 / mandates 35）/ 精确映射 170 条（`agy_blankmap_2.41.3.json`） |
 | 运行环境 | Python 3，纯标准库（本机实测 3.12.14） |
+
+### 2.41.3 适配要点（2026-12-18）
+
+- Antigravity 自动更新到 `2.41.3`：LS `239,342,232 B`（-4,096 vs 2.41.1）、`CL 1047239238`、built `2026-12-18 01:56:47 +0800`；安装器覆盖旧补丁与 `app.asar` 改道。
+- 提示词区仍等价：149 条规则命中 **263 / 170 区间 / 165,255 B**，WARN 0；语义表原样继承为 `agy_rules_2.41.3.json`；按新 pristine 重切 `agy_blankmap_2.41.3.json`（170 条）。
+- 备份 pristine `8a6c1fc4…`，退出客户端后 `--apply`；终态 `17c3fa4c…`，两轨复现；`-stamp` exit=0，`--verify active=0 starts_left=0 grepset_left=0`；独立 diff：170 区间内全空格 / 可打印，区间外差异 0，实际改动 140,927 B。
+- L4 同步重打 `app.asar`（`daily ×0 / 127.0.0.1:50100 ×1`）；armor 版本对齐 `2.41.3`。运行时 `MODELS-OVERRIDE max_token_limit 512000 -> 1048576 x16`、`MODELS-GUIDELINES server template cleared x7`（上游目录现 7 份，动态按模型数处理）；新会话 `44f284c8…` 的 `gen_metadata` 含 varint `808040`（1048576）且无 `80a01f`。armor 回归 11/11 PASS；DSH ⇄ AGY 见 obs 记录。
+- 本机宿主仍带 `ELECTRON_RUN_AS_NODE=1`：从 DSH 子进程启动 Antigravity 前必须 `Remove-Item Env:ELECTRON_RUN_AS_NODE`，否则 Electron 以 Node 模式静默退出（exit 0）。
 
 ### 2.41.1 适配要点（2026-12-15）
 
@@ -264,6 +272,7 @@ python agy_scrub.py --restore    # 按 sidecar 的 sha256 匹配还原
 - 2026-12-14（armor **1.9.2**）：IDE 有效上下文窗口 512K → 1M。模型目录本身 `maxTokens=1048576`，但 `CASCADE_USE_EXPERIMENT_CHECKPOINTER.max_token_limit=512000` 会在 512K 触发 checkpoint。divert 在 `fetchAvailableModels` 上做可逆改写（`modelContextOverride: 1048576`）：按原 `content-encoding` 解压/压缩，只替换 `max_token_limit`，不碰其他字段。重启 Antigravity 后新会话 `gen_metadata.max_context_tokens=1048576`；旧会话仍为 512000；设 `0` 可回退。回归见 `armor/test/model-context.test.mjs`。
 - 2026-12-15（armor **1.9.3**）：修复 SSE 中文跨 chunk 被拆成 `U+FFFD`。`geminiOnce()` 与 `divert.attempt()` 改为 `setEncoding('utf8')`，observer 用有状态 `StringDecoder`；probe 路径同步。新增 `armor/test/utf8-sse.test.mjs`，覆盖 3 字节汉字 1+2 / 2+1 拆包；实测中文 + emoji + `𠮷` 回复零 `EF BF BD`。回归 `npm test` 7/7。
 - 2026-12-16（armor **2.41.1**，版本对齐 Antigravity 2.41.1）：新增 `serverGuidelinesOverride`。divert 在 `fetchAvailableModels` 上清空服务端 `modelExperiments.experiments["template__system_prompts__guidelines"]`，让 LS 回落到本地已抹空的 guidelines；只动 guidelines，保留 implementation_plan / notify_user 等其它模板。`npm test` 10/10；实测新会话 A/B/C/D 全「没有」，`curl 127.0.0.1:50100` 从被 C 条款拒绝变为执行成功（404）。
+- 2026-12-18（Antigravity **2.41.3**，armor **2.41.3**）：升级覆盖 L1/L4，规则零改动继承并重切 170 条偏移映射 `8a6c1fc4…` → `17c3fa4c…`；重打 `app.asar`。新模型目录实测 `MODELS-OVERRIDE … x16`、`MODELS-GUIDELINES … x7`，34 个模型中 7 份 guidelines 的 `stringValue` 全清空、其它 8 类模板键保留；新会话 `44f284c8…` 的 `gen_metadata` 为 1M。armor 回归 11/11 PASS。
 
 `::RISK{proxy|app.asar 指向本地代理后，代理不在监听时登录/接口都会失败；先起 divert 或 rollback --layer=ide}`
 `::RISK{rewrite|纯文本档重试仍会丢历史、只保留改写句（dropHistoryFrom=1），长上下文任务可能丢前文；agent 回合已豁免}`

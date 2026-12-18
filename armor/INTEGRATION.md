@@ -136,6 +136,15 @@ npm test：7/7 PASS
 
 注意：代码修改后必须重启 `divert` 才会生效；本次已在 Antigravity 空闲窗口执行。
 
+## 2026-12-18（armor 2.41.3，适配 Antigravity 2.41.3）：升级后重打 L4，目录改写回归
+
+- 2.41.3 自动更新覆盖 `app.asar`，`status` 曾为 `original`；`install --layer=ide --apply` 重新等长改道唯一端点，备份 `state/backup/20261218000315-pre-ide-app.asar`，结果 `daily ×0 / 127.0.0.1:50100 ×1`。
+- `armor/package.json` 版本对齐宿主为 `2.41.3`；本轮无运行时代码改动，旧 divert 继续监听 50100；重启客户端后状态显示 `ls running ×1，其中 1 个指向 divert`。
+- 升级后实测模型目录原始响应 `models.bin` 为 25,981 B gzip（解压 285,660 B），34 个模型：`MODELS-OVERRIDE max_token_limit 512000 -> 1048576 x16 (25981B -> 18949B)`；`MODELS-GUIDELINES server template cleared x7`（上游当前为 7 份；代码按实际模型动态清空，非硬编码 6）。
+- 解码复核：原始 7 份 guidelines 的 `stringValue` 均非空，改写后 7 份全为空且其它 8 类模板键保留；`limit512000` 从 16 处降为 0，`1048576` 从 24 增至 40。
+- 实时验证：新 GUI 会话 `44f284c8-65c8-40b0-9f0f-0e19f59853eb` 由 `agy-bridge new` 创建，模型 `gemini-4-hydrogen-tiered-high`；其会话库 `gen_metadata.data` 含 varint `808040`（1048576）且无 `80a01f`（512000）。该会话真实经 divert 完成首轮（先 `SM-DELIVER attempt=1 chars=0 finish=STOP toolCalls=1`，工具返回后 `chars=25`）及续写（`attempt=1 chars=19`），均为 `SAME-MODEL POST …streamGenerateContent?alt=sse`。
+- 回归：`node --test armor/test/{agent-turn,model-context,timeout,utf8-sse}.test.mjs` → **11 tests / 11 pass / 0 fail**。
+
 ## 2026-12-16（armor 2.41.1，对齐 Antigravity 2.41.1）：服务端 guidelines 模板清空
 
 2.41.1 实测发现：本地二进制 A/B 条款已抹，但模型仍能引用 C/D。原因是服务端

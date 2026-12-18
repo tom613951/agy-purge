@@ -3,6 +3,22 @@
 目标：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`
 方式：规则表驱动的等长空格覆盖，长度 / PE / Go rodata 偏移零变动
 
+## 2.41.3 轮次（2026-12-18）
+
+```text
+Antigravity 2.41.3 / Electron 44.9.1 / LS CL 1047239238（built 2026-12-18 01:56:47 +0800）
+原始 exe sha256  8a6c1fc4b3cab2ce7434754800c03411153facdd9e573e26f43a14e2c0caa196（= agy-purge-backup\language_server.exe.8a6c1fc4.orig）
+打补丁后         17c3fa4c4acd66286dc99ba4887401ea59fa0da2116fcfc262bc50d98b89c1df
+size             239,342,232 B 不变（比 2.41.1 小 4,096 B）   MZ/PE 完好   -stamp exit=0（CL 1047239238）
+命中 263 / 并集区间 170 / 抹除 165,255 B / 实际改动 140,927 B
+自证             active=0 starts_left=0 grepset_left=0 → PASS（--scan 0 WARN；区间外差异 0）
+规则             语义档 149 条（agy_rules_2.41.3.json）/ 精确映射 170 条（agy_blankmap_2.41.3.json）
+```
+
+- 自动更新覆盖旧补丁；提示词区与 2.41.1 逐规则等价（命中数、各命中长度、并集总字节均相同，WARN 0），语义表原样继承，仅按新构建重切偏移映射。
+- `--apply` 前备份 pristine；两轨（语义 / 映射）从 pristine 均复现 `17c3fa4c…`；独立审计确认区间内全为空格、原文 UTF-8 可打印、区间外差异 0。
+- L4 重打 `app.asar`，armor package 对齐 2.41.3；重启后 `MODELS-OVERRIDE max_token_limit 512000 -> 1048576 x16`、`MODELS-GUIDELINES server template cleared x7`；新会话 `44f284c8…` 的 `gen_metadata` 含 varint `808040`（1048576）且无 `80a01f`。
+
 ## 2.41.1 轮次（2026-12-15）
 
 ```text
