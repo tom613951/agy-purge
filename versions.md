@@ -10,9 +10,9 @@
 |---|---|---|---|
 | **Antigravity 版本** | **见台账最后一行** | `Antigravity.exe` 的 FileVersion / ProductVersion；`%APPDATA%\Antigravity\logs\main.log` 的 `Update for version …` | 应用版本，升级迭代以此为准 |
 | Electron 运行时 | 44.9.1 | `%LOCALAPPDATA%\Programs\antigravity\version` | **不是**应用版本，易误读 |
-| language_server 构建 | CL 1047239238 | `language_server.exe -stamp` | 补丁目标二进制的构建号；built 2026-12-18 01:56:47 +0800 |
+| language_server 构建 | CL 1047352452 | `language_server.exe -stamp` | 补丁目标二进制的构建号；built 2026-12-18 04:29:54 +0800 |
 
-目标文件：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`，`239,342,232 B`（2.41.3）。
+目标文件：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`，`251,691,160 B`（2.42.0）。
 
 ## 仓库归档（2026-12-13）
 
@@ -36,6 +36,7 @@
 | 2026-12-15 | 2.40.1（Electron 44.9.1） | 1044234510 | `ba3ffebc12424e1232275f1b64f5b580ccd0fa7faef214943442697865748feb` | `eb0e5795e34a1edfd0f68da268319605f0ec85bce52ab65f3d667ea4da680e5c` | 149 语义 / 170 映射 | 263 命中 / 170 区间 / 165,255 B | **补丁版**（+12,800 B）：提示词区与 2.40.0 等价，149 条规则命中/字节完全相同、WARN 0；语义表原样继承 `agy_rules_2.40.1.json`，按新构建重切 `agy_blankmap_2.40.1.json`（170 条，源 pristine `ba3ffebc…`）；升级覆盖旧补丁，退出客户端后 `--apply`，终态 `eb0e5795…`；`-stamp` exit=0，`--verify active=0 starts_left=0 grepset_left=0` → PASS；L4 重打 `daily ×0 / 127.0.0.1:50100 ×1` |
 | 2026-12-15 | 2.41.1（Electron 44.9.1） | 1044616450 | `2785daf651946782e1831d1ca6e4ad27ade7ce709c6a31a6cdfd430d3259f9e8` | `9a88d6da66ed8afc83f2721121befbcee723859285508a9e245548176fa085cc` | 149 语义 / 170 映射 | 263 命中 / 170 区间 / 165,255 B | **功能更新**（+8,837,632 B）：提示词区仍等价，规则零改动继承；语义表 `agy_rules_2.41.1.json`，映射按新构建重切 `agy_blankmap_2.41.1.json`（170 条，源 pristine `2785daf6…`）；两轨均复现 `9a88d6da…`；`-stamp` exit=0，`--verify PASS`；L4 重打 `daily ×0 / 127.0.0.1:50100 ×1`；armor 版本对齐为 2.41.1，含 SSE UTF-8 / guidelines 覆盖 |
 | 2026-12-18 | 2.41.3（Electron 44.9.1） | 1047239238 | `8a6c1fc4b3cab2ce7434754800c03411153facdd9e573e26f43a14e2c0caa196` | `17c3fa4c4acd66286dc99ba4887401ea59fa0da2116fcfc262bc50d98b89c1df` | 149 语义 / 170 映射 | 263 命中 / 170 区间 / 165,255 B | **自动更新后的重编译**（-4,096 B，built 2026-12-18 01:56:47 +0800）：提示词区仍等价，规则零改动继承 `agy_rules_2.41.3.json`，按新构建重切 `agy_blankmap_2.41.3.json`（170 条，源 pristine `8a6c1fc4…`）；两轨均复现 `17c3fa4c…`；`-stamp` exit=0，`--verify active=0 starts_left=0 grepset_left=0`；独立 diff 区间外差异 0；L4 重打，armor 2.41.3；重启后 `MODELS-OVERRIDE … x16`、`MODELS-GUIDELINES … x7`，新会话 1M 生效，armor 回归 11/11 |
+| 2026-12-19 | 2.42.0（Electron 44.9.1） | 1047352452 | `2d697d329d0653b2cc0252898e2bf59e877d977aa9e53e554c89f8a6dc91073c` | `0e290345f3f971716cf6fb24debc93792f25363ec19a63d940b12f918d3c21e0` | 147 语义 / 171 映射 | 262 命中 / 171 区间 / 171,833 B | **策略扩写 + 模板重写**（+12,348,928 B，built 2026-12-18 04:29:54 +0800）：旧表直打 257/263、12 WARN、6 id 失效；重锚/扩容 7 个 entry（M12 Evaluation rules、M9 preamble、protected-file、data exfil、software security），删 2 个过时/重复 entry；语义表 `agy_rules_2.42.0.json`，重切 `agy_blankmap_2.42.0.json`（171 条，源 pristine `2d697d32…`）；两轨复现 `0e290345…`；`-stamp` exit=0，`--verify active=0 starts_left=0 grepset_left=0`；独立 diff 区间外 0、实际改动 146,658 B；全量回归 11/11、L4 重打、armor 2.42.0 |
 
 分批明细：
 - **2.33.0**：`8 + 29 + 7 + 3 + 3 + 4 + 5 = 59`（同日七批，含重启后补杀）

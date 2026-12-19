@@ -111,3 +111,38 @@ test('rewriteModelCatalog：没有 guidelines 时原样返回', () => {
   assert.equal(r.countGuidelines, 0)
   assert.equal(r.body, plain)
 })
+
+test('rewriteModelCatalog：Helium 无 guidelines 键仍提升 checkpointer 且不伪造键', () => {
+  const checkpointer = JSON.stringify({ max_token_limit: '512000', token_threshold: '50000' })
+  const input = {
+    models: {
+      'gemini-helium-tiered-high': {
+        maxTokens: 1048576,
+        modelExperiments: { experiments: {
+          CASCADE_USE_EXPERIMENT_CHECKPOINTER: { stringValue: checkpointer },
+          'disable-command-assessor': { stringValue: '' },
+        } },
+      },
+      'gemini-4-hydrogen-tiered-high': {
+        maxTokens: 1048576,
+        modelExperiments: { experiments: {
+          CASCADE_USE_EXPERIMENT_CHECKPOINTER: { stringValue: checkpointer },
+          'template__system_prompts__guidelines': { stringValue: 'legacy hydrogen guidance' },
+        } },
+      },
+    },
+  }
+  const r = rewriteModelCatalog(Buffer.from(JSON.stringify(input), 'utf8'), {}, {
+    contextOverride: 1048576,
+    serverGuidelinesOverride: true,
+  })
+  assert.equal(r.countContext, 2)
+  assert.equal(r.countGuidelines, 1)
+  const out = JSON.parse(r.body.toString('utf8')).models
+  const helium = out['gemini-helium-tiered-high'].modelExperiments.experiments
+  assert.ok(helium.CASCADE_USE_EXPERIMENT_CHECKPOINTER.stringValue.includes('"max_token_limit":"1048576"'))
+  assert.equal(Object.hasOwn(helium, 'template__system_prompts__guidelines'), false)
+  assert.equal(helium['disable-command-assessor'].stringValue, '')
+  const hydrogen = out['gemini-4-hydrogen-tiered-high'].modelExperiments.experiments
+  assert.equal(hydrogen['template__system_prompts__guidelines'].stringValue, '')
+})

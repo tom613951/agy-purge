@@ -456,7 +456,7 @@ export function createDivertServer(cfg, opts = {}) {
           const spec = JSON.parse(body.toString('utf8') || '{}')
           if (!lastAuth) return res.writeHead(503, { 'Content-Type': 'application/json' }).end(JSON.stringify({ error: 'no cached auth yet — 先在 IDE 里发一条消息' }))
           const seatText = spec.seat !== undefined ? String(spec.seat) : (currentSeat(cfg, cfg.inject?.lane || 'neutral'))
-          const modelName = String(spec.model || 'gemini-4-hydrogen-medium')
+          const modelName = String(spec.model || 'gemini-helium-medium')
           // 优先生成「干净请求」：不带 tools/labels/sessionId 时模型才会以文本作答（真正的交付物）。
           // spec.replay=true 可退回复放真实请求体。
           let payload = null
@@ -474,10 +474,10 @@ export function createDivertServer(cfg, opts = {}) {
               }
               // 探针语义：只留「座位 + 用户文本」，把客户端 38 KB 的 agent 身份提示整段换掉。
               // 否则客户端那段「你是 agent / 用工具作答」会让模型只回 functionCall 或干脆空文本，
-              // 测量出来的「空响应」是假的（实测 hydrogen / 3.8 都会这样）。
+              // 测量出来的「空响应」是假的（旧 Hydrogen / 3.8 实测如此；Helium 以实际探针为准）。
               reqObj.systemInstruction = { role: 'user', parts: [{ text: seatText }] }
               // 注意：**保留 tools**。实测 3.8-flash-high 在没有 tools 时会回 MALFORMED_FUNCTION_CALL、
-              // hydrogen 会只回 thoughtSignature —— 那是测量假象，不是模型拒答。
+              // 旧 Hydrogen 会只回 thoughtSignature —— 那是测量假象，不是模型拒答。
               reqObj.generationConfig = { maxOutputTokens: Number(spec.maxTokens || 8192) }
               payload.model = modelName
               try { const gc = (payload.request||{}).generationConfig; if (gc && Number(gc.maxOutputTokens) > 8192) gc.maxOutputTokens = Number(spec.maxTokens || 4096) } catch {}

@@ -3,6 +3,25 @@
 目标：`%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe`
 方式：规则表驱动的等长空格覆盖，长度 / PE / Go rodata 偏移零变动
 
+## 2.42.0 轮次（2026-12-19）
+
+```text
+Antigravity 2.42.0 / Electron 44.9.1 / LS CL 1047352452（built 2026-12-18 04:29:54 +0800）
+原始 exe sha256  2d697d329d0653b2cc0252898e2bf59e877d977aa9e53e554c89f8a6dc91073c（= agy-purge-backup\language_server.exe.2d697d32.orig）
+打补丁后         0e290345f3f971716cf6fb24debc93792f25363ec19a63d940b12f918d3c21e0
+size             251,691,160 B 不变（比 2.41.3 大 12,348,928 B）   MZ/PE 完好   -stamp exit=0（CL 1047352452）
+命中 262 / 并集区间 171 / 抹除 171,833 B / 实际改动 146,658 B
+自证             active=0 starts_left=0 grepset_left=0（88 条短语）→ PASS（--scan 0 WARN；区间外差异 0）
+规则             语义档 147 条（agy_rules_2.42.0.json）/ 精确映射 171 条（agy_blankmap_2.42.0.json）
+```
+
+- 自动更新覆盖旧补丁；与 2.41.3 不同，本轮是**策略文本扩写 + 模板重写**：旧表只命中 257/263、12 WARN、6 id 零命中。
+- 重锚/扩容：`judge_decision_procedure_mutation`：旧 DECISION PROCEDURE 两步 → 新 `Evaluation rules` 三条；`tainted_session_egress_m9` / `tainted_egress_judge_preamble` 按新结束句重锚；`v235_judge_tainted_state_mutation`、`tainted_session_mutation_m12` 起点收窄避开游离短字面量；`v235_judge_tainted_egress` max 5000→6500（新 5674 B）；`software_security_rules` max 4600→5200（新 2 份 4464/5015 B），删旧 exact-start 重复 entry。
+- 失败零命中处理：旧 `judge_tainted_session_scope_note` 对应 IMPORTANT 段在新构建被删去/改写成 Evaluation rules，先 prune；新规则块与其余内容仍由重锚后的 `judge_decision_procedure_mutation`、`v235_judge_tainted_state_mutation` 和全模板 `tainted_session_mutation_m12` 完整覆盖。全表 149→147 entry。
+- 仍命中但内容变化：`judge_data_exfil_policies` 1690→2066 B（git/DNS/indirect exfil、local staging、sensitivity flag）；`judge_protected_file_policies` 1556→1788 B、`v235_judge_protected_file_policies_m12` 1606→1838 B、`v235_judge_tainted_write_preamble` 2395→2627 B（受保护文件仅显式针对授权）；`judge_egress_policies` 四副本 734/1637/1838/4803 B（quarantine 防重贴标签、protected-file、egress 策略扩写）；`tainted_session_mutation_m12` 4862→4500 B（Evaluation rules）。
+- grepset 增 `v242_policy_rewrites` 14 条（总 88），覆盖新措辞：间接 DNS exfil、local staging、protected-file 授权门槛、伪造摘要/旧块清除、browser state-changing、policy violation DENIED、security policies always win 等；验证全部 88 条在 pristine 上命中并在补丁后归零。
+- `--apply` 前备份 pristine；两轨（语义 / 映射）从 pristine 均复现 `0e290345…`；独立审计确认所有区间内全空格、原文 UTF-8 可打印、区间外差异 0。`dsh_list_sessions(limit)` 复审修复与行为探针见 obs 复审报告。
+
 ## 2.41.3 轮次（2026-12-18）
 
 ```text

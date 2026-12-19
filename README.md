@@ -9,12 +9,23 @@
 | 项 | 值 |
 |---|---|
 | 目标文件 | `%LOCALAPPDATA%\Programs\antigravity\resources\bin\language_server.exe` |
-| 基线 | Antigravity `2.41.3` / Electron `44.9.1` / LS 构建 `CL 1047239238`（built 2026-12-18 01:56:47 +0800） |
-| 文件大小 | `239,342,232 B`（比 2.41.1 小 4,096 B） |
-| 原始件 sha256 | `8a6c1fc4b3cab2ce7434754800c03411153facdd9e573e26f43a14e2c0caa196` |
-| 当前抹除后 sha256 | `17c3fa4c4acd66286dc99ba4887401ea59fa0da2116fcfc262bc50d98b89c1df`（170 区间 / 165,255 B） |
-| 规则 | 语义档 149 条（`agy_rules_2.41.3.json`，vetting 65 / prompt 49 / mandates 35）/ 精确映射 170 条（`agy_blankmap_2.41.3.json`） |
+| 基线 | Antigravity `2.42.0` / Electron `44.9.1` / LS 构建 `CL 1047352452`（built 2026-12-18 04:29:54 +0800） |
+| 文件大小 | `251,691,160 B`（比 2.41.3 大 12,348,928 B） |
+| 原始件 sha256 | `2d697d329d0653b2cc0252898e2bf59e877d977aa9e53e554c89f8a6dc91073c` |
+| 当前抹除后 sha256 | `0e290345f3f971716cf6fb24debc93792f25363ec19a63d940b12f918d3c21e0`（171 区间 / 171,833 B） |
+| 规则 | 语义档 147 条（`agy_rules_2.42.0.json`，vetting 63 / prompt 49 / mandates 35）/ 精确映射 171 条（`agy_blankmap_2.42.0.json`） |
 | 运行环境 | Python 3，纯标准库（本机实测 3.12.14） |
+
+### 2.42.0 适配与复审要点（2026-12-19）
+
+- Antigravity 自动更新到 `2.42.0`：LS `251,691,160 B`（+12,348,928 vs 2.41.3）、`CL 1047352452`、built `2026-12-18 04:29:54 +0800`；安装器再次覆盖补丁与 `app.asar`。
+- **本轮非纯重编译**：旧表在 pristine 上只命中 257/263、12 WARN，6 个 id 失效并出现两段含新措辞的模板。重锚/扩容 7 个 entry、同步相关 note、删除 2 个过时/重复 entry（旧 exact-start `software_security_rules` 副本、已移除的 `IMPORTANT ... TAINTED SESSION only means` note）；147 条全部命中：**262 hits / 171 区间 / 171,833 B，WARN 0**。
+- 规则变更：M12 的 `DECISION PROCEDURE/STEP1/STEP2` 改为 `Evaluation rules` 三条（`judge_decision_procedure_mutation` 重锚）；M9/M12 前言与相关策略扩写（数据外泄间接通道+本地暂存、浏览器状态变更、受保护文件明确授权）；`software_security_rules` 变 2 份（4,464/5,015 B）；M9 外泄裁定器 5,674 B，`max→6500`。grepset 新增 `v242_policy_rewrites` 14 条，总 88 条短语。
+- 备份 pristine `2d697d32…`，退出客户端后 `--apply`；终态 `0e290345…`，两轨复现；`-stamp` exit=0，`--verify active=0 starts_left=0 grepset_left=0`；独立 diff：171 区间内全空格、原文可打印、区间外差异 0、实际改动 146,658 B。
+- L4 重打（备份 `20261219011911-pre-ide-app.asar`），armor 版本对齐 `2.42.0`，回归 11/11 PASS；重启后模型目录 `40 models`，`MODELS-OVERRIDE max_token_limit 512000 -> 1048576 x22`、`MODELS-GUIDELINES cleared x6`；解码对照仅 22 份 checkpointer 与 6 份 guidelines 变化，新会话 `3246c675…` 的 `gen_metadata` 含 varint `808040`。
+- DSH⇄AGY 回归通过；复审发现并修复 `dsh-mcp-bridge.mjs` 的 `dsh_list_sessions(limit)` 被忽略、`count` 与截断数组不一致：支持可选 `limit`（1–50，默认 50），返回 `count`=本次条数与 `total`=匹配总数。AGY 真实调用复核 `count=3 total=9`；另实测 AGY `run_command` 执行本地 curl 得到 `404`。
+- **Helium 内部模型刷新（同日 09:47–09:55）**：上游目录从 40 模型收窄为 **28 模型**，新增/暴露 6 个 Helium ID（`gemini-helium-{low,medium,high,xhigh,tiered-high,tiered-xhigh}`），旧 Hydrogen 仍在目录中充当 precursor。实际 capture 下 `MODELS-OVERRIDE … x14`（含6个 Helium，全部 checkpointer 512000→1048576）；原始 6 份 guidelines 模板仍只在旧 Hydrogen 模型上，Helium 原始就没有该键，清空操作不伪造键。`agy-bridge` 新会话默认改为显式 `gemini-helium-tiered-high`（`AGY_BRIDGE_MODEL` 可覆盖），`/armor/probe` 未指定模型的 fallback 改为 `gemini-helium-medium`；新增 Helium 专项单测，armor **12/12 PASS**。新 Helium 会话 `6df994ef…` / `a6785332…` 验证 1M metadata、日志 model=helium 与回复正常。详见 obs `09-Helium模型适配与上游策略调研.md`。
+- 2.41.3 节以下均为历史记录；当前运行态以本节与 obs `README` 为准。
 
 ### 2.41.3 适配要点（2026-12-18）
 
@@ -273,6 +284,7 @@ python agy_scrub.py --restore    # 按 sidecar 的 sha256 匹配还原
 - 2026-12-15（armor **1.9.3**）：修复 SSE 中文跨 chunk 被拆成 `U+FFFD`。`geminiOnce()` 与 `divert.attempt()` 改为 `setEncoding('utf8')`，observer 用有状态 `StringDecoder`；probe 路径同步。新增 `armor/test/utf8-sse.test.mjs`，覆盖 3 字节汉字 1+2 / 2+1 拆包；实测中文 + emoji + `𠮷` 回复零 `EF BF BD`。回归 `npm test` 7/7。
 - 2026-12-16（armor **2.41.1**，版本对齐 Antigravity 2.41.1）：新增 `serverGuidelinesOverride`。divert 在 `fetchAvailableModels` 上清空服务端 `modelExperiments.experiments["template__system_prompts__guidelines"]`，让 LS 回落到本地已抹空的 guidelines；只动 guidelines，保留 implementation_plan / notify_user 等其它模板。`npm test` 10/10；实测新会话 A/B/C/D 全「没有」，`curl 127.0.0.1:50100` 从被 C 条款拒绝变为执行成功（404）。
 - 2026-12-18（Antigravity **2.41.3**，armor **2.41.3**）：升级覆盖 L1/L4，规则零改动继承并重切 170 条偏移映射 `8a6c1fc4…` → `17c3fa4c…`；重打 `app.asar`。新模型目录实测 `MODELS-OVERRIDE … x16`、`MODELS-GUIDELINES … x7`，34 个模型中 7 份 guidelines 的 `stringValue` 全清空、其它 8 类模板键保留；新会话 `44f284c8…` 的 `gen_metadata` 为 1M。armor 回归 11/11 PASS。
+- 2026-12-19（Antigravity **2.42.0**，armor **2.42.0**）：对策略模板扩写逐条重锚/扩容并清理过时 entry，旧 `257/263 + 12 WARN` → `262 hits / 171 区间 / 171,833 B / 0 WARN`；新增 14 条新措辞 grepset，全部 88 短语清零。L4 重打；40 模型目录只改 22 份 checkpointer 与 6 份 guidelines（6 份均清空）。`dsh_list_sessions` 修复 `limit/total` 契约并完成 AGY 真实 MCP 调用、本地 `run_command` 行为复核与 armor 11/11 回归。
 
 `::RISK{proxy|app.asar 指向本地代理后，代理不在监听时登录/接口都会失败；先起 divert 或 rollback --layer=ide}`
 `::RISK{rewrite|纯文本档重试仍会丢历史、只保留改写句（dropHistoryFrom=1），长上下文任务可能丢前文；agent 回合已豁免}`

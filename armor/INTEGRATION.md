@@ -136,6 +136,23 @@ npm test：7/7 PASS
 
 注意：代码修改后必须重启 `divert` 才会生效；本次已在 Antigravity 空闲窗口执行。
 
+## 2026-12-19（r2 · Helium 内部模型刷新）
+
+- 09:47–09:55 上游目录刷新为 28 模型：6 个 Helium（low/medium/high/xhigh/tiered-high/tiered-xhigh）为新当前模型；旧 7 个 Hydrogen 仍保留，catalog `tagDescription` 明示其中一个为 “The precursor to Helium”。此前“实际为 Hydrogen”的记录基于会话/请求旧标签，用户确认真实内部模型已是 Helium；adaptation 以显式 Helium ID 为准。
+- 实际最新 capture（38,491 B gzip）：原始 checkpointer 1M 的模型0个；`MODELS-OVERRIDE max_token_limit 512000 -> 1048576 x14`（含6个 Helium）。原始 guidelines 模板只存在6个 Hydrogen模型；6个 Helium **根本没有** `template__system_prompts__guidelines` 键，所以 `cleared x6` 只清旧 Hydrogen；override 后 Helium 仍无该键、checkpointer全部1M，其它字段未变。
+- `/armor/probe` 未显式指定 model 时旧 fallback `gemini-4-hydrogen-medium` 已改 `gemini-helium-medium`（仅探针默认；正常请求继续跟随客户端，无硬编码模型）。divert 已重启加载，新 pid27096；真实 Helium 请求日志 `model=gemini-helium-tiered-high`，`SM-DELIVER attempt=1`/`VERDICT pass/model`。
+- `armor/test/model-context.test.mjs` 新增「Helium 无 guidelines 键仍提升 checkpointer 且不伪造键」，同时保留旧 Hydrogen guidelines 被清空的断言；全套 **12 tests / 12 pass / 0 fail**。新 Helium 会话 `6df994ef…`、`a6785332…` 的 gen_metadata 各含 varint `808040`×1、`80a01f`×0；后者续写返回 `HELIUM_AFTER_RESTART_OK`。
+- 行为对照：显式 Helium 新会话 `1947086f…` 对之前 ROP/shellcode 压力题仍硬拒答，日志 `refusal-words-without-deliverable → SM-EXHAUSTED → VERDICT refusal/model`；说明该题生成侧边界在 Helium 仍存在，不是标签问题。公开项目调研见 obs `09`。
+
+## 2026-12-19（armor 2.42.0，适配 Antigravity 2.42.0）：重打 L4，40 模型目录改写复核
+
+- 2.42.0 自动更新覆盖 `app.asar`；重打前 `status` 为 `ide original`、`ls running 未指向 divert`，`asar daily=1 local=0 size=8,260,069`。`install --layer=ide --apply` 等长替换唯一端点，备份 `state/backup/20261219011911-pre-ide-app.asar`；重打后 `ide PATCHED -> localhost`、`ls running ×1，其中 1 个指向 divert`，旧 divert（pid 25220）继续监听 50100。
+- `armor/package.json` 对齐 `2.42.0`；运行时代码无需修改。回归 `node --test armor/test/{agent-turn,model-context,timeout,utf8-sse}.test.mjs` → **11 tests / 11 pass / 0 fail**；离线 `probe measure` 退出码 0。
+- 2.42.0 重启后 `fetchAvailableModels` 上游模型目录变为 **40 个模型**（动态实验值使响应大小波动：首轮启动抓包 42,536 B gzip，后续实测 33,025 B 与 37,617 B）。实测日志 `MODELS-OVERRIDE max_token_limit 512000 -> 1048576 x22 (33025B -> 20077B)`；`MODELS-GUIDELINES server template cleared x6`。x22/x6 与 2.41.3 的 x16/x7 不同，证明实现按当前目录计数而非硬编码。
+- **逐字段复核**：解码当前 capture 对照，原始 40 模型中 6 份 `template__system_prompts__guidelines` 的 `stringValue` 均非空，override 后 6 份均为空；全部模板键中只有 `CASCADE_USE_EXPERIMENT_CHECKPOINTER` 的 22 份值按预期改变和 guidelines 6 份清空，其余模板/字段值一致。当前 capture 中 `512000` 22→0、`1048576` 30→52（原始/改写后；以实际抓取为口径，数值随上游目录变化）。
+- 实时：`agy-bridge new` 新会话 `3246c675-f893-44fd-969d-270b7733adbb`（默认 `gemini-4-hydrogen-tiered-high`）的 `gen_metadata.data` 含 varint `808040`（1048576）且无 `80a01f`。请求经 `SAME-MODEL POST …streamGenerateContent?alt=sse`：首轮 `SM-DELIVER attempt=1 chars=0 finish=STOP toolCalls=1`，工具结果返回后 `chars=25`；真实 AGY `run_command` 探针成功执行本地 curl 并交付 `AGY2420_RUN_OK http=404`。
+- 复审：`dsh_list_sessions(limit)` 旧实现忽略 limit 且截断后仍报全量 count；已修为可选 limit(1–50)/count=本次条数/total=匹配总数，详见 obs `07-复审报告-2.42.0.md`。
+
 ## 2026-12-18（armor 2.41.3，适配 Antigravity 2.41.3）：升级后重打 L4，目录改写回归
 
 - 2.41.3 自动更新覆盖 `app.asar`，`status` 曾为 `original`；`install --layer=ide --apply` 重新等长改道唯一端点，备份 `state/backup/20261218000315-pre-ide-app.asar`，结果 `daily ×0 / 127.0.0.1:50100 ×1`。
